@@ -11,14 +11,17 @@ try {
   if ($LASTEXITCODE) { throw 'Portable tests failed' }
   & $Moon package --list | Set-Content "$OutDir\package-list.log" -Encoding utf8
   if ($LASTEXITCODE) { throw 'Package creation failed' }
-  $archive="$ProjectRoot\_build\publish\3518936226-afk-moonprobe-0.3.0.zip"
+  $manifest=Get-Content "$ProjectRoot\moon.mod" -Raw
+  $version=[regex]::Match($manifest,'(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
+  if (!$version) { throw 'Missing module version' }
+  $archive="$ProjectRoot\_build\publish\3518936226-afk-moonprobe-$version.zip"
   $zip=[IO.Compression.ZipFile]::OpenRead($archive)
   try {
     $names=@($zip.Entries | ForEach-Object { $_.FullName.Replace('\','/') })
     if ($names | Where-Object { $_ -match '(^|/)(toolchain|work|\.git|\.mooncakes|cmd|scripts|fixtures|evidence)/|credentials\.json|\.(exe|zip|bundle)$' }) {
       throw 'Forbidden runtime, private or development-only files in package'
     }
-    foreach ($required in @('moon.mod','LICENSE','README.mooncakes.md','engine/moon.pkg','engine/json_input.mbt','examples/library/main.mbt')) {
+    foreach ($required in @('moon.mod','LICENSE','README.md','engine/moon.pkg','engine/json_input.mbt','examples/library/main.mbt')) {
       if ($required -notin $names) { throw "Missing package file: $required" }
     }
     $names | Set-Content "$OutDir\entries.txt" -Encoding utf8
