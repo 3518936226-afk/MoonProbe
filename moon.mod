@@ -1,8 +1,8 @@
 name = "3518936226-afk/moonprobe"
 
-version = "0.3.0"
+version = "0.3.1"
 
-readme = "README.mooncakes.md"
+readme = "README.md"
 
 repository = "https://github.com/3518936226-afk/MoonProbe"
 
