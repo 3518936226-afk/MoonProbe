@@ -6,6 +6,12 @@ MoonProbe 是以 **MoonBit 为主要实现语言**的离线工具契约测试引
 
 v0.2.1 已接入真实 Python 标准库 URL 表单解析器，复现并修复空值保留配置与消费契约不匹配。这个案例不是 Python 上游缺陷，内置 buggy/fixed 示例则是明确标注的合成夹具。
 
+## Mooncakes 库与 RC1
+
+v0.3.0 将工具链升级到 **moonc 1.0.0-rc1**，并提供 `3518936226-afk/moonprobe/engine` 可复用库。安装方法和 API 见 [库使用说明](README.mooncakes.md)；可运行 `moon run examples/library --target wasm-gc`，预期输出 `{"failed":0,"passed":16}`。发布包只含纯 MoonBit 引擎、测试和可移植示例，Windows CLI 与开发验证工具保留在本仓库。
+
+本次升级与 Mooncakes 发布按实际时间记录。11 月 30 日 23:59 的仓库快照为 `61c79d07a5f55800e64ddc33ddb2ae404aab6ed3`，使用旧工具链；新版本不会追溯改变该快照，能否补交以主办方答复为准。下方 v0.2.2 下载包及其证据保留原样。
+
 ## 下载运行（无需编译）
 
 [下载 v0.2.2 Windows x64 交付包](https://github.com/3518936226-afk/MoonProbe/releases/download/v0.2.2/MoonProbe-0.2.2-windows-x64.zip)，解压到 D 盘，在解压后的 MoonProbe-0.2.2 目录打开 PowerShell 7：
@@ -42,6 +48,8 @@ pwsh -NoProfile -File scripts/harness.ps1
 已有相同版本 MoonBit 时可设置进程级 MOON_HOME 并跳过安装。安装器使用官方版本地址并核验完整 SHA-256，不修改系统 PATH；可用 -ArchiveDir 指向本地留存的原始压缩包。上游下载存在保留期限，不保证永久可用，也不接受未核验替换。编译器二进制未被本仓库重新分发。
 
 当前固定工具链的官方 Native 构建会额外计划要求 MSVC 的 Windows 异步运行库。本项目使用官方编译器的同步构建计划，并链接四个未修改的官方同步运行库源文件；MinGW 下请使用上述 build-native.ps1/Harness 入口。MoonBit 实现业务逻辑，C 文件仅处理本地 IO 与进程管理。其他 OS/后端尚未验收。
+
+可移植核心另用 `moon test engine --target wasm-gc` 验证。`scripts/verify-package.ps1` 检查发布内容，解包后重新检查、运行测试与库示例；CI 同时覆盖该流程。
 
 ## 真实工具复现
 

@@ -42,6 +42,9 @@ jobs:
       - name: Native, real process, differential, mutation and benchmark gates
         shell: pwsh
         run: ./scripts/verify-all.ps1 -Python (Get-Command python.exe).Source -OutDir "$env:GITHUB_WORKSPACE/work/ci"
+      - name: Portable library and unpacked registry package
+        shell: pwsh
+        run: ./scripts/verify-package.ps1 -OutDir "$env:GITHUB_WORKSPACE/work/ci/package"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

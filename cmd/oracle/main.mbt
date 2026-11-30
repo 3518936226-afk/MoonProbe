@@ -6,11 +6,7 @@ fn main {
     @env.exit(2)
   }
   let results = try {
-    let input = @json.parse(
-      read_text(argv[1]),
-      reject_duplicate_keys=true,
-      max_nesting_depth=32,
-    )
+    let input = @engine.parse_bounded_json(read_text(argv[1]))
     let rows = @engine.arr(input)
     let out : Array[@json.Json] = []
     for row in rows {

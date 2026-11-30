@@ -1,11 +1,13 @@
 import {
-  "moonprobe/moonprobe/engine",
+  "3518936226-afk/moonprobe/engine",
   "moonbitlang/core/json",
   "moonbitlang/core/env",
   "moonbitlang/core/encoding/utf8",
 }
 
 pkgtype(kind: "executable")
+
+supported_targets = "native"
 
 options(
   "native-stub": [ "native_io.c" ],

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonprobe/moonprobe/engine"
+package "3518936226-afk/moonprobe/engine"
 
 import {
   "moonbitlang/core/json",
@@ -43,6 +43,8 @@ pub fn nodes(@json.Json) -> Int32
 pub fn num(@json.Json) -> Double
 
 pub fn obj(@json.Json) -> Map[String, @json.Json]
+
+pub fn parse_bounded_json(String) -> @json.Json raise ProbeError
 
 pub fn replay_adapter_report(Spec, Array[@json.Json], Adapter) -> @json.Json raise ProbeError
 
