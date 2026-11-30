@@ -1,0 +1,24 @@
+# Registry archive policy: reusable pure-MoonBit engine and its examples/tests.
+/toolchain/
+/work/
+/_build/
+/target/
+/.mooncakes/
+/src/
+/cmd/
+/scripts/
+/fixtures/
+/evidence/
+/tools/
+/MoonProbe.cmd
+/README.md
+/CONTRIBUTING.md
+/toolchain.lock.json
+/requirements-oracle.txt
+*.zip
+*.bundle
+*.exe
+*.obj
+*.o
+*.log
+!/.moonignore

@@ -173,14 +173,9 @@ fn parse(argv : Array[String]) -> Config raise @engine.ProbeError {
 ///|
 fn read_json(path : String) -> Json raise {
   let raw = read_text(path)
-  @json.parse(
-    raw,
-    max_nesting_depth=32,
-    reject_duplicate_keys=true,
-    preserve_number_repr=true,
-  ) catch {
-    e => {
-      bad("invalid JSON: " + path + ": " + e.to_string())
+  @engine.parse_bounded_json(raw) catch {
+    @engine.Invalid(s) => {
+      bad("invalid JSON: " + path + ": " + s)
       Json::null()
     }
   }
@@ -279,7 +274,7 @@ fn execute(c : Config) -> Int32 raise {
     "inspect" => {
       println(
         @engine.canonical({
-          "engine_version": "0.2.2",
+          "engine_version": "0.3.0",
           "mode": "contract_inspection",
           "name": spec.name,
           "adapter_family": spec.adapter,
@@ -379,12 +374,12 @@ fn execute(c : Config) -> Int32 raise {
 fn main {
   let argv = [ for arg in command_args_native() => arg ]
   if argv.length() == 2 && argv[1] == "--version" {
-    println("MoonProbe 0.2.2")
+    println("MoonProbe 0.3.0")
     return
   }
   if argv.length() == 2 && argv[1] == "--help" {
     println(
-      "MoonProbe 0.2.2\ninspect <toolspec>\ntest <toolspec> [--mock buggy|fixed | --process CONFIG] --seed N --cases 1..200 --shrink-budget 1..1000 --out DIR\nreplay <toolspec> <corpus-directory> [--mock buggy|fixed | --process CONFIG]\nbench <toolspec> --workload generate|execute|shrink|compare --repeat 1..1000",
+      "MoonProbe 0.3.0\ninspect <toolspec>\ntest <toolspec> [--mock buggy|fixed | --process CONFIG] --seed N --cases 1..200 --shrink-budget 1..1000 --out DIR\nreplay <toolspec> <corpus-directory> [--mock buggy|fixed | --process CONFIG]\nbench <toolspec> --workload generate|execute|shrink|compare --repeat 1..1000",
     )
     return
   }

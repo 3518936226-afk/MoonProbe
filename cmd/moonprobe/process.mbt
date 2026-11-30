@@ -88,12 +88,7 @@ fn process_adapter(spec : @engine.Spec, cfg : Json) -> @engine.Adapter raise {
       let text = @utf8.decode(response[1:]) catch {
         _ => return Err("PROCESS_UTF8")
       }
-      let output = @json.parse(
-        text,
-        max_nesting_depth=32,
-        reject_duplicate_keys=true,
-        preserve_number_repr=true,
-      ) catch {
+      let output = @engine.parse_bounded_json(text) catch {
         _ => return Err("PROCESS_JSON")
       }
       Ok(output)

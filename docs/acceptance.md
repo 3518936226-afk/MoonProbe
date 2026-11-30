@@ -1,5 +1,18 @@
 # Acceptance mapping
 
+## December release update
+
+The 0.3.0 source pins moonc 1.0.0-rc1 and adds a portable engine example,
+30 core test groups and an unpacked-registry-package CI gate. The Mooncakes
+module name is `3518936226-afk/moonprobe`; an archive or CI configuration alone
+does not prove registry publication. Verify the actual registry version before
+claiming that requirement is complete.
+
+The November 30 23:59 China-time snapshot is commit
+`61c79d07a5f55800e64ddc33ddb2ae404aab6ed3`, using moonc 0.10.22.
+Later releases retain their real timestamps and do not establish retrospective
+competition compliance. The organizer decides whether subsequent fixes count.
+
 | Requirement | Evidence | Remaining human/external condition |
 | --- | --- | --- |
 | MoonBit primary language | engine/ and cmd/; Native build/test driver; architecture.md | Participant understands the implementation |
