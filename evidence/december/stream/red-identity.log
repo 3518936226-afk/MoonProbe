@@ -1,0 +1,7 @@
+[3518936226-afk/moonprobe] test stream/stream_test.mbt:127 ("changing the observed value cannot replace the original defect when reducing") failed: stream/stream_test.mbt:133:3-133:33@3518936226-afk/moonprobe FAILED: `[2] != [1, 2]`
+diff:
+-[2] +[1, 2]
+[3518936226-afk/moonprobe] test stream/stream_test.mbt:136 ("editing a local replay does not mutate the original schedule") failed: stream/stream_test.mbt:141:3-141:42@3518936226-afk/moonprobe FAILED: `[2, 2] != [1, 2]`
+diff:
+[-2 +1, 2]
+Total tests: 9, passed: 7, failed: 2.

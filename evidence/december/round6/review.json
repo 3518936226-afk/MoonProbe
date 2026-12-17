@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "commit": "16926f17d9ca20920cde2ffbb94e3f97da7c00de",
+  "coreTree": "e69a1b54a88b6a8f56f8554f584ff06747ab2983",
+  "targets": [
+    "wasm-gc",
+    "js",
+    "wasm"
+  ],
+  "tests": {
+    "base": {
+      "wasm-gc": {
+        "total": 116,
+        "passed": 116,
+        "failed": 0
+      },
+      "js": {
+        "total": 116,
+        "passed": 116,
+        "failed": 0
+      },
+      "wasm": {
+        "total": 116,
+        "passed": 116,
+        "failed": 0
+      }
+    },
+    "red": {
+      "wasm-gc": {
+        "total": 117,
+        "passed": 116,
+        "failed": 1
+      },
+      "js": {
+        "total": 117,
+        "passed": 116,
+        "failed": 1
+      },
+      "wasm": {
+        "total": 117,
+        "passed": 116,
+        "failed": 1
+      }
+    },
+    "green": {
+      "wasm-gc": {
+        "total": 117,
+        "passed": 117,
+        "failed": 0
+      },
+      "js": {
+        "total": 117,
+        "passed": 117,
+        "failed": 0
+      },
+      "wasm": {
+        "total": 117,
+        "passed": 117,
+        "failed": 0
+      }
+    }
+  },
+  "before": {
+    "parser.mbt": "76c2cb7c6b4f7967b38aa78969d8564b6b5aae181e6821fc994e82d4a83a03ca",
+    "scanner.mbt": "570a7c832d100288da41cd10209cf30ad4a4e1720365a34dbe854e8c93c182ab"
+  },
+  "after": {
+    "parser.mbt": "70e8eff7f7df9d484647cc266ea3584a95a6d90a44ee78cd7fef444af146b9e6",
+    "scanner.mbt": "e619879818c2840182bc1917fd6a8e36337d4c27fe438730182554d562ec9ed8"
+  },
+  "files": {
+    "decoded-prefix.patch": "df57a6a22c327671d88009455079f70b5f5b513443e4dad23178183b12b24b96",
+    "LICENSE": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+    "previews_test.mbt": "42245d071b4cb9668551968dcd19a932e58e86e92430812a4de34f6b13dba642",
+    "README.md": "7e22e7f872d79238b0a73824900f949dd4a7292b21e4af99ca3549163b445be5"
+  },
+  "scope": "local, no network, no upstream action",
+  "archiveSha256": "33528b7394810cbb3e9541fd6c5df3e49bdf4d0545fd80d3373019d835a145fc"
+}

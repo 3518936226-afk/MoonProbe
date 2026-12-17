@@ -1,0 +1,67 @@
+{
+  "rejected": [],
+  "failures": [
+    "config-0",
+    "config-observed-0",
+    "config-1",
+    "config-observed-1",
+    "config-2",
+    "config-observed-2",
+    "config-3",
+    "config-observed-3",
+    "config-4",
+    "config-observed-4",
+    "code",
+    "value",
+    "events",
+    "size",
+    "escaped-size",
+    "cli-null",
+    "cli-primitive",
+    "cli-accessor",
+    "cli-async",
+    "cli-predicate",
+    "cli-surrogate"
+  ],
+  "cli": [
+    {
+      "name": "null",
+      "exit": 1,
+      "valid": false,
+      "created": false
+    },
+    {
+      "name": "primitive",
+      "exit": 2,
+      "valid": false,
+      "created": false
+    },
+    {
+      "name": "accessor",
+      "exit": 1,
+      "valid": false,
+      "created": false
+    },
+    {
+      "name": "async",
+      "exit": 1,
+      "valid": false,
+      "created": false
+    },
+    {
+      "name": "predicate",
+      "exit": 1,
+      "valid": false,
+      "created": false
+    },
+    {
+      "name": "surrogate",
+      "exit": 1,
+      "valid": false,
+      "created": true
+    }
+  ],
+  "roundtrips": 4000,
+  "seed": 20261213,
+  "status": "FAIL"
+}

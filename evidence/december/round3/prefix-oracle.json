@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "node": "v24.20.0",
+  "seed": 20261213,
+  "passRuns": 74,
+  "checkedPlans": 115974,
+  "exhaustiveRuns": 28,
+  "sampledRuns": 18,
+  "repeatedRuns": 6,
+  "targeted": 114,
+  "fullInputMisses": 52,
+  "replays": 229,
+  "unstable": 2,
+  "invalidRejected": 15,
+  "boundaryCases": [
+    {
+      "n": 13,
+      "pairwise": false,
+      "limit": 8177,
+      "visited": 12,
+      "checked": 8177,
+      "exhaustive": false
+    },
+    {
+      "n": 13,
+      "pairwise": false,
+      "limit": 8178,
+      "visited": 12,
+      "checked": 8178,
+      "exhaustive": true
+    },
+    {
+      "n": 23,
+      "pairwise": false,
+      "limit": 1,
+      "visited": 1,
+      "checked": 1,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": false,
+      "limit": 2,
+      "visited": 2,
+      "checked": 2,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": false,
+      "limit": 9,
+      "visited": 9,
+      "checked": 9,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": false,
+      "limit": 22,
+      "visited": 22,
+      "checked": 22,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": false,
+      "limit": 23,
+      "visited": 22,
+      "checked": 23,
+      "exhaustive": false
+    },
+    {
+      "n": 4096,
+      "pairwise": false,
+      "limit": 1,
+      "visited": 1,
+      "checked": 1,
+      "exhaustive": false
+    },
+    {
+      "n": 4096,
+      "pairwise": false,
+      "limit": 16,
+      "visited": 16,
+      "checked": 16,
+      "exhaustive": false
+    },
+    {
+      "n": 13,
+      "pairwise": true,
+      "limit": 8177,
+      "visited": 12,
+      "checked": 8177,
+      "exhaustive": false
+    },
+    {
+      "n": 13,
+      "pairwise": true,
+      "limit": 8178,
+      "visited": 12,
+      "checked": 8178,
+      "exhaustive": true
+    },
+    {
+      "n": 23,
+      "pairwise": true,
+      "limit": 1,
+      "visited": 1,
+      "checked": 1,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": true,
+      "limit": 2,
+      "visited": 2,
+      "checked": 2,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": true,
+      "limit": 9,
+      "visited": 9,
+      "checked": 9,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": true,
+      "limit": 22,
+      "visited": 22,
+      "checked": 22,
+      "exhaustive": false
+    },
+    {
+      "n": 23,
+      "pairwise": true,
+      "limit": 23,
+      "visited": 22,
+      "checked": 23,
+      "exhaustive": false
+    },
+    {
+      "n": 4096,
+      "pairwise": true,
+      "limit": 1,
+      "visited": 1,
+      "checked": 1,
+      "exhaustive": false
+    },
+    {
+      "n": 4096,
+      "pairwise": true,
+      "limit": 16,
+      "visited": 16,
+      "checked": 16,
+      "exhaustive": false
+    }
+  ],
+  "domainReduction": true
+}

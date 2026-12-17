@@ -1,4 +1,4 @@
-# Registry archive policy: reusable pure-MoonBit engine and its examples/tests.
+# Registry archive policy: reusable pure-MoonBit libraries and their examples/tests.
 /toolchain/
 /work/
 /_build/
@@ -22,3 +22,11 @@
 *.o
 *.log
 !/.moonignore
+/integration/
+/README.md
+/docs/
+/FINAL_REVIEW.md
+/CHANGELOG.md
+/THIRD_PARTY_NOTICES.md
+
+/REFERENCE-EN.md

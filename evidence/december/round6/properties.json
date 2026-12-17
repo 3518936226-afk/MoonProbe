@@ -1,0 +1,87 @@
+{
+  "seed": 20261213,
+  "generator": "xorshift32",
+  "node": "v24.20.0",
+  "exhaustive": {
+    "minBytes": 2,
+    "maxBytes": 14,
+    "controls": 13,
+    "nonemptyPlans": 16369,
+    "byLength": [
+      {
+        "bytes": 2,
+        "plans": 1
+      },
+      {
+        "bytes": 3,
+        "plans": 3
+      },
+      {
+        "bytes": 4,
+        "plans": 7
+      },
+      {
+        "bytes": 5,
+        "plans": 15
+      },
+      {
+        "bytes": 6,
+        "plans": 31
+      },
+      {
+        "bytes": 7,
+        "plans": 63
+      },
+      {
+        "bytes": 8,
+        "plans": 127
+      },
+      {
+        "bytes": 9,
+        "plans": 255
+      },
+      {
+        "bytes": 10,
+        "plans": 511
+      },
+      {
+        "bytes": 11,
+        "plans": 1023
+      },
+      {
+        "bytes": 12,
+        "plans": 2047
+      },
+      {
+        "bytes": 13,
+        "plans": 4095
+      },
+      {
+        "bytes": 14,
+        "plans": 8191
+      }
+    ]
+  },
+  "sampledRuns": 64,
+  "sampledPlans": 4430,
+  "deterministicRepeats": 64,
+  "targetedFailures": 40,
+  "reductions": 140,
+  "budgetStops": 64,
+  "locallyMinimal": 76,
+  "singleDeletionChecks": 128,
+  "utf8Json": 12,
+  "failureReplays": 180,
+  "repairedReplays": 180,
+  "invalidRejected": 29,
+  "seedOrderDiffers": true,
+  "preservedMismatchItems": [
+    "value",
+    "events"
+  ],
+  "unstableChecks": [
+    "check",
+    "replay"
+  ],
+  "status": "PASS"
+}

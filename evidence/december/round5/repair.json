@@ -1,0 +1,27 @@
+{
+  "consumer": "ZSY2221/json_repair@0.5.0",
+  "seed": 20261213,
+  "cases": 10,
+  "checked": 583,
+  "repaired": 4,
+  "rejected": 2,
+  "frames": 226,
+  "refusals": 11,
+  "recoveries": 3,
+  "injected": {
+    "cuts": [
+      2
+    ],
+    "fault": "snapshot"
+  },
+  "status": "PASS",
+  "upstreamCommit": "d86e9b197ee3da89a16e0fbb3afd8b386c1ffee4",
+  "upstreamTree": "700c604c275cb9ef7d36bcdcfa15012db794d07a",
+  "targets": [
+    "wasm-gc",
+    "js"
+  ],
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0"
+}

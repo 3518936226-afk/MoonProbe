@@ -1,0 +1,876 @@
+{
+  "target": "wasm-gc",
+  "engineSHA256": "c9c277cf30d0454aaeb110095d2c4488ed27ddd402531781baeafb486499fc47",
+  "seed": 31,
+  "caseLimit": 200,
+  "inputsSHA256": "1f45eef30d1ba3afa7171e710d448c6e306465a6558099611b6df508f2af4cb8",
+  "goalLimit": 2000,
+  "fixtures": 35,
+  "expectedBudgetErrors": 6,
+  "failures": [],
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "five-bool-0",
+      "predicted": {
+        "targets": 7,
+        "unique": 7,
+        "total": 8,
+        "eligible": 7,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 7,
+        "unique": 7,
+        "total": 8,
+        "eligible": 7,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-fixed-string-0",
+      "predicted": {
+        "targets": 7,
+        "unique": 7,
+        "total": 8,
+        "eligible": 7,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 7,
+        "unique": 7,
+        "total": 8,
+        "eligible": 7,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-inner-0",
+      "predicted": {
+        "targets": 976,
+        "unique": 976,
+        "total": 977,
+        "eligible": 976,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 976,
+        "unique": 976,
+        "total": 977,
+        "eligible": 976,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-bool-0",
+      "predicted": {
+        "targets": 7,
+        "unique": 7,
+        "total": 8,
+        "eligible": 7,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 7,
+        "unique": 7,
+        "total": 8,
+        "eligible": 7,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-bool-1",
+      "predicted": {
+        "targets": 30,
+        "unique": 30,
+        "total": 30,
+        "eligible": 30,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 1,
+        "leaf_targets": 2,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 30,
+        "unique": 30,
+        "total": 30,
+        "eligible": 30,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 1,
+        "leaf_targets": 2,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-fixed-string-1",
+      "predicted": {
+        "targets": 33,
+        "unique": 33,
+        "total": 33,
+        "eligible": 33,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 1,
+        "leaf_targets": 5,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 33,
+        "unique": 33,
+        "total": 33,
+        "eligible": 33,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 1,
+        "leaf_targets": 5,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-inner-1",
+      "predicted": {
+        "targets": 1462,
+        "unique": 1462,
+        "total": 1462,
+        "eligible": 1462,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 162,
+        "leaf_targets": 324,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 1462,
+        "unique": 1462,
+        "total": 1462,
+        "eligible": 1462,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 162,
+        "leaf_targets": 324,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-bool-1",
+      "predicted": {
+        "targets": 35,
+        "unique": 35,
+        "total": 35,
+        "eligible": 35,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 1,
+        "leaf_targets": 2,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 35,
+        "unique": 35,
+        "total": 35,
+        "eligible": 35,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 1,
+        "leaf_targets": 2,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-bool-2",
+      "predicted": {
+        "targets": 222,
+        "unique": 222,
+        "total": 222,
+        "eligible": 222,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 32,
+        "leaf_targets": 64,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 222,
+        "unique": 222,
+        "total": 222,
+        "eligible": 222,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 32,
+        "leaf_targets": 64,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-fixed-string-2",
+      "predicted": {
+        "targets": 318,
+        "unique": 318,
+        "total": 318,
+        "eligible": 318,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 32,
+        "leaf_targets": 160,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 318,
+        "unique": 318,
+        "total": 318,
+        "eligible": 318,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 32,
+        "leaf_targets": 160,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-inner-2",
+      "predicted": {
+        "targets": 1786,
+        "unique": 1786,
+        "total": 1786,
+        "eligible": 1786,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 324,
+        "leaf_targets": 648,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 1786,
+        "unique": 1786,
+        "total": 1786,
+        "eligible": 1786,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 324,
+        "leaf_targets": 648,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-bool-2",
+      "predicted": {
+        "targets": 446,
+        "unique": 446,
+        "total": 446,
+        "eligible": 446,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 64,
+        "leaf_targets": 128,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 446,
+        "unique": 446,
+        "total": 446,
+        "eligible": 446,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 64,
+        "leaf_targets": 128,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-bool-3",
+      "predicted": {
+        "targets": 1094,
+        "unique": 1094,
+        "total": 1094,
+        "eligible": 1094,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 486,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 1094,
+        "unique": 1094,
+        "total": 1094,
+        "eligible": 1094,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 486,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-fixed-string-3",
+      "predicted": {
+        "targets": 1823,
+        "unique": 1823,
+        "total": 1823,
+        "eligible": 1823,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 1215,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 1823,
+        "unique": 1823,
+        "total": 1823,
+        "eligible": 1823,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 1215,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-inner-3",
+      "predicted": {
+        "targets": 2110,
+        "unique": 2110,
+        "total": 2110,
+        "eligible": 2110,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "actual": {
+        "error": "GOAL_BUDGET exceeds 2000 obligations"
+      },
+      "passed": true
+    },
+    {
+      "name": "five-bool-open",
+      "predicted": {
+        "targets": 973,
+        "unique": 973,
+        "total": 973,
+        "eligible": 973,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 486,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 973,
+        "unique": 973,
+        "total": 973,
+        "eligible": 973,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 486,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "five-fixed-string-open",
+      "predicted": {
+        "targets": 1702,
+        "unique": 1702,
+        "total": 1702,
+        "eligible": 1702,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 1215,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 1702,
+        "unique": 1702,
+        "total": 1702,
+        "eligible": 1702,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 1215,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-inner-open",
+      "predicted": {
+        "targets": 1948,
+        "unique": 1948,
+        "total": 1948,
+        "eligible": 1948,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 1948,
+        "unique": 1948,
+        "total": 1948,
+        "eligible": 1948,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "six-bool-open",
+      "predicted": {
+        "targets": 2917,
+        "unique": 2917,
+        "total": 2917,
+        "eligible": 2917,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 729,
+        "leaf_targets": 1458,
+        "pairwise": 0
+      },
+      "actual": {
+        "error": "GOAL_BUDGET exceeds 2000 obligations"
+      },
+      "passed": true
+    },
+    {
+      "name": "equal-array-and-string",
+      "predicted": {
+        "targets": 318,
+        "unique": 318,
+        "total": 318,
+        "eligible": 318,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 32,
+        "leaf_targets": 160,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 318,
+        "unique": 318,
+        "total": 318,
+        "eligible": 318,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 32,
+        "leaf_targets": 160,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "equal-zero-array",
+      "predicted": {
+        "targets": 16,
+        "unique": 16,
+        "total": 17,
+        "eligible": 16,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 16,
+        "unique": 16,
+        "total": 17,
+        "eligible": 16,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 0,
+        "leaf_targets": 0,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "equal-empty-string",
+      "predicted": {
+        "targets": 1580,
+        "unique": 1580,
+        "total": 1580,
+        "eligible": 1580,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 1580,
+        "unique": 1580,
+        "total": 1580,
+        "eligible": 1580,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "optional-1",
+      "predicted": {
+        "targets": 68,
+        "unique": 68,
+        "total": 68,
+        "eligible": 68,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 27,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 68,
+        "unique": 68,
+        "total": 68,
+        "eligible": 68,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 27,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "optional-2",
+      "predicted": {
+        "targets": 131,
+        "unique": 131,
+        "total": 131,
+        "eligible": 131,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 72,
+        "pairwise": 36
+      },
+      "actual": {
+        "targets": 131,
+        "unique": 131,
+        "total": 131,
+        "eligible": 131,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 72,
+        "pairwise": 36
+      },
+      "passed": true
+    },
+    {
+      "name": "optional-4",
+      "predicted": {
+        "targets": 365,
+        "unique": 365,
+        "total": 365,
+        "eligible": 365,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 270,
+        "pairwise": 216
+      },
+      "actual": {
+        "targets": 365,
+        "unique": 365,
+        "total": 365,
+        "eligible": 365,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 270,
+        "pairwise": 216
+      },
+      "passed": true
+    },
+    {
+      "name": "optional-8",
+      "predicted": {
+        "targets": 1265,
+        "unique": 1265,
+        "total": 1265,
+        "eligible": 1265,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 1098,
+        "pairwise": 1008
+      },
+      "actual": {
+        "targets": 1265,
+        "unique": 1265,
+        "total": 1265,
+        "eligible": 1265,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 9,
+        "leaf_targets": 1098,
+        "pairwise": 1008
+      },
+      "passed": true
+    },
+    {
+      "name": "optional-9",
+      "predicted": {
+        "targets": 284,
+        "unique": 284,
+        "total": 285,
+        "eligible": 285,
+        "not_applicable": 0,
+        "excluded": 1,
+        "leaf_paths": 9,
+        "leaf_targets": 99,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 284,
+        "unique": 284,
+        "total": 285,
+        "eligible": 285,
+        "not_applicable": 0,
+        "excluded": 1,
+        "leaf_paths": 9,
+        "leaf_targets": 99,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "pair-1999",
+      "predicted": {
+        "targets": 1999,
+        "unique": 1999,
+        "total": 1999,
+        "eligible": 1999,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 24
+      },
+      "actual": {
+        "targets": 1999,
+        "unique": 1999,
+        "total": 1999,
+        "eligible": 1999,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 24
+      },
+      "passed": true
+    },
+    {
+      "name": "pair-2000",
+      "predicted": {
+        "targets": 2000,
+        "unique": 2000,
+        "total": 2000,
+        "eligible": 2000,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 24
+      },
+      "actual": {
+        "targets": 2000,
+        "unique": 2000,
+        "total": 2000,
+        "eligible": 2000,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 24
+      },
+      "passed": true
+    },
+    {
+      "name": "pair-2001",
+      "predicted": {
+        "targets": 2001,
+        "unique": 2001,
+        "total": 2001,
+        "eligible": 2001,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 24
+      },
+      "actual": {
+        "error": "GOAL_BUDGET exceeds 2000 obligations"
+      },
+      "passed": true
+    },
+    {
+      "name": "unary-2001",
+      "predicted": {
+        "targets": 2001,
+        "unique": 2001,
+        "total": 2001,
+        "eligible": 2001,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "actual": {
+        "error": "GOAL_BUDGET exceeds 2000 obligations"
+      },
+      "passed": true
+    },
+    {
+      "name": "equal-pair-2000",
+      "predicted": {
+        "targets": 2000,
+        "unique": 2000,
+        "total": 2000,
+        "eligible": 2000,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 1215,
+        "pairwise": 112
+      },
+      "actual": {
+        "targets": 2000,
+        "unique": 2000,
+        "total": 2000,
+        "eligible": 2000,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 1215,
+        "pairwise": 112
+      },
+      "passed": true
+    },
+    {
+      "name": "equal-pair-2001",
+      "predicted": {
+        "targets": 2001,
+        "unique": 2001,
+        "total": 2001,
+        "eligible": 2001,
+        "not_applicable": 0,
+        "excluded": 0,
+        "leaf_paths": 243,
+        "leaf_targets": 1215,
+        "pairwise": 112
+      },
+      "actual": {
+        "error": "GOAL_BUDGET exceeds 2000 obligations"
+      },
+      "passed": true
+    },
+    {
+      "name": "inactive-2000",
+      "predicted": {
+        "targets": 2000,
+        "unique": 2000,
+        "total": 2001,
+        "eligible": 2000,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "actual": {
+        "targets": 2000,
+        "unique": 2000,
+        "total": 2001,
+        "eligible": 2000,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "inactive-2001",
+      "predicted": {
+        "targets": 2001,
+        "unique": 2001,
+        "total": 2002,
+        "eligible": 2001,
+        "not_applicable": 1,
+        "excluded": 1,
+        "leaf_paths": 486,
+        "leaf_targets": 972,
+        "pairwise": 0
+      },
+      "actual": {
+        "error": "GOAL_BUDGET exceeds 2000 obligations"
+      },
+      "passed": true
+    }
+  ]
+}

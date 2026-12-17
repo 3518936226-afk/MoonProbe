@@ -1,0 +1,7 @@
+import {
+  "3518936226-afk/moonprobe/stream",
+  "3518936226-afk/moonprobe/engine" @probe,
+  "moonbitlang/core/encoding/utf8",
+}
+
+pkgtype(kind: "executable")

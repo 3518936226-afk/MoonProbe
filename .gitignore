@@ -7,3 +7,7 @@
 *.exe
 *.obj
 *.o
+
+# Local competition notes belong to the participant.
+/FINAL_REVIEW.md
+/docs/CONTEST.md

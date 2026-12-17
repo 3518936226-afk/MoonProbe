@@ -1,0 +1,56 @@
+{
+  "baseline_commit": "95a6278db6f183f161b6f74abe176eb7f0c18650",
+  "baseline_digest": "cc8d0f33e6948c38cc5ccbb891cf1b8ea003d8998881d9032a58e16ec6873035",
+  "current_digest": "dbbc98e2f1a0e25a4c18b27f5a18c5d1bf0de9d0f13c48375a17128cffe58a56",
+  "fixture_digest": "29080bc13b0d7b9f45ae89caa9cc832fe3076c9a044bdd3ee4ad49610b3bb957",
+  "probe_digest": "40c6d4093996eae9e43db44f7afdbc2f4ad68154365ae2005b0ed4b54cabcf13",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0",
+  "platform": [
+    "Windows",
+    "AMD64"
+  ],
+  "order": [
+    "baseline",
+    "fixed",
+    "fixed",
+    "baseline"
+  ],
+  "verified": {
+    "checksum": 47220,
+    "corpus_len": 11,
+    "report_hash": "8c2aa77b1b1a637ee02250cc0d1f5003615418f75cec8ec5e028e6402a54676b",
+    "replay_hash": "f5a297382fa981bde88c0779a9ce734c7a66f4a9ff32d761cf908145bed7f718"
+  },
+  "timing": {
+    "baseline": {
+      "generation_ms_100": {
+        "n": 14,
+        "median": 71.20925,
+        "min": 61.97789999999998,
+        "max": 109.8269
+      },
+      "replay_ms_300": {
+        "n": 14,
+        "median": 24.659250000000014,
+        "min": 23.176699999999983,
+        "max": 37.66100000000003
+      }
+    },
+    "fixed": {
+      "generation_ms_100": {
+        "n": 14,
+        "median": 78.15290000000002,
+        "min": 65.68140000000005,
+        "max": 100
+      },
+      "replay_ms_300": {
+        "n": 14,
+        "median": 8.422449999999998,
+        "min": 7.484299999999962,
+        "max": 11.86269999999999
+      }
+    }
+  }
+}

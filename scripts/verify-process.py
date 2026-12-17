@@ -12,6 +12,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from source_identity import source_identity
 parser = argparse.ArgumentParser()
 parser.add_argument('--out', required=True)
 options = parser.parse_args()
@@ -39,8 +41,8 @@ def run(name, args, expected):
                             capture_output=True, timeout=45)
     (OUT / (name + '.stdout.log')).write_bytes(result.stdout)
     (OUT / (name + '.stderr.log')).write_bytes(result.stderr)
-    check(name, result.returncode == expected)
     save(name + '.command.json', {'argv': [str(EXE), *map(str, args)], 'exit': result.returncode})
+    check(name, result.returncode == expected)
     return result
 
 def config(name, tool, args, timeout=2000, family='python_url_form'):
@@ -52,6 +54,77 @@ def config(name, tool, args, timeout=2000, family='python_url_form'):
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def verify_process_replay(spec, fixture):
+    # Reuse actual generated witnesses. Only the child responses are synthetic.
+    envelope = read(OUT / 'default/corpus/entries.json')
+    entries = [e for e in envelope['entries'] if e['reduced_input'] == {'value': ''}]
+    pair = next(e for e in entries if 'context' in e['original_input'])
+    equal = next(e for e in entries if e['original_input'] == e['reduced_input'])
+    signatures = {
+        'ok': None,
+        'empty': {'stage': 'OUTPUT_SCHEMA', 'code': 'MIN_ITEMS', 'path': '/values'},
+        'extra': {'stage': 'OUTPUT_SCHEMA', 'code': 'MAX_ITEMS', 'path': '/values'},
+        'exit': {'stage': 'ADAPTER', 'code': 'PROCESS_EXIT', 'path': ''},
+    }
+    # Each row specifies two independent child responses and the expected
+    # verdict and witness. Equal signatures keep the compact legacy row.
+    scenarios = [
+        ('original-only', 'empty', 'ok', 'reproduced', 'original'),
+        ('reduced-only', 'ok', 'empty', 'reproduced', 'reduced'),
+        ('original-changed', 'extra', 'empty', 'different_failure', 'original'),
+        ('reduced-changed', 'empty', 'extra', 'different_failure', 'reduced'),
+        ('both-changed', 'extra', 'exit', 'different_failure', 'reduced'),
+        ('original-changed-only', 'exit', 'ok', 'different_failure', 'original'),
+        ('reduced-changed-only', 'ok', 'exit', 'different_failure', 'reduced'),
+        ('same-new-signature', 'extra', 'extra', 'different_failure', 'reduced'),
+        ('both-reproduced', 'empty', 'empty', 'reproduced', 'reduced'),
+        ('both-fixed', 'ok', 'ok', 'fixed', 'reduced'),
+        ('equal-inputs', 'empty', 'empty', 'reproduced', 'reduced'),
+    ]
+    log = TMP / 'replay-inputs.jsonl'
+    seen = []
+    observations = []
+    for label, full, small, status, selected in scenarios:
+        name = 'replay-' + label
+        entry = equal if label == 'equal-inputs' else pair
+        corpus = OUT / name
+        corpus.mkdir()
+        save(corpus / 'entries.json', {**envelope, 'entries': [entry]})
+        cfg = config(name, fixture, ['replay', full, small])
+        failed = int(status != 'fixed')
+        result = run(name, ['replay', spec, corpus, '--process', cfg], failed)
+        report = json.loads(result.stdout)
+        by_input = {'original': signatures[full], 'reduced': signatures[small]}
+        row = {'status': status, 'original_signature': signatures['empty'],
+               'actual_signature': by_input[selected], 'input': entry[selected + '_input']}
+        if full != small:
+            row['by_input'] = by_input
+        check(name + '-report', report['failed'] == failed and report['passed'] == 1 - failed
+              and report['results'] == [row])
+        calls = [json.loads(line) for line in log.read_text(encoding='utf-8').splitlines()]
+        new = calls[len(seen):]
+        want = [entry['original_input']]
+        if entry['original_input'] != entry['reduced_input']:
+            want.append(entry['reduced_input'])
+        check(name + '-invocations', calls[:len(seen)] == seen and len(new) == len(want)
+              and all(new.count(value) == 1 for value in want))
+        seen = calls
+        observations.append({'id': label, 'exit': result.returncode, 'calls': len(new),
+                             'result': report['results'][0]})
+    # A malformed second entry must prevent invoking even the valid first one.
+    invalid = OUT / 'replay-invalid'
+    invalid.mkdir()
+    save(invalid / 'entries.json', {**envelope, 'entries': [pair, {**equal, 'original_input': {}}]})
+    invalid_cfg = config('replay-invalid', fixture, ['replay', 'ok', 'ok'])
+    bad = run('replay-invalid', ['replay', spec, invalid, '--process', invalid_cfg], 2)
+    check('replay-invalid-classified', b'CORPUS_INVALID' in bad.stderr and not bad.stdout)
+    check('replay-invalid-no-invocations',
+          [json.loads(line) for line in log.read_text(encoding='utf-8').splitlines()] == seen)
+    save('synthetic-replay.json', observations)
+    return {'scenarios': len(observations), 'calls': len(seen), 'invalid_corpus_calls': 0}
+
 
 spec = ROOT / 'examples/url-query.json'
 default = config('stdlib-default', ROOT / 'tools/url_query.py', [])
@@ -87,9 +160,10 @@ for value in ['', 'a&b=c', '+ %', '中文', '🙂', '\x00', 'line\nnext']:
     semantic.append(row)
 save('semantic-roundtrip.json', semantic)
 
-# Failure-injection fixtures below verify OS transport, not upstream defects.
+# Failure-injection fixtures below verify replay and OS transport, not upstream defects.
 fixture = TMP / 'fixture tool.py'
 shutil.copy2(ROOT / 'fixtures/process_fixture.py', fixture)
+replay_stats = verify_process_replay(spec, fixture)
 echo = ROOT / 'examples/echo.json'
 for mode, expected_code in [('echo', None), ('argv', None), ('cwd', None),
     ('exit', 'PROCESS_EXIT'), ('json', 'PROCESS_JSON'), ('duplicate', 'PROCESS_JSON'),
@@ -134,16 +208,14 @@ bad['cwd'] = 'C:/Windows/Temp'
 save('c-drive-denied.config.json', bad)
 run('c-drive-denied', ['test', spec, '--process', OUT / 'c-drive-denied.config.json', '--out', OUT / 'c-drive-result'], 2)
 check('transport-temp-files-cleaned', not list(TMP.glob('.moonprobe-*.tmp')))
-tracked = subprocess.check_output(['git', 'ls-files'], cwd=ROOT, text=True).splitlines()
-bindings = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in tracked if (ROOT / p).is_file()}
-summary = {'status': 'passed', 'checks': checks, 'source_commit': subprocess.check_output(
-    ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'source_files_sha256': bindings,
+summary = {'status': 'passed', 'checks': checks, **source_identity(ROOT, bindings=True),
     'binary_sha256': hashlib.sha256(EXE.read_bytes()).hexdigest(), 'python': sys.version,
     'real_case': {'kind': 'stdlib_configuration_contract_mismatch', 'upstream_bug_claimed': False,
                  'default_failed': baseline['failed'], 'generated': baseline['generated_cases'],
                  'signature_groups': baseline['failure_signature_count'], 'minimal_input': {'value': ''},
                  'fixed_failed': 0},
     'reference': 'https://docs.python.org/3.12/library/urllib.parse.html#urllib.parse.parse_qs',
-    'synthetic_transport_modes': 12, 'independent_human_trial': False}
+    'synthetic_replay': replay_stats, 'synthetic_transport_modes': 12, 'independent_human_trial': False}
 save('summary.json', summary)
-print(json.dumps({'status': 'passed', 'checks': len(checks), 'real_case': summary['real_case']}, ensure_ascii=False))
+print(json.dumps({'status': 'passed', 'checks': len(checks),
+                  'synthetic_replay': replay_stats, 'real_case': summary['real_case']}, ensure_ascii=False))

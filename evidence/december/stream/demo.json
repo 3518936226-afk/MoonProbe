@@ -1,0 +1,14 @@
+{
+  "upstream": "vercel/ai#16230",
+  "originalBytes": 40,
+  "originalCuts": 39,
+  "reduced": "{\"a\":\"\\u1234\"}",
+  "cuts": [
+    11
+  ],
+  "attempts": 66,
+  "oldReplay": "FAIL",
+  "newReplay": "PASS",
+  "newPartitions": 8192,
+  "exhaustive": true
+}

@@ -1,0 +1,682 @@
+{
+  "status": "PASS",
+  "node": "v24.20.0",
+  "seed": 20261213,
+  "budget": 16,
+  "control": "Unsplit input supplies 00 for every pair",
+  "exhaustive": {
+    "minBytes": 2,
+    "maxBytes": 14,
+    "nonemptyPlansPerMode": 16369
+  },
+  "comparisons": [
+    {
+      "bytes": 2,
+      "baseline": {
+        "plans": 1,
+        "singles": 1,
+        "chunks": 2,
+        "pairs": 0,
+        "complete": 0,
+        "both": 0,
+        "leftOnly": 0,
+        "rightOnly": 0,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 1,
+        "singles": 1,
+        "chunks": 2,
+        "pairs": 0,
+        "complete": 0,
+        "both": 0,
+        "leftOnly": 0,
+        "rightOnly": 0,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 3,
+      "baseline": {
+        "plans": 3,
+        "singles": 2,
+        "chunks": 7,
+        "pairs": 1,
+        "complete": 1,
+        "both": 1,
+        "leftOnly": 1,
+        "rightOnly": 1,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 3,
+        "singles": 2,
+        "chunks": 7,
+        "pairs": 1,
+        "complete": 1,
+        "both": 1,
+        "leftOnly": 1,
+        "rightOnly": 1,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 4,
+      "baseline": {
+        "plans": 7,
+        "singles": 3,
+        "chunks": 19,
+        "pairs": 3,
+        "complete": 3,
+        "both": 3,
+        "leftOnly": 3,
+        "rightOnly": 3,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 7,
+        "singles": 3,
+        "chunks": 19,
+        "pairs": 3,
+        "complete": 3,
+        "both": 3,
+        "leftOnly": 3,
+        "rightOnly": 3,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 5,
+      "baseline": {
+        "plans": 15,
+        "singles": 4,
+        "chunks": 47,
+        "pairs": 6,
+        "complete": 6,
+        "both": 6,
+        "leftOnly": 6,
+        "rightOnly": 6,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 15,
+        "singles": 4,
+        "chunks": 47,
+        "pairs": 6,
+        "complete": 6,
+        "both": 6,
+        "leftOnly": 6,
+        "rightOnly": 6,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 8,
+      "baseline": {
+        "plans": 16,
+        "singles": 7,
+        "chunks": 46,
+        "pairs": 21,
+        "complete": 21,
+        "both": 21,
+        "leftOnly": 21,
+        "rightOnly": 21,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 7,
+        "chunks": 50,
+        "pairs": 21,
+        "complete": 21,
+        "both": 21,
+        "leftOnly": 21,
+        "rightOnly": 21,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 14,
+      "baseline": {
+        "plans": 16,
+        "singles": 13,
+        "chunks": 46,
+        "pairs": 78,
+        "complete": 78,
+        "both": 78,
+        "leftOnly": 78,
+        "rightOnly": 78,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 9,
+        "chunks": 77,
+        "pairs": 78,
+        "complete": 78,
+        "both": 78,
+        "leftOnly": 78,
+        "rightOnly": 78,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 15,
+      "baseline": {
+        "plans": 16,
+        "singles": 14,
+        "chunks": 46,
+        "pairs": 91,
+        "complete": 91,
+        "both": 91,
+        "leftOnly": 91,
+        "rightOnly": 91,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 9,
+        "chunks": 81,
+        "pairs": 91,
+        "complete": 91,
+        "both": 91,
+        "leftOnly": 91,
+        "rightOnly": 91,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 16,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 46,
+        "pairs": 105,
+        "complete": 105,
+        "both": 105,
+        "leftOnly": 105,
+        "rightOnly": 105,
+        "missing": null
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 9,
+        "chunks": 85,
+        "pairs": 105,
+        "complete": 105,
+        "both": 105,
+        "leftOnly": 105,
+        "rightOnly": 105,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 17,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 47,
+        "pairs": 120,
+        "complete": 105,
+        "both": 120,
+        "leftOnly": 116,
+        "rightOnly": 109,
+        "missing": {
+          "10": true,
+          "11": true,
+          "a": 1,
+          "b": 12,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 9,
+        "chunks": 89,
+        "pairs": 120,
+        "complete": 120,
+        "both": 120,
+        "leftOnly": 120,
+        "rightOnly": 120,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 18,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 48,
+        "pairs": 136,
+        "complete": 105,
+        "both": 136,
+        "leftOnly": 121,
+        "rightOnly": 119,
+        "missing": {
+          "10": true,
+          "11": true,
+          "a": 1,
+          "b": 4,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 9,
+        "chunks": 93,
+        "pairs": 136,
+        "complete": 136,
+        "both": 136,
+        "leftOnly": 136,
+        "rightOnly": 136,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 31,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 61,
+        "pairs": 435,
+        "complete": 105,
+        "both": 435,
+        "leftOnly": 198,
+        "rightOnly": 237,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": true
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 8,
+        "chunks": 144,
+        "pairs": 435,
+        "complete": 435,
+        "both": 435,
+        "leftOnly": 435,
+        "rightOnly": 435,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 32,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 62,
+        "pairs": 465,
+        "complete": 105,
+        "both": 465,
+        "leftOnly": 212,
+        "rightOnly": 238,
+        "missing": {
+          "10": true,
+          "11": true,
+          "a": 1,
+          "b": 4,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 8,
+        "chunks": 148,
+        "pairs": 465,
+        "complete": 465,
+        "both": 465,
+        "leftOnly": 465,
+        "rightOnly": 465,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 33,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 63,
+        "pairs": 496,
+        "complete": 105,
+        "both": 496,
+        "leftOnly": 228,
+        "rightOnly": 237,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 8,
+        "chunks": 152,
+        "pairs": 496,
+        "complete": 496,
+        "both": 496,
+        "leftOnly": 496,
+        "rightOnly": 496,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 64,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 94,
+        "pairs": 1953,
+        "complete": 105,
+        "both": 1953,
+        "leftOnly": 492,
+        "rightOnly": 438,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 7,
+        "chunks": 338,
+        "pairs": 1953,
+        "complete": 1953,
+        "both": 1953,
+        "leftOnly": 1953,
+        "rightOnly": 1953,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 128,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 158,
+        "pairs": 8001,
+        "complete": 105,
+        "both": 8001,
+        "leftOnly": 1005,
+        "rightOnly": 885,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 5,
+        "chunks": 783,
+        "pairs": 8001,
+        "complete": 8001,
+        "both": 8001,
+        "leftOnly": 8001,
+        "rightOnly": 8001,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 256,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 286,
+        "pairs": 32385,
+        "complete": 105,
+        "both": 32385,
+        "leftOnly": 1298,
+        "rightOnly": 2512,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 4,
+        "chunks": 1550,
+        "pairs": 32385,
+        "complete": 32385,
+        "both": 32385,
+        "leftOnly": 32385,
+        "rightOnly": 32385,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 512,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 542,
+        "pairs": 130305,
+        "complete": 105,
+        "both": 130305,
+        "leftOnly": 3490,
+        "rightOnly": 4160,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 3,
+        "chunks": 3596,
+        "pairs": 130305,
+        "complete": 130305,
+        "both": 130305,
+        "leftOnly": 130305,
+        "rightOnly": 130305,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 1024,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 1054,
+        "pairs": 522753,
+        "complete": 105,
+        "both": 522753,
+        "leftOnly": 8838,
+        "rightOnly": 6492,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 2,
+        "chunks": 7179,
+        "pairs": 522753,
+        "complete": 522753,
+        "both": 522753,
+        "leftOnly": 522753,
+        "rightOnly": 522753,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 2048,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 2078,
+        "pairs": 2094081,
+        "complete": 105,
+        "both": 2094081,
+        "leftOnly": 15107,
+        "rightOnly": 15583,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 1,
+        "chunks": 16393,
+        "pairs": 2094081,
+        "complete": 2094081,
+        "both": 2094081,
+        "leftOnly": 2094081,
+        "rightOnly": 2094081,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 4095,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 4125,
+        "pairs": 8378371,
+        "complete": 105,
+        "both": 8378371,
+        "leftOnly": 28155,
+        "rightOnly": 33240,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 0,
+        "chunks": 32768,
+        "pairs": 8378371,
+        "complete": 8378371,
+        "both": 8378371,
+        "leftOnly": 8378371,
+        "rightOnly": 8378371,
+        "missing": null
+      }
+    },
+    {
+      "bytes": 4096,
+      "baseline": {
+        "plans": 16,
+        "singles": 15,
+        "chunks": 4126,
+        "pairs": 8382465,
+        "complete": 105,
+        "both": 8382465,
+        "leftOnly": 28519,
+        "rightOnly": 32891,
+        "missing": {
+          "10": false,
+          "11": true,
+          "a": 1,
+          "b": 2,
+          "01": false
+        }
+      },
+      "pairwise": {
+        "plans": 16,
+        "singles": 0,
+        "chunks": 32776,
+        "pairs": 8382465,
+        "complete": 8382465,
+        "both": 8382465,
+        "leftOnly": 8382465,
+        "rightOnly": 8382465,
+        "missing": null
+      }
+    }
+  ],
+  "extraSeeds": [
+    {
+      "seed": 0,
+      "plans": 16,
+      "singles": 0,
+      "chunks": 32776,
+      "pairs": 8382465,
+      "complete": 8382465,
+      "both": 8382465,
+      "leftOnly": 8382465,
+      "rightOnly": 8382465,
+      "missing": null
+    },
+    {
+      "seed": -1,
+      "plans": 16,
+      "singles": 0,
+      "chunks": 32776,
+      "pairs": 8382465,
+      "complete": 8382465,
+      "both": 8382465,
+      "leftOnly": 8382465,
+      "rightOnly": 8382465,
+      "missing": null
+    },
+    {
+      "seed": 2147483647,
+      "plans": 16,
+      "singles": 0,
+      "chunks": 32776,
+      "pairs": 8382465,
+      "complete": 8382465,
+      "both": 8382465,
+      "leftOnly": 8382465,
+      "rightOnly": 8382465,
+      "missing": null
+    },
+    {
+      "seed": -2147483648,
+      "plans": 16,
+      "singles": 0,
+      "chunks": 32776,
+      "pairs": 8382465,
+      "complete": 8382465,
+      "both": 8382465,
+      "leftOnly": 8382465,
+      "rightOnly": 8382465,
+      "missing": null
+    }
+  ],
+  "onePlanChecks": 21,
+  "repeatedSchedules": 4,
+  "synthetic": {
+    "bytes": 32,
+    "directedTotal": 930,
+    "singletonTotal": 31,
+    "baseline": {
+      "directed": 450,
+      "singleton": 15
+    },
+    "pairwise": {
+      "directed": 930,
+      "singleton": 8
+    }
+  }
+}

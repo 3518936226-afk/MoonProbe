@@ -1,0 +1,77 @@
+"""Run the portable and JS-only MoonBit snippets printed in the *packaged* README."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from moonprobe_env import use_sdk
+
+
+def require(ok, error):
+    if not ok:
+        raise RuntimeError(error)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--archive',type=Path,required=True)
+    ap.add_argument('--out',type=Path,required=True)
+    args = ap.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    temp = out/'tmp'
+    temp.mkdir()
+    os.environ.update(TEMP=str(temp),TMP=str(temp),TMPDIR=str(temp),
+                      NODE_COMPILE_CACHE=str(temp/'node'),GIT_ALLOW_PROTOCOL='file')
+    with zipfile.ZipFile(args.archive) as z:
+        names = z.namelist()
+        require(len(set(names)) == len(names), 'duplicate archive path')
+        for name in names:
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and '..' not in path.parts and ':' not in name
+                    and '\\' not in name, 'invalid path in archive')
+        config = z.read('moon.mod').decode()
+        readme = re.search(r'(?m)^readme\s*=\s*"([^"]+)"',config)[1]
+        text = z.read(readme).decode().replace('\r\n','\n')
+        links = re.findall(r'\]\(([^)]+)\)',text)
+        for href in links:
+            require(href in names, 'broken package link '+href)
+        blocks = re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',text)
+        require(len(blocks)==5, 'expected four portable snippets and a JS async entry')
+        z.extractall(out/'probe')
+    (out/'consumer').mkdir()
+    files = ['moon.work','consumer/moon.mod','consumer/moon.pkg','consumer/main.mbt']
+    for name, block in zip(files, blocks[:4], strict=True):
+        (out/name).write_bytes(block.encode())
+    results = {}
+    for target in ('js','wasm-gc','wasm'):
+        cmd = ['moon','run','consumer','--target',target,'--deny-warn']
+        result = subprocess.run(cmd,cwd=out,capture_output=True,timeout=100)
+        (out/(target+'.log')).write_bytes(result.stdout+result.stderr)
+        require(result.returncode == 0 and result.stdout.strip() == b'PASS',
+                target+' consumer failed\n'+result.stderr.decode('utf8','replace')[-1000:])
+        results[target] = 'PASS'
+    (out/'consumer/main.mbt').write_bytes(blocks[4].encode())
+    async_js = subprocess.run(['moon','run','consumer','--target','js','--deny-warn'],
+                              cwd=out,capture_output=True,timeout=100)
+    (out/'async-js.log').write_bytes(async_js.stdout+async_js.stderr)
+    require(async_js.returncode == 0 and async_js.stdout.strip() == b'PASS',
+            'async JS consumer failed '+async_js.stderr.decode('utf8','replace')[-1000:])
+    (out/'consumer/main.mbt').write_bytes(blocks[3].encode())
+    report = dict(asyncJS='PASS', status='PASS', archiveSHA256=hashlib.sha256(args.archive.read_bytes()).hexdigest(),
+                  archiveBytes=args.archive.stat().st_size, archiveEntries=len(names), readme=readme,
+                  links=links, examples=len(blocks), targets=results)
+    (out/'guide.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')
+    print(json.dumps(report))
+
+
+if __name__ == '__main__':
+    use_sdk(ROOT)
+    main()

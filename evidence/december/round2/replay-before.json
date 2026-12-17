@@ -1,0 +1,25 @@
+{
+  "originalCuts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "reducedCuts": [
+    7
+  ],
+  "partialFix": "PASS",
+  "completeFix": "PASS",
+  "changed": "FAIL",
+  "getter": "PASS",
+  "invalid": 10,
+  "rejected": 1,
+  "invalidObserverCalls": 36,
+  "status": "FAIL"
+}

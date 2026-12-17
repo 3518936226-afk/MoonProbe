@@ -1,9 +1,10 @@
-param([string]$OutDir = '')
+param([string]$OutDir = '', [string]$Python = $env:MOONPROBE_PYTHON)
 . "$PSScriptRoot\env.ps1"
 if (!$OutDir) { $OutDir="$ProjectRoot\work\benchmark-$([DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfff'))" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 Push-Location $ProjectRoot
 try {
+  $source = Get-MoonProbeSource -Python $Python
   $results=@()
   foreach ($workload in @('generate','execute','shrink')) {
     $raw = & "$ProjectRoot\work\bin\moonprobe.exe" bench "$ProjectRoot\examples\extract-deadline.json" --workload $workload --repeat 20
@@ -17,5 +18,6 @@ try {
   $comparison=& "$ProjectRoot\work\bin\moonprobe.exe" bench "$ProjectRoot\examples\extract-deadline.json" --workload compare --repeat 20
   if($LASTEXITCODE){throw 'Algorithm comparison failed'}
   $comparison | Set-Content "$OutDir\comparison.json" -Encoding utf8NoBOM
-  @{utc=[DateTime]::UtcNow.ToString('o');source_commit=(& git rev-parse HEAD);toolchain=(& $Moon version --all);compiler=(& $Gcc --version | Select-Object -First 1);platform=[Environment]::OSVersion.VersionString;architecture=[Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString();build_mode='release -O2, synchronous runtime subset';results=$results} | ConvertTo-Json -Depth 40 | Set-Content "$OutDir\summary.json" -Encoding utf8NoBOM
+  $summary = $source + @{utc=[DateTime]::UtcNow.ToString('o');toolchain=(& $Moon version --all);compiler=(& $Gcc --version | Select-Object -First 1);platform=[Environment]::OSVersion.VersionString;architecture=[Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString();build_mode='release -O2, synchronous runtime subset';results=$results}
+  $summary | ConvertTo-Json -Depth 40 | Set-Content "$OutDir\summary.json" -Encoding utf8NoBOM
 } finally { Pop-Location }

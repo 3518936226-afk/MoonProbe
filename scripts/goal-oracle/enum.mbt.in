@@ -1,0 +1,26 @@
+///|
+fn probe(raw : String, seed : Int32, limit : Int32) -> Json {
+  let spec = try {
+    @engine.load_spec(@engine.parse_bounded_json(raw))
+  } catch {
+    @engine.Invalid(msg) => return { "invalid": msg }
+  }
+  let run = @engine.generate_result(spec, seed, limit) catch {
+    @engine.Invalid(msg) => return { "error": msg }
+  }
+  {
+    "name": spec.name,
+    "coverage": run.coverage,
+    "cases": run.cases.map(c => @engine.case_json(c, seed)),
+  }
+}
+
+///|
+fn main {
+  let inputs : Array[String] = [
+__SPECS__
+  ]
+  for raw in inputs {
+    println(@engine.canonical(probe(raw, __SEED__, __CASES__)))
+  }
+}

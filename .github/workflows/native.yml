@@ -9,7 +9,7 @@ permissions:
 jobs:
   native:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +29,9 @@ jobs:
             throw 'Verification requires a D-drive workspace for local process transport.'
           }
           "MOONPROBE_GCC_BIN=$env:MSYS2_LOCATION\mingw64\bin" >> $env:GITHUB_ENV
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.20.0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,17 +39,53 @@ jobs:
       - name: Install content-pinned MoonBit
         shell: pwsh
         run: ./scripts/install-toolchain.ps1
+      - name: Check SDK installation retries without network access
+        shell: pwsh
+        run: ./scripts/test-install-toolchain.ps1 -OutDir "$env:GITHUB_WORKSPACE/work/sdk-retry"
       - name: Install hash-pinned development oracle
         shell: pwsh
         run: ./scripts/setup-depth.ps1 -Python (Get-Command python.exe).Source
       - name: Native, real process, differential, mutation and benchmark gates
         shell: pwsh
-        run: ./scripts/verify-all.ps1 -Python (Get-Command python.exe).Source -OutDir "$env:GITHUB_WORKSPACE/work/ci"
-      - name: Portable library and unpacked registry package
+        run: ./scripts/verify-all.ps1 -MutationJobs 3 -Python (Get-Command python.exe).Source -OutDir "$env:GITHUB_WORKSPACE/work/ci"
+      - name: Verify the local preview candidate in a disposable workspace
         shell: pwsh
-        run: ./scripts/verify-package.ps1 -OutDir "$env:GITHUB_WORKSPACE/work/ci/package"
+        run: python -B scripts/preview-candidate.py --baseline work/ci/stream/preview --out work/ci/preview-candidate
+      - name: Apply and validate the maintainer review kit in a fresh core tree
+        shell: pwsh
+        run: python -B scripts/package-review.py --candidate work/ci/preview-candidate --out work/ci/preview-review
+      - name: Run an offline Node trial from a clean ZIP extraction
+        shell: pwsh
+        run: python -B scripts/package-cli.py --baseline work/ci/stream/preview --candidate work/ci/preview-candidate --reference work/ci/stream/semantic --out work/ci/offline-trial
+      - name: Build the self-contained review demo
+        shell: pwsh
+        run: python -B scripts/build-defense.py --capsule work/ci/offline-trial/MoonProbe-Node --out work/ci/offline-trial/MoonProbe-Demo.html > work/ci/offline-trial/demo-build.json
+      - name: Replay browser records with the freshly compiled Node trial
+        shell: pwsh
+        run: python -B scripts/defense/test-replay.py --capsule work/ci/offline-trial/MoonProbe-Node --out work/ci/cross-runtime
+      - name: Recheck the engine against the upstream baseline
+        shell: pwsh
+        run: |
+          $env:MOON_HOME = "$env:GITHUB_WORKSPACE/toolchain"
+          $env:PATH = "$env:MOON_HOME/bin;$env:PATH"
+          python -B scripts/compare-engine.py --coverage --out work/ci/engine-bench
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: native-depth-evidence
-          path: work/ci
+          path: |
+            work/sdk-retry/summary.json
+            work/ci/stream/*.json
+            work/ci/preview-candidate/candidate.json
+            work/ci/preview-review/review.json
+            work/ci/stream/sse-history/*.json
+            work/ci/offline-trial/delivery.json
+            work/ci/offline-trial/demo-build.json
+            work/ci/cross-runtime/cross-replay.json
+            work/ci/independent/summary.json
+            work/ci/mutations/summary.json
+            work/ci/harness/summary.json
+            work/ci/process-case/summary.json
+            work/ci/benchmark/*.json
+            work/ci/engine-bench/*.json
+            work/ci/package/*.txt

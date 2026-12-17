@@ -1,0 +1,4 @@
+[3518936226-afk/moonprobe] test engine/goal_budget_wbtest.mbt:62 ("catalog traversal is independent of the 512-node budget for one input") failed: engine/goal_budget_wbtest.mbt:38:3-41:4@3518936226-afk/moonprobe FAILED: expected 1786 goals and 648 leaf goals, got 1003 and 0
+[3518936226-afk/moonprobe] test engine/goal_budget_wbtest.mbt:70 ("duplicate LENGTH endpoints do not crowd later targets out of the catalog") failed: engine/goal_budget_wbtest.mbt:38:3-41:4@3518936226-afk/moonprobe FAILED: expected 1823 goals and 1215 leaf goals, got 1773 and 1165
+[3518936226-afk/moonprobe] test engine/goal_budget_wbtest.mbt:80 ("a catalog that cannot fit must reject without silently dropping tasks") failed: engine/goal_budget_wbtest.mbt:88:3-88:80@3518936226-afk/moonprobe FAILED: returned a partial catalog
+Total tests: 40, passed: 37, failed: 3.

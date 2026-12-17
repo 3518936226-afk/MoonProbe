@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "cases": 1,
+  "cut": 44,
+  "targets": [
+    "js",
+    "wasm-gc"
+  ],
+  "seed": 20261213,
+  "checked": 257,
+  "before": "FAIL",
+  "fixed": "PASS",
+  "current": "PASS",
+  "replay": {
+    "before": "FAIL",
+    "fixed": "PASS",
+    "current": "PASS"
+  },
+  "offsets": {
+    "before": 0,
+    "fixed": 44,
+    "current": 44
+  },
+  "final": "{\"\":\"'\"}",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0",
+  "pins": {
+    "before": {
+      "commit": "588bff8468f8f8d57a25f949719940a42b0f52ff",
+      "tree": "bd68ddcb4e478fa5d39395e2b3a3f71669c9d695",
+      "version": "0.3.0"
+    },
+    "fixed": {
+      "commit": "4e121f8a6c8e22e1ec332841b37c75dec9a6c107",
+      "tree": "bf1f064b5fe84ab1c5763d35bb1a0409fd071000",
+      "version": "0.3.0"
+    },
+    "current": {
+      "commit": "d86e9b197ee3da89a16e0fbb3afd8b386c1ffee4",
+      "tree": "700c604c275cb9ef7d36bcdcfa15012db794d07a",
+      "version": "0.5.0"
+    }
+  }
+}

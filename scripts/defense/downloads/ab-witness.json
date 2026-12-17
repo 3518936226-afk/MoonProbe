@@ -1,0 +1,1 @@
+{"format":2,"reference":"ab/1","status":"FAIL","original":"QUJB","originalCuts":[1,2],"bytes":"QUI=","cuts":[1],"difference":{"kind":"CODE","event":-1,"control":"OK","observed":"LOST","expectedItem":null,"actualItem":null},"attempts":7,"budgetHit":false,"minimal":true}

@@ -1,0 +1,156 @@
+{
+  "utf8-before-js": {
+    "case": "utf8",
+    "partition": "FAIL",
+    "checked": 1,
+    "exhaustive": false,
+    "whole": [
+      "\u00e9"
+    ],
+    "selected": [
+      "\ufffd\ufffd"
+    ],
+    "reduced": [
+      "\ufffd\ufffd"
+    ],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-string/1",
+      "status": "FAIL",
+      "original": "ZGF0YTogIsOpIgoK",
+      "originalCuts": [
+        8
+      ],
+      "bytes": "ZGF0YTogIsOpIgoK",
+      "cuts": [
+        8
+      ],
+      "difference": {
+        "kind": "EVENT",
+        "event": 0,
+        "control": "OK",
+        "observed": "OK",
+        "expectedItem": "\u00e9",
+        "actualItem": "\ufffd\ufffd"
+      },
+      "attempts": 1,
+      "budgetHit": false,
+      "minimal": true
+    },
+    "replay": "FAIL",
+    "originalDiff": true,
+    "reducedDiff": true
+  },
+  "utf8-before-wasm-gc": {
+    "case": "utf8",
+    "partition": "FAIL",
+    "checked": 1,
+    "exhaustive": false,
+    "whole": [
+      "\u00e9"
+    ],
+    "selected": [
+      "\ufffd\ufffd"
+    ],
+    "reduced": [
+      "\ufffd\ufffd"
+    ],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-string/1",
+      "status": "FAIL",
+      "original": "ZGF0YTogIsOpIgoK",
+      "originalCuts": [
+        8
+      ],
+      "bytes": "ZGF0YTogIsOpIgoK",
+      "cuts": [
+        8
+      ],
+      "difference": {
+        "kind": "EVENT",
+        "event": 0,
+        "control": "OK",
+        "observed": "OK",
+        "expectedItem": "\u00e9",
+        "actualItem": "\ufffd\ufffd"
+      },
+      "attempts": 1,
+      "budgetHit": false,
+      "minimal": true
+    },
+    "replay": "FAIL",
+    "originalDiff": true,
+    "reducedDiff": true
+  },
+  "utf8-fixed-js": {
+    "case": "utf8",
+    "partition": "PASS",
+    "checked": 2047,
+    "exhaustive": true,
+    "whole": [
+      "\u00e9"
+    ],
+    "selected": [
+      "\u00e9"
+    ],
+    "reduced": [
+      "\u00e9"
+    ],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-string/1",
+      "status": "PASS",
+      "original": "ZGF0YTogIsOpIgoK",
+      "originalCuts": [
+        8
+      ],
+      "bytes": "ZGF0YTogIsOpIgoK",
+      "cuts": [
+        8
+      ],
+      "difference": null,
+      "attempts": 0,
+      "budgetHit": false,
+      "minimal": false
+    },
+    "replay": "PASS",
+    "originalDiff": false,
+    "reducedDiff": false
+  },
+  "utf8-fixed-wasm-gc": {
+    "case": "utf8",
+    "partition": "PASS",
+    "checked": 2047,
+    "exhaustive": true,
+    "whole": [
+      "\u00e9"
+    ],
+    "selected": [
+      "\u00e9"
+    ],
+    "reduced": [
+      "\u00e9"
+    ],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-string/1",
+      "status": "PASS",
+      "original": "ZGF0YTogIsOpIgoK",
+      "originalCuts": [
+        8
+      ],
+      "bytes": "ZGF0YTogIsOpIgoK",
+      "cuts": [
+        8
+      ],
+      "difference": null,
+      "attempts": 0,
+      "budgetHit": false,
+      "minimal": false
+    },
+    "replay": "PASS",
+    "originalDiff": false,
+    "reducedDiff": false
+  }
+}

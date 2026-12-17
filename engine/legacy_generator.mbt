@@ -171,14 +171,16 @@ pub fn generate_legacy(
     raise Invalid("cases must be 1..200 and seed 0..2147483647")
   }
   let base = legacy_baseline(spec.input, 0)
-  if legacy_validate(spec.input, base) is Some(_) {
+  if legacy_validate_checked(spec.input, base) is Some(_) {
     raise Invalid("NO_GENERATABLE_SAMPLE")
   }
   let candidates : Array[(Json, String)] = [(base, "valid")]
   let variants = legacy_variations(spec.input, base)
   // Interleave positive boundary values and single mutations so both fit a small budget.
-  let good = variants.filter(v => legacy_validate(spec.input, v) is None)
-  let bad = variants.filter(v => legacy_validate(spec.input, v) is Some(_))
+  let good = variants.filter(v => legacy_validate_checked(spec.input, v) is None)
+  let bad = variants.filter(v => {
+    legacy_validate_checked(spec.input, v) is Some(_)
+  })
   let n = good.length().max(bad.length()).min(1000)
   for i = 0; i < n; i = i + 1 {
     if i < good.length() {
@@ -201,7 +203,7 @@ pub fn generate_legacy(
         index: out.length(),
         args: v,
         category,
-        expected: legacy_validate(spec.input, v),
+        expected: legacy_validate_checked(spec.input, v),
       })
     }
   }
@@ -212,7 +214,7 @@ pub fn generate_legacy(
     state = state ^ (state >> 17)
     state = state ^ (state << 5)
     let v = legacy_baseline(spec.input, (state % 1000000U).reinterpret_as_int())
-    if legacy_validate(spec.input, v) is None {
+    if legacy_validate_checked(spec.input, v) is None {
       out.push({
         index: out.length(),
         args: v,

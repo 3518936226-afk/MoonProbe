@@ -1,0 +1,8125 @@
+{
+  "status": "PASS",
+  "synthetic": true,
+  "node": "v24.20.0",
+  "seed": 20261213,
+  "widths": [
+    3,
+    4,
+    16,
+    64,
+    256,
+    2046
+  ],
+  "budgets": [
+    0,
+    16,
+    64,
+    128,
+    512
+  ],
+  "searchLimit": 1,
+  "target": "compact marked structure and one interior cut",
+  "excludedCount": 10,
+  "replay": "both original and reduced signatures in both builds",
+  "baselineSHA256": "e02e57159ef1c6fd52ab0b8fcb8100a1e43a464e4b00e76b78b925618a078315",
+  "currentSHA256": "f3e6e224992780591522809b6e8448ae79c685c7d4215b0ae43d2e7b8128f1f6",
+  "total": {
+    "cases": 315,
+    "inputBytes": 176065,
+    "before": {
+      "atTarget": 145,
+      "replayed": 315,
+      "bytes": 136331,
+      "attempts": 23449,
+      "budgetHits": 211
+    },
+    "after": {
+      "atTarget": 233,
+      "replayed": 315,
+      "bytes": 43058,
+      "attempts": 13279,
+      "budgetHits": 156
+    },
+    "smaller": 101,
+    "equal": 212,
+    "larger": 2,
+    "moreAttempts": 0,
+    "lostTarget": 0
+  },
+  "byCategory": {
+    "array": {
+      "cases": 90,
+      "inputBytes": 71955,
+      "before": {
+        "atTarget": 36,
+        "replayed": 90,
+        "bytes": 66537,
+        "attempts": 6606,
+        "budgetHits": 60
+      },
+      "after": {
+        "atTarget": 70,
+        "replayed": 90,
+        "bytes": 14759,
+        "attempts": 2085,
+        "budgetHits": 36
+      },
+      "smaller": 36,
+      "equal": 54,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "object": {
+      "cases": 75,
+      "inputBytes": 43060,
+      "before": {
+        "atTarget": 41,
+        "replayed": 75,
+        "bytes": 26156,
+        "attempts": 4389,
+        "budgetHits": 44
+      },
+      "after": {
+        "atTarget": 59,
+        "replayed": 75,
+        "bytes": 9183,
+        "attempts": 2562,
+        "budgetHits": 30
+      },
+      "smaller": 19,
+      "equal": 56,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "two-array": {
+      "cases": 50,
+      "inputBytes": 7110,
+      "before": {
+        "atTarget": 24,
+        "replayed": 50,
+        "bytes": 5482,
+        "attempts": 3500,
+        "budgetHits": 32
+      },
+      "after": {
+        "atTarget": 36,
+        "replayed": 50,
+        "bytes": 2278,
+        "attempts": 1998,
+        "budgetHits": 23
+      },
+      "smaller": 16,
+      "equal": 34,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "two-object": {
+      "cases": 50,
+      "inputBytes": 28730,
+      "before": {
+        "atTarget": 26,
+        "replayed": 50,
+        "bytes": 17952,
+        "attempts": 3823,
+        "budgetHits": 34
+      },
+      "after": {
+        "atTarget": 37,
+        "replayed": 50,
+        "bytes": 8450,
+        "attempts": 2808,
+        "budgetHits": 32
+      },
+      "smaller": 14,
+      "equal": 36,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "unicode": {
+      "cases": 25,
+      "inputBytes": 14020,
+      "before": {
+        "atTarget": 12,
+        "replayed": 25,
+        "bytes": 9564,
+        "attempts": 2033,
+        "budgetHits": 18
+      },
+      "after": {
+        "atTarget": 18,
+        "replayed": 25,
+        "bytes": 3244,
+        "attempts": 1432,
+        "budgetHits": 15
+      },
+      "smaller": 8,
+      "equal": 17,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "nested": {
+      "cases": 25,
+      "inputBytes": 11190,
+      "before": {
+        "atTarget": 6,
+        "replayed": 25,
+        "bytes": 10640,
+        "attempts": 3098,
+        "budgetHits": 23
+      },
+      "after": {
+        "atTarget": 13,
+        "replayed": 25,
+        "bytes": 5144,
+        "attempts": 2394,
+        "budgetHits": 20
+      },
+      "smaller": 8,
+      "equal": 15,
+      "larger": 2,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    }
+  },
+  "byWidth": {
+    "3": {
+      "cases": 60,
+      "inputBytes": 1280,
+      "before": {
+        "atTarget": 47,
+        "replayed": 60,
+        "bytes": 896,
+        "attempts": 2348,
+        "budgetHits": 29
+      },
+      "after": {
+        "atTarget": 47,
+        "replayed": 60,
+        "bytes": 896,
+        "attempts": 2348,
+        "budgetHits": 29
+      },
+      "smaller": 0,
+      "equal": 60,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "4": {
+      "cases": 60,
+      "inputBytes": 1575,
+      "before": {
+        "atTarget": 46,
+        "replayed": 60,
+        "bytes": 963,
+        "attempts": 2442,
+        "budgetHits": 29
+      },
+      "after": {
+        "atTarget": 46,
+        "replayed": 60,
+        "bytes": 963,
+        "attempts": 2442,
+        "budgetHits": 29
+      },
+      "smaller": 0,
+      "equal": 60,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "16": {
+      "cases": 60,
+      "inputBytes": 5250,
+      "before": {
+        "atTarget": 34,
+        "replayed": 60,
+        "bytes": 2424,
+        "attempts": 3471,
+        "budgetHits": 35
+      },
+      "after": {
+        "atTarget": 41,
+        "replayed": 60,
+        "bytes": 1932,
+        "attempts": 2687,
+        "budgetHits": 30
+      },
+      "smaller": 13,
+      "equal": 46,
+      "larger": 1,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "64": {
+      "cases": 60,
+      "inputBytes": 20600,
+      "before": {
+        "atTarget": 13,
+        "replayed": 60,
+        "bytes": 11299,
+        "attempts": 5058,
+        "budgetHits": 48
+      },
+      "after": {
+        "atTarget": 45,
+        "replayed": 60,
+        "bytes": 5578,
+        "attempts": 2665,
+        "budgetHits": 31
+      },
+      "smaller": 34,
+      "equal": 25,
+      "larger": 1,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "256": {
+      "cases": 60,
+      "inputBytes": 85920,
+      "before": {
+        "atTarget": 5,
+        "replayed": 60,
+        "bytes": 61337,
+        "attempts": 7970,
+        "budgetHits": 55
+      },
+      "after": {
+        "atTarget": 43,
+        "replayed": 60,
+        "bytes": 21339,
+        "attempts": 2756,
+        "budgetHits": 31
+      },
+      "smaller": 42,
+      "equal": 18,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "2046": {
+      "cases": 15,
+      "inputBytes": 61440,
+      "before": {
+        "atTarget": 0,
+        "replayed": 15,
+        "bytes": 59412,
+        "attempts": 2160,
+        "budgetHits": 15
+      },
+      "after": {
+        "atTarget": 11,
+        "replayed": 15,
+        "bytes": 12350,
+        "attempts": 381,
+        "budgetHits": 6
+      },
+      "smaller": 12,
+      "equal": 3,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    }
+  },
+  "byBudget": {
+    "0": {
+      "cases": 63,
+      "inputBytes": 35213,
+      "before": {
+        "atTarget": 0,
+        "replayed": 63,
+        "bytes": 35213,
+        "attempts": 0,
+        "budgetHits": 63
+      },
+      "after": {
+        "atTarget": 0,
+        "replayed": 63,
+        "bytes": 35213,
+        "attempts": 0,
+        "budgetHits": 63
+      },
+      "smaller": 0,
+      "equal": 63,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "16": {
+      "cases": 63,
+      "inputBytes": 35213,
+      "before": {
+        "atTarget": 22,
+        "replayed": 63,
+        "bytes": 34106,
+        "attempts": 1008,
+        "budgetHits": 63
+      },
+      "after": {
+        "atTarget": 47,
+        "replayed": 63,
+        "bytes": 5412,
+        "attempts": 1008,
+        "budgetHits": 63
+      },
+      "smaller": 36,
+      "equal": 25,
+      "larger": 2,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "64": {
+      "cases": 63,
+      "inputBytes": 35213,
+      "before": {
+        "atTarget": 34,
+        "replayed": 63,
+        "bytes": 29231,
+        "attempts": 3659,
+        "budgetHits": 44
+      },
+      "after": {
+        "atTarget": 60,
+        "replayed": 63,
+        "bytes": 823,
+        "attempts": 3193,
+        "budgetHits": 23
+      },
+      "smaller": 28,
+      "equal": 35,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "128": {
+      "cases": 63,
+      "inputBytes": 35213,
+      "before": {
+        "atTarget": 37,
+        "replayed": 63,
+        "bytes": 24140,
+        "attempts": 6001,
+        "budgetHits": 29
+      },
+      "after": {
+        "atTarget": 63,
+        "replayed": 63,
+        "bytes": 805,
+        "attempts": 4177,
+        "budgetHits": 7
+      },
+      "smaller": 26,
+      "equal": 37,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    },
+    "512": {
+      "cases": 63,
+      "inputBytes": 35213,
+      "before": {
+        "atTarget": 52,
+        "replayed": 63,
+        "bytes": 13641,
+        "attempts": 12781,
+        "budgetHits": 12
+      },
+      "after": {
+        "atTarget": 63,
+        "replayed": 63,
+        "bytes": 805,
+        "attempts": 4901,
+        "budgetHits": 0
+      },
+      "smaller": 11,
+      "equal": 52,
+      "larger": 0,
+      "moreAttempts": 0,
+      "lostTarget": 0
+    }
+  },
+  "excluded": [
+    {
+      "name": "trailing-comma",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "truncated-object",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "escaped-quote",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "mismatched",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "leading-zero",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "duplicate-key",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "escaped-duplicate-key",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "bom",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "invalid-utf8",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    },
+    {
+      "name": "depth-33",
+      "before": {
+        "rejected": true,
+        "calls": 0
+      },
+      "after": {
+        "rejected": true,
+        "calls": 0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "category": "array",
+      "position": "head",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 9,
+        "cuts": 8,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 9,
+        "cuts": 8,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 23,
+        "cuts": 22,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 23,
+        "cuts": 22,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 9,
+        "cuts": 8,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 9,
+        "cuts": 8,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 23,
+        "cuts": 22,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 23,
+        "cuts": 22,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 9,
+        "cuts": 8,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 9,
+        "cuts": 8,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 9,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 29,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 23,
+        "cuts": 22,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 23,
+        "cuts": 22,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 23,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 24,
+        "cuts": 23,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 24,
+        "cuts": 23,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 11,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 24,
+        "cuts": 23,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 24,
+        "cuts": 23,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 24,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 36,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 0,
+        "bytes": 36,
+        "cuts": 35,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 36,
+        "cuts": 35,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 36,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 16,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 36,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 36,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 97,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 97,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 36,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 97,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 97,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 3,
+      "budget": 0,
+      "inputBytes": 54,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 0,
+        "bytes": 54,
+        "cuts": 53,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 54,
+        "cuts": 53,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 3,
+      "budget": 16,
+      "inputBytes": 54,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 16,
+        "bytes": 52,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 52,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 3,
+      "budget": 64,
+      "inputBytes": 54,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 64,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 3,
+      "budget": 128,
+      "inputBytes": 54,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 128,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 128,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 3,
+      "budget": 512,
+      "inputBytes": 54,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 249,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 249,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 30,
+        "cuts": 29,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 30,
+        "cuts": 29,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 30,
+        "cuts": 29,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 30,
+        "cuts": 29,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 11,
+        "cuts": 10,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 11,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 31,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 30,
+        "cuts": 29,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 30,
+        "cuts": 29,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 30,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 13,
+        "cuts": 12,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 13,
+        "cuts": 12,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 31,
+        "cuts": 30,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 31,
+        "cuts": 30,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 13,
+        "cuts": 12,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 13,
+        "cuts": 12,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 13,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 31,
+        "cuts": 30,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 31,
+        "cuts": 30,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 31,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 90,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 44,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 0,
+        "bytes": 44,
+        "cuts": 43,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 44,
+        "cuts": 43,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 44,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 16,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 44,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 44,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 99,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 99,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 44,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 99,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 99,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 4,
+      "budget": 0,
+      "inputBytes": 60,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 0,
+        "bytes": 60,
+        "cuts": 59,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 60,
+        "cuts": 59,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 4,
+      "budget": 16,
+      "inputBytes": 60,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 16,
+        "bytes": 58,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 58,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 4,
+      "budget": 64,
+      "inputBytes": 60,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 64,
+        "bytes": 46,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 46,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 4,
+      "budget": 128,
+      "inputBytes": 60,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 128,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 128,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 4,
+      "budget": 512,
+      "inputBytes": 60,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 273,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 273,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 35,
+        "cuts": 34,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 35,
+        "cuts": 34,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 25,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 30,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 30,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 30,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 80,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 49,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 76,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 49,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 76,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 49,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 35,
+        "cuts": 34,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 35,
+        "cuts": 34,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 25,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 11,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 44,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 44,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 44,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 80,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 40,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 63,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 76,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 63,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 120,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 76,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 63,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 35,
+        "cuts": 34,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 35,
+        "cuts": 34,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 25,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 30,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 30,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 35,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 57,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 30,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 119,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 119,
+        "cuts": 118,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 119,
+        "cuts": 118,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 119,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 65,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 119,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 49,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 119,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 71,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 49,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 119,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 71,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 49,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 37,
+        "cuts": 36,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 37,
+        "cuts": 36,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 31,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 89,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 89,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 48,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 80,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 123,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 123,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 87,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 37,
+        "cuts": 36,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 37,
+        "cuts": 36,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 31,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 27,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 89,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 83,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 37,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 89,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 83,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 120,
+        "cuts": 119,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 88,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 82,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 126,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 121,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 120,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 126,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 121,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 140,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 0,
+        "bytes": 140,
+        "cuts": 139,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 140,
+        "cuts": 139,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 140,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 16,
+        "bytes": 108,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 52,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 140,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 140,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 125,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 112,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 140,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 125,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 112,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 16,
+      "budget": 0,
+      "inputBytes": 132,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 0,
+        "bytes": 132,
+        "cuts": 131,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 132,
+        "cuts": 131,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 16,
+      "budget": 16,
+      "inputBytes": 132,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 16,
+        "bytes": 130,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 132,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 16,
+      "budget": 64,
+      "inputBytes": 132,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 64,
+        "bytes": 118,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 54,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 16,
+      "budget": 128,
+      "inputBytes": 132,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 128,
+        "bytes": 102,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 128,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 16,
+      "budget": 512,
+      "inputBytes": 132,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 512,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 302,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 131,
+        "cuts": 130,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 131,
+        "cuts": 130,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 123,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 75,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 32,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 11,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 32,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 155,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 32,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 504,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 504,
+        "cuts": 503,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 504,
+        "cuts": 503,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 504,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 472,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 504,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 280,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 504,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 30,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 504,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 174,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 131,
+        "cuts": 130,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 131,
+        "cuts": 130,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 123,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 75,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 35,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 11,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 35,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 155,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 35,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 503,
+        "cuts": 502,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 503,
+        "cuts": 502,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 439,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 191,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 54,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 54,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 152,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 54,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 131,
+        "cuts": 130,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 131,
+        "cuts": 130,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 123,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 75,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 32,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 11,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 32,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 131,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 155,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 32,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 503,
+        "cuts": 502,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 503,
+        "cuts": 502,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 439,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 72,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 121,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 503,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 121,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 51,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 133,
+        "cuts": 132,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 133,
+        "cuts": 132,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 127,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 95,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 53,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 235,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 50,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 504,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 504,
+        "cuts": 503,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 504,
+        "cuts": 503,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 504,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 472,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 504,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 280,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 504,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 128,
+        "bytes": 52,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 89,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 504,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 221,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 89,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 133,
+        "cuts": 132,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 133,
+        "cuts": 132,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 127,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 101,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 95,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 53,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 103,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 133,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 235,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 103,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 503,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 503,
+        "cuts": 502,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 503,
+        "cuts": 502,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 503,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 447,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 375,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 503,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 255,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 503,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 128,
+        "bytes": 73,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 128,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 503,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 231,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 130,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 524,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 0,
+        "bytes": 524,
+        "cuts": 523,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 524,
+        "cuts": 523,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 524,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 16,
+        "bytes": 500,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 524,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 64,
+        "bytes": 308,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 524,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 128,
+        "bytes": 52,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 103,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 524,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 223,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 103,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 64,
+      "budget": 0,
+      "inputBytes": 420,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 0,
+        "bytes": 420,
+        "cuts": 419,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 420,
+        "cuts": 419,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 64,
+      "budget": 16,
+      "inputBytes": 420,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 16,
+        "bytes": 418,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 420,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 64,
+      "budget": 64,
+      "inputBytes": 420,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 64,
+        "bytes": 406,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 64,
+      "budget": 128,
+      "inputBytes": 420,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 128,
+        "bytes": 390,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 128,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 64,
+      "budget": 512,
+      "inputBytes": 420,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 512,
+        "bytes": 294,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 262,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 515,
+        "cuts": 514,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 515,
+        "cuts": 514,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 509,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 461,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 34,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 397,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 34,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 512,
+        "bytes": 13,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 34,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 2196,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 2196,
+        "cuts": 2195,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 2196,
+        "cuts": 2195,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 2196,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 2151,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 2196,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 1719,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 53,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 2196,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 1143,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 53,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "head",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 2196,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 405,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 53,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 515,
+        "cuts": 514,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 515,
+        "cuts": 514,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 509,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 461,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 37,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 397,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 37,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 512,
+        "bytes": 13,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 37,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 2194,
+        "cuts": 2193,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 2194,
+        "cuts": 2193,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 2149,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 1717,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 56,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 1141,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 56,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "middle",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 316,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 56,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 515,
+        "cuts": 514,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 515,
+        "cuts": 514,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 509,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 461,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 34,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 397,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 34,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 515,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 512,
+        "bytes": 13,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 34,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 2194,
+        "cuts": 2193,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 2194,
+        "cuts": 2193,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 2149,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 1717,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 54,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 1141,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 54,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "object",
+      "position": "tail",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 2194,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 316,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 54,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 517,
+        "cuts": 516,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 517,
+        "cuts": 516,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 513,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 481,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 52,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 439,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 52,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "ends",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 512,
+        "bytes": 183,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 52,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 2195,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 2195,
+        "cuts": 2194,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 2195,
+        "cuts": 2194,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 2195,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 2150,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 2195,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 1718,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 2195,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 128,
+        "bytes": 1142,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 92,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "ends",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 2195,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 453,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 92,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 0,
+        "bytes": 517,
+        "cuts": 516,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 517,
+        "cuts": 516,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 16,
+        "bytes": 513,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 389,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 64,
+        "bytes": 481,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 15,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 128,
+        "bytes": 439,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 115,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-array",
+      "position": "interior",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 517,
+      "targetBytes": 9,
+      "before": {
+        "attempts": 512,
+        "bytes": 183,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 115,
+        "bytes": 9,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 2194,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 0,
+        "bytes": 2194,
+        "cuts": 2193,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 2194,
+        "cuts": 2193,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 2194,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 16,
+        "bytes": 2149,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 1618,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 2194,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 64,
+        "bytes": 1717,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 2194,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 128,
+        "bytes": 1141,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 128,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "two-object",
+      "position": "interior",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 2194,
+      "targetBytes": 17,
+      "before": {
+        "attempts": 400,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 136,
+        "bytes": 17,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 2060,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 0,
+        "bytes": 2060,
+        "cuts": 2059,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 2060,
+        "cuts": 2059,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 2060,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 16,
+        "bytes": 2044,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 28,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 2060,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 64,
+        "bytes": 1852,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 2060,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 128,
+        "bytes": 1596,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 105,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "unicode",
+      "position": "middle",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 2060,
+      "targetBytes": 20,
+      "before": {
+        "attempts": 512,
+        "bytes": 60,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 105,
+        "bytes": 20,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 256,
+      "budget": 0,
+      "inputBytes": 1572,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 0,
+        "bytes": 1572,
+        "cuts": 1571,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 1572,
+        "cuts": 1571,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 256,
+      "budget": 16,
+      "inputBytes": 1572,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 16,
+        "bytes": 1572,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 1572,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 256,
+      "budget": 64,
+      "inputBytes": 1572,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 64,
+        "bytes": 1560,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 64,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 256,
+      "budget": 128,
+      "inputBytes": 1572,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 128,
+        "bytes": 1544,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 128,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "nested",
+      "position": "two-branches",
+      "width": 256,
+      "budget": 512,
+      "inputBytes": 1572,
+      "targetBytes": 44,
+      "before": {
+        "attempts": 512,
+        "bytes": 1448,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 268,
+        "bytes": 44,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 2046,
+      "budget": 0,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 4096,
+        "cuts": 4095,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 4096,
+        "cuts": 4095,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 2046,
+      "budget": 16,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 4091,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 2046,
+      "budget": 64,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 4043,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 36,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 2046,
+      "budget": 128,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 3979,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 36,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "head",
+      "width": 2046,
+      "budget": 512,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 512,
+        "bytes": 3595,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 36,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 2046,
+      "budget": 0,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 4096,
+        "cuts": 4095,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 4096,
+        "cuts": 4095,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 2046,
+      "budget": 16,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 4091,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 7,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 2046,
+      "budget": 64,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 4043,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 39,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 2046,
+      "budget": 128,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 3979,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 39,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "middle",
+      "width": 2046,
+      "budget": 512,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 512,
+        "bytes": 3595,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 39,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 2046,
+      "budget": 0,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 0,
+        "bytes": 4096,
+        "cuts": 4095,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 0,
+        "bytes": 4096,
+        "cuts": 4095,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 2046,
+      "budget": 16,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 16,
+        "bytes": 4091,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 16,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 2046,
+      "budget": 64,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 64,
+        "bytes": 4043,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 36,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 2046,
+      "budget": 128,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 128,
+        "bytes": 3979,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 36,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    },
+    {
+      "category": "array",
+      "position": "tail",
+      "width": 2046,
+      "budget": 512,
+      "inputBytes": 4096,
+      "targetBytes": 5,
+      "before": {
+        "attempts": 512,
+        "bytes": 3595,
+        "cuts": 1,
+        "budgetHit": true,
+        "atTarget": false,
+        "replayed": true
+      },
+      "after": {
+        "attempts": 36,
+        "bytes": 5,
+        "cuts": 1,
+        "budgetHit": false,
+        "atTarget": true,
+        "replayed": true
+      }
+    }
+  ],
+  "ablation": {
+    "source": "823413d1dc95fbf47858ce664a789735a4d1bb3713bf02fe6f974cbcbdf50772",
+    "changed": "c6a56c2ccaa86edc3ebfd4944fc0d145da654a0c5bb4188e9d2fc71c902a423c"
+  }
+}

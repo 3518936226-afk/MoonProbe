@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "node": "v24.20.0",
+  "seed": "Math.imul(n,2654435761)",
+  "tested": 4095,
+  "truncations": 80,
+  "plans": 58460,
+  "widths": [
+    {
+      "n": 2,
+      "width": 1,
+      "limit": 1
+    },
+    {
+      "n": 3,
+      "width": 2,
+      "limit": 3
+    },
+    {
+      "n": 4,
+      "width": 3,
+      "limit": 4
+    },
+    {
+      "n": 5,
+      "width": 4,
+      "limit": 5
+    },
+    {
+      "n": 8,
+      "width": 5,
+      "limit": 6
+    },
+    {
+      "n": 12,
+      "width": 6,
+      "limit": 7
+    },
+    {
+      "n": 22,
+      "width": 7,
+      "limit": 8
+    },
+    {
+      "n": 37,
+      "width": 8,
+      "limit": 9
+    },
+    {
+      "n": 72,
+      "width": 9,
+      "limit": 10
+    },
+    {
+      "n": 128,
+      "width": 10,
+      "limit": 11
+    },
+    {
+      "n": 254,
+      "width": 11,
+      "limit": 12
+    },
+    {
+      "n": 464,
+      "width": 12,
+      "limit": 13
+    },
+    {
+      "n": 926,
+      "width": 13,
+      "limit": 14
+    },
+    {
+      "n": 1718,
+      "width": 14,
+      "limit": 15
+    },
+    {
+      "n": 3434,
+      "width": 15,
+      "limit": 16
+    }
+  ]
+}

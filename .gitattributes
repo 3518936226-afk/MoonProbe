@@ -4,3 +4,6 @@
 *.zip binary
 fixtures/upstream/** linguist-vendored=true
 engine/pkg.generated.mbti linguist-generated=true
+
+/MoonProbe-0.2.1-windows-x64.zip export-ignore
+/stream/pkg.generated.mbti linguist-generated=true

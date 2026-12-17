@@ -1,0 +1,362 @@
+[
+  {
+    "name": "short",
+    "bytes": 4,
+    "chunkBytes": null,
+    "firstChunkBytes": 4,
+    "feeds": 1,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "inputSHA256": "c48b5b1a9776c84602de2306d7903a7241158a5077e7a8519af75c33441b8334"
+  },
+  {
+    "name": "short-escape",
+    "bytes": 6,
+    "chunkBytes": null,
+    "firstChunkBytes": 6,
+    "feeds": 1,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "inputSHA256": "8cb67f89f9ff0e25bb064da96907151d8e0eb7a5c0d4cde1b72ad1c9a30c065e"
+  },
+  {
+    "name": "plain-8k",
+    "bytes": 8194,
+    "chunkBytes": null,
+    "firstChunkBytes": 8194,
+    "feeds": 1,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 8192,
+      "candidate": 8192
+    },
+    "inputSHA256": "c1e6a9f5f98205342b21e8ffd1f9aa5408814759a57d013f70f81baae4369c33"
+  },
+  {
+    "name": "escapes-8k",
+    "bytes": 8192,
+    "chunkBytes": null,
+    "firstChunkBytes": 8192,
+    "feeds": 1,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 2205,
+      "candidate": 2205
+    },
+    "inputSHA256": "295fa8fddb989fd5ffbbd68ff5ad36f7e314c46b9b18111c92d8ec7318f3ff4d"
+  },
+  {
+    "name": "utf8-8k",
+    "bytes": 8194,
+    "chunkBytes": null,
+    "firstChunkBytes": 8194,
+    "feeds": 1,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 4096,
+      "candidate": 4096
+    },
+    "inputSHA256": "535e2ed299aac19976eb38b34c194d6abf1f82bcd0d9cb8c673ea4e18691a6db"
+  },
+  {
+    "name": "ascii-feed-64",
+    "bytes": 4098,
+    "chunkBytes": 64,
+    "firstChunkBytes": 64,
+    "feeds": 65,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 66,
+      "candidate": 66
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 4096,
+      "candidate": 4096
+    },
+    "inputSHA256": "120f87e42ba704af490a852b0cd797ee70f9ecd39198aa36d96531d84e50d91a"
+  },
+  {
+    "name": "ascii-feed-1",
+    "bytes": 258,
+    "chunkBytes": 1,
+    "firstChunkBytes": 1,
+    "feeds": 258,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 257,
+      "candidate": 257
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 256,
+      "candidate": 256
+    },
+    "inputSHA256": "033659c9d35b432a62d4664d31a74e9ccb2a528c770d2bde654305a87e0886fb"
+  },
+  {
+    "name": "plain-preview",
+    "bytes": 4098,
+    "chunkBytes": 64,
+    "firstChunkBytes": 64,
+    "feeds": 65,
+    "mode": "parser+preview",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 66,
+      "candidate": 66
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 4096,
+      "candidate": 4096
+    },
+    "inputSHA256": "120f87e42ba704af490a852b0cd797ee70f9ecd39198aa36d96531d84e50d91a"
+  },
+  {
+    "name": "open-string",
+    "bytes": 4097,
+    "chunkBytes": null,
+    "firstChunkBytes": 4097,
+    "feeds": 1,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Incomplete",
+    "events": {
+      "baseline": 1,
+      "candidate": 1
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 4096,
+      "candidate": 4096
+    },
+    "inputSHA256": "716b60d1d4708745e2edc8ba040be94ae0bcb57285b8dab91daf94beb6295c81"
+  },
+  {
+    "name": "utf8-feed-31",
+    "bytes": 4098,
+    "chunkBytes": 31,
+    "firstChunkBytes": 31,
+    "feeds": 133,
+    "mode": "parser",
+    "kind": "delivery",
+    "finish": "Completed",
+    "events": {
+      "baseline": 134,
+      "candidate": 134
+    },
+    "changedBatches": 83,
+    "textUnits": {
+      "baseline": 2048,
+      "candidate": 2048
+    },
+    "inputSHA256": "c90d657e00e7280487a596d1e13205909d795a534912f9c310e0b429b2c76b0d"
+  },
+  {
+    "name": "escape-aligned",
+    "bytes": 4098,
+    "chunkBytes": 32,
+    "firstChunkBytes": 33,
+    "feeds": 129,
+    "mode": "parser",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 129,
+      "candidate": 129
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 1024,
+      "candidate": 1024
+    },
+    "inputSHA256": "6647abb006e37b771b9315356ec0f34c6d60acb752919836283a0a5fd96a2b2e"
+  },
+  {
+    "name": "escape-feed-32",
+    "bytes": 4098,
+    "chunkBytes": 32,
+    "firstChunkBytes": 32,
+    "feeds": 129,
+    "mode": "parser",
+    "kind": "delivery",
+    "finish": "Completed",
+    "events": {
+      "baseline": 2,
+      "candidate": 130
+    },
+    "changedBatches": 129,
+    "textUnits": {
+      "baseline": 1024,
+      "candidate": 1024
+    },
+    "inputSHA256": "6647abb006e37b771b9315356ec0f34c6d60acb752919836283a0a5fd96a2b2e"
+  },
+  {
+    "name": "aligned-preview",
+    "bytes": 4098,
+    "chunkBytes": 32,
+    "firstChunkBytes": 33,
+    "feeds": 129,
+    "mode": "parser+preview",
+    "kind": "identical",
+    "finish": "Completed",
+    "events": {
+      "baseline": 129,
+      "candidate": 129
+    },
+    "changedBatches": 0,
+    "textUnits": {
+      "baseline": 1024,
+      "candidate": 1024
+    },
+    "inputSHA256": "6647abb006e37b771b9315356ec0f34c6d60acb752919836283a0a5fd96a2b2e"
+  },
+  {
+    "name": "escape-preview",
+    "bytes": 4098,
+    "chunkBytes": 32,
+    "firstChunkBytes": 32,
+    "feeds": 129,
+    "mode": "parser+preview",
+    "kind": "delivery",
+    "finish": "Completed",
+    "events": {
+      "baseline": 2,
+      "candidate": 130
+    },
+    "changedBatches": 129,
+    "textUnits": {
+      "baseline": 1024,
+      "candidate": 1024
+    },
+    "inputSHA256": "6647abb006e37b771b9315356ec0f34c6d60acb752919836283a0a5fd96a2b2e"
+  },
+  {
+    "name": "mixed-preview",
+    "bytes": 4098,
+    "chunkBytes": 31,
+    "firstChunkBytes": 31,
+    "feeds": 133,
+    "mode": "parser+preview",
+    "kind": "delivery",
+    "finish": "Completed",
+    "events": {
+      "baseline": 30,
+      "candidate": 134
+    },
+    "changedBatches": 133,
+    "textUnits": {
+      "baseline": 1024,
+      "candidate": 1024
+    },
+    "inputSHA256": "6647abb006e37b771b9315356ec0f34c6d60acb752919836283a0a5fd96a2b2e"
+  },
+  {
+    "name": "trailing-slash",
+    "bytes": 3,
+    "chunkBytes": null,
+    "firstChunkBytes": 3,
+    "feeds": 1,
+    "mode": "parser+preview",
+    "kind": "restored",
+    "finish": "Incomplete",
+    "events": {
+      "baseline": 0,
+      "candidate": 1
+    },
+    "changedBatches": 1,
+    "textUnits": {
+      "baseline": 0,
+      "candidate": 1
+    },
+    "inputSHA256": "88a2ce63ef94ee3a05199db9492b1c865191b516a763a7ac2c082394182eabf9"
+  },
+  {
+    "name": "partial-hex",
+    "bytes": 4101,
+    "chunkBytes": null,
+    "firstChunkBytes": 4101,
+    "feeds": 1,
+    "mode": "parser+preview",
+    "kind": "restored",
+    "finish": "Incomplete",
+    "events": {
+      "baseline": 0,
+      "candidate": 1
+    },
+    "changedBatches": 1,
+    "textUnits": {
+      "baseline": 0,
+      "candidate": 4096
+    },
+    "inputSHA256": "8eced85c78fcf84464a7abed7904d00f1d1bc045acd56c4780acbfafa1b0ca7f"
+  },
+  {
+    "name": "partial-hex-feed",
+    "bytes": 4101,
+    "chunkBytes": 64,
+    "firstChunkBytes": 64,
+    "feeds": 65,
+    "mode": "parser+preview",
+    "kind": "restored",
+    "finish": "Incomplete",
+    "events": {
+      "baseline": 64,
+      "candidate": 65
+    },
+    "changedBatches": 1,
+    "textUnits": {
+      "baseline": 4095,
+      "candidate": 4096
+    },
+    "inputSHA256": "8eced85c78fcf84464a7abed7904d00f1d1bc045acd56c4780acbfafa1b0ca7f"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "reference": "sse-integer/1",
+  "status": "FAIL",
+  "original": "OgpkYXRhOjEKCg==",
+  "originalCuts": [
+    2,
+    8
+  ],
+  "bytes": "ZGF0YToxCgo=",
+  "cuts": [],
+  "difference": {
+    "kind": "EVENT_COUNT",
+    "event": 0,
+    "control": "OK",
+    "observed": "OK",
+    "expectedItem": "1",
+    "actualItem": null
+  },
+  "attempts": 1785,
+  "budgetHit": false,
+  "minimal": true
+}

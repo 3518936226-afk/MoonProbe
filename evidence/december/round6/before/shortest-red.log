@@ -1,0 +1,2 @@
+[3518936226-afk/moonprobe] test stream/reference_test.mbt:300 ("a shorter counterexample can require keeping a different cut") failed: stream/reference_test.mbt:311:3-311:48@3518936226-afk/moonprobe FAILED: `false` is not true
+Total tests: 2, passed: 1, failed: 1.

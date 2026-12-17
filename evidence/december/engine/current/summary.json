@@ -1,0 +1,173 @@
+{
+  "baseline_commit": "95a6278db6f183f161b6f74abe176eb7f0c18650",
+  "baseline_digest": "cc8d0f33e6948c38cc5ccbb891cf1b8ea003d8998881d9032a58e16ec6873035",
+  "current_digest": "ee669cd80a5d22baec476210761966a48d9d7dd623e18a2033dacd4c42e40189",
+  "fixture_digest": "29080bc13b0d7b9f45ae89caa9cc832fe3076c9a044bdd3ee4ad49610b3bb957",
+  "probe_digest": "40c6d4093996eae9e43db44f7afdbc2f4ad68154365ae2005b0ed4b54cabcf13",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0",
+  "platform": [
+    "Windows",
+    "AMD64"
+  ],
+  "order": [
+    "baseline",
+    "fixed",
+    "fixed",
+    "baseline"
+  ],
+  "verified": {
+    "checksum": 47220,
+    "corpus_len": 11,
+    "report_hash": "8c2aa77b1b1a637ee02250cc0d1f5003615418f75cec8ec5e028e6402a54676b",
+    "replay_hash": "f5a297382fa981bde88c0779a9ce734c7a66f4a9ff32d761cf908145bed7f718"
+  },
+  "timing": {
+    "baseline": {
+      "generation_ms_100": {
+        "n": 14,
+        "median": 118.30935000000005,
+        "min": 95.87169999999992,
+        "max": 157.7745
+      },
+      "replay_ms_300": {
+        "n": 14,
+        "median": 40.09434999999996,
+        "min": 35.779599999999846,
+        "max": 50.43889999999999
+      }
+    },
+    "fixed": {
+      "generation_ms_100": {
+        "n": 14,
+        "median": 110.41325,
+        "min": 96.16370000000006,
+        "max": 145.1829
+      },
+      "replay_ms_300": {
+        "n": 14,
+        "median": 20.908000000000072,
+        "min": 18.44920000000002,
+        "max": 27.601400000000012
+      }
+    }
+  },
+  "coverage": {
+    "baseline": {
+      "goals": {
+        "target": "wasm-gc",
+        "engineSHA256": "3e7ebf1ce9588c9412bab843629bd0621414bee61d357016a1882add907a7666",
+        "seed": 31,
+        "caseLimit": 200,
+        "inputsSHA256": "1f45eef30d1ba3afa7171e710d448c6e306465a6558099611b6df508f2af4cb8",
+        "goalLimit": 2000,
+        "fixtures": 35,
+        "expectedBudgetErrors": 6,
+        "failures": [
+          "six-inner-2",
+          "five-fixed-string-3",
+          "six-inner-3",
+          "six-inner-open",
+          "six-bool-open",
+          "optional-4",
+          "optional-8",
+          "pair-1999",
+          "pair-2000",
+          "pair-2001",
+          "unary-2001",
+          "equal-pair-2000",
+          "equal-pair-2001",
+          "inactive-2000",
+          "inactive-2001"
+        ],
+        "status": "FAIL"
+      },
+      "enum": {
+        "status": "FAIL",
+        "target": "wasm-gc",
+        "engineSHA256": "3e7ebf1ce9588c9412bab843629bd0621414bee61d357016a1882add907a7666",
+        "seed": 31,
+        "caseLimit": 200,
+        "fixtures": 118,
+        "inputsSHA256": "a93670ff404f3db0ad614f20d65634c9bb75d6fb2559d074997b50e81a06f053",
+        "probeSHA256": "9411bdf292ad20beca046c45a5e96732b42a0a63169393259c21760984771f40",
+        "passed": 84,
+        "rejected": 4,
+        "members": 173,
+        "outside": 75,
+        "exhausted": 5,
+        "lengthWitnesses": 1,
+        "excludedLengths": 2,
+        "failures": [
+          "positive-4-0",
+          "negative-4-0",
+          "zero-4-0",
+          "integer-minimum-far",
+          "integer-minimum-limit",
+          "integer-minimum-full64",
+          "integer-minimum-hole",
+          "integer-minimum-gap65",
+          "number-minimum-far",
+          "number-minimum-limit",
+          "number-minimum-full64",
+          "number-minimum-hole",
+          "number-minimum-gap65",
+          "integer-maximum-far",
+          "integer-maximum-limit",
+          "integer-maximum-full64",
+          "integer-maximum-hole",
+          "integer-maximum-gap65",
+          "number-maximum-far",
+          "number-maximum-limit",
+          "number-maximum-full64",
+          "number-maximum-hole",
+          "number-maximum-gap65",
+          "duplicates",
+          "one-fraction",
+          "one-unbounded",
+          "single-adjacent",
+          "lower",
+          "upper",
+          "mixed",
+          "escapes",
+          "astral-fixed",
+          "max-length",
+          "single64"
+        ]
+      }
+    },
+    "fixed": {
+      "goals": {
+        "target": "wasm-gc",
+        "engineSHA256": "c9c277cf30d0454aaeb110095d2c4488ed27ddd402531781baeafb486499fc47",
+        "seed": 31,
+        "caseLimit": 200,
+        "inputsSHA256": "1f45eef30d1ba3afa7171e710d448c6e306465a6558099611b6df508f2af4cb8",
+        "goalLimit": 2000,
+        "fixtures": 35,
+        "expectedBudgetErrors": 6,
+        "failures": [],
+        "status": "PASS"
+      },
+      "enum": {
+        "status": "PASS",
+        "target": "wasm-gc",
+        "engineSHA256": "c9c277cf30d0454aaeb110095d2c4488ed27ddd402531781baeafb486499fc47",
+        "seed": 31,
+        "caseLimit": 200,
+        "fixtures": 118,
+        "inputsSHA256": "a93670ff404f3db0ad614f20d65634c9bb75d6fb2559d074997b50e81a06f053",
+        "probeSHA256": "7723f8fc70fde1f3d8948c35411bb7cab01a19f3c0429f842123037ec0615357",
+        "passed": 118,
+        "rejected": 4,
+        "members": 1045,
+        "outside": 97,
+        "exhausted": 17,
+        "lengthWitnesses": 10,
+        "excludedLengths": 4,
+        "failures": []
+      }
+    }
+  }
+}

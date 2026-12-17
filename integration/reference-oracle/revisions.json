@@ -1,0 +1,237 @@
+{
+  "baseline": {
+    "reference.mbt": {
+      "source": "9097b019179ed6e774b2f69d0163deb7044a8c2b26bfc35a95187a52baeb65a1",
+      "replace": [
+        [
+          24,
+          25,
+          ""
+        ],
+        [
+          120,
+          125,
+          ""
+        ],
+        [
+          131,
+          132,
+          ""
+        ],
+        [
+          145,
+          146,
+          ""
+        ],
+        [
+          161,
+          162,
+          ""
+        ],
+        [
+          201,
+          202,
+          ""
+        ],
+        [
+          203,
+          204,
+          ""
+        ],
+        [
+          276,
+          277,
+          ""
+        ]
+      ]
+    },
+    "reduce.mbt": {
+      "source": "8d933a85a191e7ee55051c855fe4d0d0e001ff0ad518b4d66fcd9041843ea376",
+      "replace": [
+        [
+          48,
+          52,
+          ""
+        ],
+        [
+          70,
+          71,
+          ""
+        ],
+        [
+          76,
+          80,
+          ""
+        ],
+        [
+          95,
+          99,
+          ""
+        ],
+        [
+          130,
+          145,
+          ""
+        ],
+        [
+          166,
+          167,
+          ""
+        ],
+        [
+          181,
+          189,
+          ""
+        ]
+      ]
+    }
+  },
+  "intermediate": {
+    "reference.mbt": {
+      "source": "9097b019179ed6e774b2f69d0163deb7044a8c2b26bfc35a95187a52baeb65a1",
+      "replace": [
+        [
+          24,
+          25,
+          ""
+        ],
+        [
+          120,
+          125,
+          ""
+        ],
+        [
+          131,
+          132,
+          ""
+        ],
+        [
+          145,
+          146,
+          ""
+        ],
+        [
+          161,
+          162,
+          ""
+        ],
+        [
+          201,
+          202,
+          ""
+        ],
+        [
+          203,
+          204,
+          ""
+        ],
+        [
+          276,
+          277,
+          ""
+        ]
+      ]
+    },
+    "reduce.mbt": {
+      "source": "8d933a85a191e7ee55051c855fe4d0d0e001ff0ad518b4d66fcd9041843ea376",
+      "replace": [
+        [
+          48,
+          50,
+          ""
+        ],
+        [
+          70,
+          71,
+          ""
+        ],
+        [
+          76,
+          78,
+          ""
+        ],
+        [
+          95,
+          99,
+          ""
+        ],
+        [
+          181,
+          189,
+          ""
+        ]
+      ]
+    }
+  },
+  "masks": {
+    "reference.mbt": {
+      "source": "9097b019179ed6e774b2f69d0163deb7044a8c2b26bfc35a95187a52baeb65a1",
+      "replace": [
+        [
+          120,
+          125,
+          "    let size = plan.data.length() + plan.cuts.length()\n    let ordered = if size <= 12 && (1 << size) - 1 <= shrink {\n      Some(exact_candidates(plan, self.domain is Some(_) || self.json_mode))\n    } else {\n      None\n    }\n"
+        ],
+        [
+          203,
+          204,
+          ""
+        ]
+      ]
+    },
+    "reduce.mbt": {
+      "source": "8d933a85a191e7ee55051c855fe4d0d0e001ff0ad518b4d66fcd9041843ea376",
+      "replace": []
+    },
+    "exact.mbt": {
+      "source": "07c216b63a225f1408a0752404e076337705251db03d137b5450b2d7cf7f7113",
+      "replace": [
+        [
+          1,
+          15,
+          "/// Small reference comparisons only. Separate the selection of source byte\n/// positions and original cut positions. Interleaving them below is exactly\n/// the same subsequence relation accepted by reference replay.\nfn exact_candidates(p : Partition, allow_bytes : Bool) -> Iter[Partition] {\n  let n = p.data.length()\n"
+        ],
+        [
+          16,
+          23,
+          "  let slots : Array[Array[Int32]] = Array::makei((n + 1) * (m + 1), _ => [])\n  let count = fn(x : Int32) {\n    let mut bits = x\n    let mut total = 0\n"
+        ],
+        [
+          25,
+          26,
+          "      total += 1\n"
+        ],
+        [
+          27,
+          28,
+          "    total\n"
+        ],
+        [
+          29,
+          38,
+          "  let all = (1 << (n + m)) - 1\n  let full_data = (1 << n) - 1\n  // The full selection is already the confirmed original.\n  for mask = 0; mask < all; mask = mask + 1 {\n    let bytes = mask & full_data\n    if !allow_bytes && bytes != full_data {\n      continue\n    }\n    let width = count(bytes)\n    let cuts = count(mask >> n)\n    if cuts > 0 && cuts >= width {\n      continue\n    }\n    slots[width * (m + 1) + cuts].push(mask)\n  }\n  let seen : Map[String, Bool] = Map([])\n  let mut bucket = 0\n  let mut pos = 0\n  Iter(fn() {\n    while bucket < slots.length() {\n      if pos >= slots[bucket].length() {\n        bucket += 1\n        pos = 0\n        continue\n      }\n      let mask = slots[bucket][pos]\n      pos += 1\n      let mut data = b\"\"\n      let cuts = []\n      let mut cut = 0\n      let mut last = 0\n      let mut labels = 0\n      let mut valid = true\n      for i = 0; i < n; i = i + 1 {\n        if cut < m && p.cuts[cut] == i {\n          if (mask & (1 << (n + cut))) != 0 {\n            let at = data.length()\n            if at == last {\n              valid = false\n              break\n            }\n            cuts.push(at)\n            last = at\n            labels = labels | (1 << at)\n          }\n          cut += 1\n"
+        ],
+        [
+          39,
+          46,
+          "        if (mask & (1 << i)) != 0 {\n          data = data + p.data[i:i + 1].to_owned()\n"
+        ],
+        [
+          47,
+          48,
+          ""
+        ],
+        [
+          49,
+          52,
+          "      if !valid || (last > 0 && last == data.length()) {\n        continue\n      }\n      let key = @base64.encode(data) + \":\" + labels.to_string()\n      if seen.contains(key) {\n        continue\n      }\n      seen[key] = true\n      return Some({ data, cuts, })\n    }\n    None\n  })\n"
+        ],
+        [
+          53,
+          210,
+          ""
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+pwsh -NoProfile -File scripts/test-stream-native.ps1
+{"passed":40,"failed":0}
+
+
+exit 0

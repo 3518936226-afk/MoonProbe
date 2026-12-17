@@ -1,4 +1,4 @@
-param([string]$OutDir = '')
+param([string]$OutDir = '', [string]$Python = $env:MOONPROBE_PYTHON)
 . "$PSScriptRoot\env.ps1"
 if (!$OutDir) { $OutDir = "$ProjectRoot\work\harness-$([DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfff'))" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
@@ -29,6 +29,7 @@ function Invoke-Probe([string]$Name,[string[]]$Arguments,[int]$Expected) {
   return $text
 }
 try {
+  $source = Get-MoonProbeSource -Python $Python
   & $Moon fmt --check 2>&1 | Tee-Object -FilePath "$OutDir\format.log"
   Check 'format' ($LASTEXITCODE -eq 0)
   & $Moon check --target native --deny-warn 2>&1 | Tee-Object -FilePath "$OutDir\check.log"
@@ -97,8 +98,7 @@ try {
   $unicodeSpec = "$OutDir\输入🙂.json"
   Copy-Item -LiteralPath "$ProjectRoot\examples\echo.json" -Destination $unicodeSpec
   $null = Invoke-Probe 'unicode-input-file' @('inspect',$unicodeSpec) 0
-  $commit = & git rev-parse HEAD
-  $summary = @{status='passed';source_commit=$commit;utc=[DateTime]::UtcNow.ToString('o');unit_groups=$number;checks=$checks;demo=@{cases=32;failed=$buggy.failed;passed=$buggy.passed;adapter_calls=$buggy.adapter_calls;original_bytes=$first.shrink.original_bytes;reduced_bytes=$first.shrink.reduced_bytes;reduction_ratio=$first.shrink.reduction_ratio}}
+  $summary = $source + @{status='passed';utc=[DateTime]::UtcNow.ToString('o');unit_groups=$number;checks=$checks;demo=@{cases=32;failed=$buggy.failed;passed=$buggy.passed;adapter_calls=$buggy.adapter_calls;original_bytes=$first.shrink.original_bytes;reduced_bytes=$first.shrink.reduced_bytes;reduction_ratio=$first.shrink.reduction_ratio}}
   $summary | ConvertTo-Json -Depth 50 | Set-Content "$OutDir\summary.json" -Encoding utf8NoBOM
   Write-Output "HARNESS PASSED: $($checks.Count) checks; $OutDir"
 } catch {

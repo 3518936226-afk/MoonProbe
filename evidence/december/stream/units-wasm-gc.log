@@ -1,0 +1,5 @@
+moon test engine stream --target wasm-gc --deny-warn
+Total tests: 50, passed: 50, failed: 0.
+
+
+exit 0

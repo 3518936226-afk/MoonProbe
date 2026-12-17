@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "targets": [
+    "js",
+    "wasm-gc",
+    "wasm"
+  ],
+  "fixtures": 1377,
+  "rows": 2687,
+  "complete": 1375,
+  "below": 1310,
+  "overflow": 2,
+  "fullVisits": 41434,
+  "visits": 56211,
+  "maxPayload": 4096,
+  "maxVisits": 4096,
+  "observerCalls": 123170,
+  "fixtureSHA256": "808717cafdc3fd7de525e1eaa68925a4b36aea3a66084c6866a6d3855579f870",
+  "traceSHA256": "7194933e860a5dbf9def05ec611388eae8f67e379d74531edff481d66694e43b",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)"
+}

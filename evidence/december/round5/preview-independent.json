@@ -1,0 +1,103 @@
+{
+  "commit": "16926f17d9ca20920cde2ffbb94e3f97da7c00de",
+  "coreTree": "e69a1b54a88b6a8f56f8554f584ff06747ab2983",
+  "targets": [
+    "js",
+    "wasm-gc",
+    "wasm"
+  ],
+  "plansEach": 19898,
+  "sha256": "398ff37286790bfd647a4665b0012817b1e1660c8bd9d9fa95df10586007f261",
+  "cases": {
+    "root-backslash": {
+      "hex": "22615c",
+      "plans": 4,
+      "normalizedDifferences": 2,
+      "previewDifferences": 2,
+      "rawDifferences": 2,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "root-hex": {
+      "hex": "22615c753132",
+      "plans": 32,
+      "normalizedDifferences": 16,
+      "previewDifferences": 16,
+      "rawDifferences": 16,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "root-surrogate": {
+      "hex": "22615c75443833345c754444",
+      "plans": 2048,
+      "normalizedDifferences": 1024,
+      "previewDifferences": 1024,
+      "rawDifferences": 1024,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "root-complete": {
+      "hex": "22615c6e22",
+      "plans": 16,
+      "normalizedDifferences": 0,
+      "previewDifferences": 0,
+      "rawDifferences": 8,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "root-hex-complete": {
+      "hex": "22615c753132333422",
+      "plans": 256,
+      "normalizedDifferences": 0,
+      "previewDifferences": 0,
+      "rawDifferences": 128,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "root-surrogate-complete": {
+      "hex": "22615c75443833345c754444314522",
+      "plans": 16384,
+      "normalizedDifferences": 0,
+      "previewDifferences": 0,
+      "rawDifferences": 8192,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "object-backslash": {
+      "hex": "7b2261223a22785c",
+      "plans": 128,
+      "normalizedDifferences": 64,
+      "previewDifferences": 64,
+      "rawDifferences": 64,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "object-complete": {
+      "hex": "7b2261223a22785c6e227d",
+      "plans": 1024,
+      "normalizedDifferences": 0,
+      "previewDifferences": 0,
+      "rawDifferences": 512,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "plain-incomplete": {
+      "hex": "2261",
+      "plans": 2,
+      "normalizedDifferences": 0,
+      "previewDifferences": 0,
+      "rawDifferences": 0,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    },
+    "plain-complete": {
+      "hex": "226122",
+      "plans": 4,
+      "normalizedDifferences": 0,
+      "previewDifferences": 0,
+      "rawDifferences": 0,
+      "finishDifferences": 0,
+      "leavesDifferences": 0
+    }
+  }
+}

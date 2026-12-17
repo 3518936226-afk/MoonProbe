@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "cases": 7751,
+  "failures": 5712,
+  "passes": 2039,
+  "budgets": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    128,
+    4096
+  ],
+  "boundary": 28,
+  "targets": [
+    "js",
+    "wasm-gc"
+  ],
+  "full": {
+    "attempts": 19513,
+    "hits": 0,
+    "gaps": 0,
+    "certified": 5712
+  },
+  "default": {
+    "attempts": 19536,
+    "hits": 0,
+    "gaps": 0,
+    "certified": 5689
+  },
+  "rebuilt": [
+    "baseline",
+    "intermediate",
+    "masks"
+  ],
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0"
+}

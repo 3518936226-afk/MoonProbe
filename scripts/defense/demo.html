@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:;connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'">
+<title>MoonProbe · 流式解析实验台</title>
+<style>
+:root{--ink:#112e44;--sub:#4b6271;--line:#d5e0e5;--a:#006f66;--paper:#f1f5f7;--hot:#bb4628;--warm:#ffc06d;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Segoe UI Variable','Microsoft YaHei UI','PingFang SC',sans-serif}button,input{font:inherit}button{color:inherit;background:none;border:0;cursor:pointer;padding:0;transition:background-color .15s,color .15s}button:focus-visible,input:focus-visible{outline:3px solid #ffab3d;outline-offset:4px}button:disabled{opacity:.6;cursor:wait}button:hover{color:var(--a)}.frame{width:min(1160px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}
+header .frame,.brand,nav,.actions,.level,.cent,.pair,.track,.meta,.settings,footer,.headline,.values{display:flex;align-items:center}
+header .frame{min-height:78px;justify-content:space-between}.brand{gap:10px;letter-spacing:-1px;font-size:26px;font-weight:750}.brand svg{width:40px;height:40px}
+nav{align-self:stretch;gap:clamp(13px,3vw,40px)}nav button{font-size:16px;font-weight:600;position:relative;white-space:nowrap;color:var(--sub);height:100%;border-bottom:3px solid transparent;padding:3px 2px 0}nav button[aria-pressed=true]{color:var(--a);border-color:var(--a)}
+.off{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:14px}.off:before{content:'';width:8px;height:8px;background:#008271;border-radius:50%}
+.headline{align-items:flex-end;justify-content:space-between;gap:18px;padding:clamp(25px,4vh,53px) 0 26px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.1vw,46px);letter-spacing:-.04em;line-height:1.32;margin:8px 0 12px}h2{font-size:22px;line-height:1.4}h3{font-size:16px;font-weight:600}p{color:var(--sub)}.meta{font-size:14px;color:var(--a);font-weight:600;gap:10px}.meta:before{content:'';width:26px;height:2px;background:currentColor}
+.link{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:600;white-space:nowrap;color:#315773;padding:6px 0}.link:hover{text-decoration:underline}
+.desk{display:grid;grid-template-columns:1.32fr 1fr;overflow:hidden;border-radius:22px;background:white;box-shadow:0 12px 42px #1b465310}
+.stage{isolation:isolate;position:relative;background:#132f45;color:white;padding:29px clamp(24px,3vw,43px) 31px;display:flex;flex-direction:column;justify-content:space-between;min-height:352px}
+.stage:before{z-index:-1;content:'';position:absolute;inset:0;background-image:radial-gradient(#9ad1e12e .9px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.stage p,.stage .sub{color:#b4cdd8}.stage p{font-size:15px}.level,.pair,.values{justify-content:space-between;gap:14px}.quiet{color:var(--sub);font-size:14px}.sub{font-weight:500;font-size:14px}
+.stage .link{color:#afe8e1}.stage .link:hover{color:white}.board{padding:28px clamp(22px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.pill{display:inline-flex;align-items:center;gap:6px;color:var(--hot);background:#fff0e9;border-radius:7px;font-weight:700;font-size:14px;padding:4px 10px;white-space:nowrap}.ok{background:#dff4ee;color:#006358}
+.tiles{display:flex;align-items:center;justify-content:center;max-width:100%;margin:25px 0;gap:0}
+.byte{flex:1;min-width:0;max-width:115px;border-radius:10px;border:1px solid #7695a8;background:#23475e;text-align:center;overflow:hidden}.byte.diff{color:var(--warm);border-color:#ffc06d}
+.byte b{display:block;font:600 clamp(30px,4vw,55px)/1.4 var(--mono);padding-top:2px}.byte small{display:block;color:#c1dfe8;font:15px var(--mono);background:#0e2b4059;padding:8px}
+.sep{display:flex;justify-content:center;align-items:center;width:clamp(32px,3.6vw,50px);height:100px;min-width:22px;position:relative;color:#aac7d8}
+.sep:before{content:'';position:absolute;height:100%;border-left:1px dashed currentColor}
+.sep span{z-index:1;background:#2c5169;width:24px;height:24px;display:grid;place-content:center;border-radius:50%;font-size:16px}.sep[aria-pressed=true]{color:var(--warm)}.sep[aria-pressed=true]:before{border-left:2px dashed currentColor;height:124%}.sep[aria-pressed=true] span{background:var(--warm);color:var(--ink);font-weight:800}.sep:hover span{background:white;color:var(--ink)}
+.compact .byte{border-radius:6px}.compact .byte b{font-size:clamp(18px,2.6vw,31px)}.compact .byte small{font-size:11px}.compact .sep{height:65px;width:27px}.compact .sep span{height:19px;width:19px}
+.pair{padding:13px 0;border-bottom:1px solid #e2eaed}.pair span{color:#425d70}.pair b{font:600 21px/1.35 var(--mono);overflow-wrap:anywhere;text-align:right}.pair b.cn{font:600 17px/1.4 'Microsoft YaHei UI',sans-serif}.bad{color:var(--hot)}.good{color:var(--a)}.board p{font-size:15px;line-height:1.7}
+.actions{flex-wrap:wrap;gap:10px}.primary,.secondary{border-radius:9px;font-weight:600;padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px}.primary{background:var(--a);color:white}.primary:hover{background:#00564f;color:#fff}.secondary{background:#eaf1f3}.secondary:hover{background:#dce9ec}
+.track{background:white;border-radius:16px;margin-top:18px;padding:20px 28px;align-items:stretch;gap:22px}.track>div{flex:1}.track>div+div{border-left:1px solid var(--line);padding-left:25px}.track p{font-size:14px;margin-top:5px}.track b{font-size:17px}
+footer{justify-content:space-between;margin:17px 0 30px;gap:18px;font-size:13px;color:var(--sub)}footer .link{font-size:13px}
+dialog{border:none;border-radius:16px;width:min(880px,94%);color:var(--ink);background:white;padding:24px;max-height:90vh}dialog::backdrop{background:#0a243aa8}pre{background:#eef3f6;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--mono);padding:16px;max-height:60vh;overflow:auto;border-radius:8px}
+.gauge{display:grid;gap:14px;margin:18px 0}.gauge b{font:600 20px var(--mono)}.bar{background:#3b5b70;border-radius:6px;height:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:#8de4cf}.bar i.empty{width:3px!important;background:var(--warm)}
+.settings{gap:14px;flex-wrap:wrap}.settings label{font-size:15px;color:#c6dce6}.settings input{font:600 18px var(--mono);background:#f7fbfc;color:var(--ink);border:0;border-radius:7px;padding:8px;width:130px}.settings input[type=number]{width:85px}.stage .secondary{background:#30556c;color:#edf8f7}.stage .secondary:hover{background:#3c677f}
+.trace{font:15px/1.5 var(--mono);background:#0a263a;color:#bde4ed;border-radius:7px;padding:10px 14px;overflow-wrap:anywhere}.trace b{color:var(--warm)}.alert{color:#ffca9d}.space{margin-top:10px}
+@media(max-width:935px){.off{display:none}.frame{width:94%}.desk{grid-template-columns:1.12fr 1fr}.track{gap:14px;padding:18px}.track>div+div{padding-left:16px}.settings{gap:10px}.stage{padding:25px 22px}}
+@media(max-width:755px){.frame{width:91%}header .frame{flex-wrap:wrap}.off{display:flex}.brand{font-size:23px}.brand svg{width:32px}.brand,.off{height:55px}nav{order:3;width:100%;justify-content:space-between;height:43px;gap:0}nav button{font-size:15px}.headline{padding:24px 0 17px;align-items:start}.headline .link{display:none}h1{font-size:clamp(26px,6.6vw,34px)}.desk{display:block;border-radius:16px}.stage{min-height:270px}.board{padding:22px;gap:14px}.byte b{font-size:39px}.byte small{font-size:13px}.track{display:block}.track>div+div{margin-top:13px;padding:13px 0 0;border-left:0;border-top:1px solid var(--line)}.compact .sep{width:21px}.compact .sep span{font-size:13px;width:16px;height:16px}.compact .byte small{padding:6px 0}.compact .byte b{font-size:18px}.settings input{width:92px}.sep{height:81px;width:36px}footer{align-items:start;flex-wrap:wrap;gap:2px}.stage h2,.board h2{font-size:20px}.actions .primary,.actions .secondary{padding:11px 14px}.level{gap:10px}}
+.stage{container-type:inline-size}.compact .byte small{padding-inline:0}.split{display:none}.settings input#word{width:115px}
+@container (max-width:361px){.compact:has(.split){flex-wrap:wrap;margin:15px 0}.compact .split{display:block;flex:0 0 100%;height:12px}.compact .byte{max-width:44px}.compact .sep{height:46px;min-width:25px;width:25px}.compact .byte small{padding:5px 0}.compact .byte b{font-size:18px}}
+@container (max-width:275px){.compact .sep{min-width:21px;width:21px}.compact .byte{max-width:37px}.compact .byte small{font-size:10px}}
+</style></head>
+<body><header><div class="frame">
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="19" cy="20" r="15.5" stroke="#11334b" stroke-width="4"/><path d="M22 4a16 16 0 0 0 0 32A12.5 16 0 0 1 22 4Z" fill="#00796e"/><path d="M1 22h9l4-10 6 16 5-12 3 6h11" stroke="white" stroke-width="7" stroke-linejoin="round"/><path d="M1 22h9l4-10 6 16 5-12 3 6h11" stroke="#00796e" stroke-width="3.3" stroke-linejoin="round"/></svg>MoonProbe</div>
+<nav aria-label="实验选择"><button data-tab="0">分片预览</button><button data-tab="1">语义检查</button><button data-tab="2">反例缩减</button></nav>
+<span class="off">离线运行</span></div></header>
+<main class="frame" id="main"><div class="headline"><div><h1>正在加载 MoonBit 程序</h1><p>若停留在此处，请用支持 JavaScript 的现代浏览器打开该文件。</p></div></div></main>
+<div class="frame"><footer><span>MoonBit 原生核心编译至 JS，所有计算均在本机完成。</span><button class="link" id="sources">来源与开源许可</button></footer></div>
+<dialog id="modal"><div class="level"><h2 id="dt"></h2><button class="secondary" id="close">关闭</button></div><pre id="content" tabindex="0"></pre><button id="save" class="primary">保存见证 JSON</button></dialog>
+<script>/*RUNTIME*/</script>
+<script>/*LIB*/</script>
+<script>/*UI*/</script>
+</body></html>
+

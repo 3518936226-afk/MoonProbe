@@ -1,0 +1,94 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    attempts: 0,
+    budgetHit: false,
+    bytes: 'YWI=',
+    checked: 1,
+    covered: 1,
++   cuts: [],
++   difference: null,
+-   cuts: [
+-     1
+-   ],
+-   difference: {
+-     actualItem: 'extra',
+-     control: 'OK',
+-     event: 0,
+-     expectedItem: null,
+-     kind: 'EVENT_COUNT',
+-     observed: 'OK'
+-   },
+    exhaustive: true,
+    format: 1,
+    original: 'YWI=',
++   originalCuts: [],
+-   originalCuts: [
+-     1
+-   ],
+    pairwise: false,
+    pairwiseComplete: true,
+    seed: 20261213,
+    singles: 1,
++   status: 'PASS'
+-   status: 'FAIL'
+  }
+
+    at ./scripts/async-test.mjs:74:5
+    at async test (./scripts/async-test.mjs:14:3)
+    at async ./scripts/async-test.mjs:63:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    format: 1,
+    status: 'PASS',
+    checked: 1,
+    covered: 1,
+    singles: 1,
+    exhaustive: true,
+    pairwise: false,
+    pairwiseComplete: true,
+    original: 'YWI=',
+    originalCuts: [],
+    bytes: 'YWI=',
+    cuts: [],
+    difference: null,
+    attempts: 0,
+    budgetHit: false,
+    seed: 20261213
+  },
+  expected: {
+    format: 1,
+    status: 'FAIL',
+    checked: 1,
+    covered: 1,
+    singles: 1,
+    exhaustive: true,
+    pairwise: false,
+    pairwiseComplete: true,
+    original: 'YWI=',
+    originalCuts: [ 1 ],
+    bytes: 'YWI=',
+    cuts: [ 1 ],
+    difference: {
+      kind: 'EVENT_COUNT',
+      event: 0,
+      control: 'OK',
+      observed: 'OK',
+      expectedItem: null,
+      actualItem: 'extra'
+    },
+    attempts: 0,
+    budgetHit: false,
+    seed: 20261213
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.20.0

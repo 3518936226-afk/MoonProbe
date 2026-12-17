@@ -65,7 +65,7 @@ fn build_ir(s : Json, p : String) -> Schema {
       _ => Map([])
     },
     choices: if has(s, "enum") {
-      Some(arr(field(s, "enum")))
+      Some(arr(field(s, "enum")).copy())
     } else {
       None
     },
@@ -80,8 +80,13 @@ pub fn compile_schema(s : Json) -> Schema raise ProbeError {
 }
 
 ///|
+/// One-shot validation. INVALID_SCHEMA means the schema is malformed or
+/// unsupported. Use compile_schema for details and validate_ir for repeated use.
 pub fn validate(s : Json, v : Json, path~ : String = "") -> Violation? {
-  validate_ir(build_ir(s, ""), v, path~)
+  let schema = compile_schema(s) catch {
+    Invalid(_) => return Some({ code: "INVALID_SCHEMA", path, })
+  }
+  validate_ir(schema, v, path~)
 }
 
 ///|

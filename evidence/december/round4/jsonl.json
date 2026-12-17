@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "jsonl": {
+    "cases": 19,
+    "checked": 142,
+    "readErrorCases": 4,
+    "readErrorPlans": 19,
+    "observations": 606,
+    "pauses": 4226,
+    "dataReads": 3654,
+    "eofReads": 488,
+    "readErrors": 84,
+    "boundaries": 3066,
+    "capacitySplits": 22
+  },
+  "injected": {
+    "replayed": "FAIL",
+    "restored": "PASS",
+    "witness": {
+      "format": 1,
+      "status": "FAIL",
+      "checked": 1,
+      "covered": 2,
+      "singles": 0,
+      "exhaustive": false,
+      "pairwise": false,
+      "pairwiseComplete": false,
+      "original": "MQoy",
+      "originalCuts": [
+        1,
+        2
+      ],
+      "bytes": "MQoy",
+      "cuts": [
+        2
+      ],
+      "difference": {
+        "kind": "EVENT_COUNT",
+        "event": 1,
+        "control": "OK",
+        "observed": "OK",
+        "expectedItem": "2",
+        "actualItem": null
+      },
+      "attempts": 1,
+      "budgetHit": false,
+      "seed": 20261213
+    }
+  },
+  "frames": {
+    "js": {
+      "status": "PASS",
+      "wholeEvents": [
+        "AB",
+        "Z"
+      ],
+      "cancelAt": 3,
+      "cancelled": true,
+      "cleanup": true,
+      "concurrent": true,
+      "consumed": true,
+      "otherCalls": 32,
+      "otherPlans": 15,
+      "errorAt": 5,
+      "typedQueueError": true,
+      "witness": {
+        "format": 1,
+        "status": "FAIL",
+        "checked": 1,
+        "covered": 4,
+        "singles": 0,
+        "exhaustive": false,
+        "pairwise": false,
+        "pairwiseComplete": false,
+        "original": "AkFCAVo=",
+        "originalCuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": "AkFCAVo=",
+        "cuts": [
+          4
+        ],
+        "difference": {
+          "kind": "CODE",
+          "event": -1,
+          "control": "OK",
+          "observed": "INCOMPLETE",
+          "expectedItem": null,
+          "actualItem": null
+        },
+        "attempts": 2,
+        "budgetHit": false,
+        "seed": 20261213
+      },
+      "before": "FAIL",
+      "after": "PASS"
+    },
+    "wasm": {
+      "status": "PASS",
+      "wholeEvents": [
+        "AB",
+        "Z"
+      ],
+      "cancelAt": 3,
+      "cancelled": true,
+      "cleanup": true,
+      "concurrent": true,
+      "consumed": true,
+      "otherCalls": 32,
+      "otherPlans": 15,
+      "errorAt": 5,
+      "typedQueueError": true,
+      "witness": {
+        "format": 1,
+        "status": "FAIL",
+        "checked": 1,
+        "covered": 4,
+        "singles": 0,
+        "exhaustive": false,
+        "pairwise": false,
+        "pairwiseComplete": false,
+        "original": "AkFCAVo=",
+        "originalCuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "bytes": "AkFCAVo=",
+        "cuts": [
+          4
+        ],
+        "difference": {
+          "kind": "CODE",
+          "event": -1,
+          "control": "OK",
+          "observed": "INCOMPLETE",
+          "expectedItem": null,
+          "actualItem": null
+        },
+        "attempts": 2,
+        "budgetHit": false,
+        "seed": 20261213
+      },
+      "before": "FAIL",
+      "after": "PASS"
+    }
+  },
+  "officialTests": 10,
+  "target": "wasm",
+  "pins": {
+    "jsonl": {
+      "commit": "dbe28c5b21efab23820dced2a2f10944ef77de9a",
+      "tree": "e80b9b996b4ec297f98edfcea790fda15e0f3180",
+      "objects": {
+        "jsonl.mbt": "75a291891d5f2c9af256a039cb5e627851b3c0cd"
+      }
+    },
+    "async": {
+      "commit": "00aa493c5a674988dc0f4dc3f9bf0a0e654427ac",
+      "tree": "c6a1b47ba65fbab29d63ea9f8453106301801e8a",
+      "objects": {
+        "src": "d18fe8a987bcaf16085218e5414792eb774ef7af",
+        "src/io": "4b3f9ecb0563775756a845a6b2a01283450ba127"
+      }
+    }
+  },
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)"
+}

@@ -64,7 +64,7 @@ pwsh -NoProfile -File scripts/harness.ps1
 
 ## 验证与证据
 
-v0.2.2 的完整本地检查已通过：68 项验收、64 项真实工具/传输检查、10,000 组差分零差异和 12/12 编译变异识别，见 [当前本地验证摘要](evidence/local-v0.2.2/README.md)。旧版本 v0.2.1 的已运行本地证据见 [evidence/local-v0.2.1/README.md](evidence/local-v0.2.1/README.md)：66 项验收（29 组 Native 单元测试）、64 项真实工具/传输检查、100 份契约与 10,000 组独立差分（差异 0）、12 个成功编译且被识别的源码变异。另有干净检出复现与原始基准记录。
+v0.2.2 的完整本地检查已通过：68 项验收、64 项真实工具/传输检查、10,000 组差分零差异和 12/12 编译变异识别，见 [当前本地验证摘要](https://github.com/3518936226-afk/MoonProbe/blob/95a6278db6f183f161b6f74abe176eb7f0c18650/evidence/local-v0.2.2/README.md)。旧版本 v0.2.1 的已运行本地证据见 [evidence/local-v0.2.1/README.md](https://github.com/3518936226-afk/MoonProbe/blob/95a6278db6f183f161b6f74abe176eb7f0c18650/evidence/local-v0.2.1/README.md)：66 项验收（29 组 Native 单元测试）、64 项真实工具/传输检查、100 份契约与 10,000 组独立差分（差异 0）、12 个成功编译且被识别的源码变异。另有干净检出复现与原始基准记录。
 
 完整开发验证另需 Python 3.12 x64。开发依赖锁定版本和 wheel 哈希，只安装到项目 work/：
 
@@ -75,6 +75,14 @@ pwsh -NoProfile -File scripts/verify-all.ps1
 ~~~
 
 [GitHub Actions](https://github.com/3518936226-afk/MoonProbe/actions/workflows/native.yml) 在独立 Windows runner 上执行同一套 Native、真实进程、差分、变异和基准检查，并上传原始日志。以具体运行的结论为准；配置存在不等于通过。云端 GCC 使用 MSYS2 官方包，日志记录实际版本；本地旧基准不能直接作为跨机器性能比较。
+
+## 十二月开发版的回放变化
+
+此节适用于从本地开发树重新构建的 CLI。已发布 v0.2.2 保留发布时的行为。
+
+回放先预检整批语料，再对每条记录运行原始输入与缩减输入。两者相同时只运行一次。修复必须同时覆盖两份输入。任一侧出现新签名时，结果为 `different_failure`。仅有原签名继续出现时为 `reproduced`。两份结果不同时，`by_input` 明确列出各自的签名或 null。只有两份都通过才返回 `fixed`。请用可重复执行、没有外部副作用的测试适配器。进程模式中一条合法记录最多启动两个子进程。
+
+[开发版验证](docs/VERIFICATION.md)包括相同输入只调用一次、两侧独立故障和整批预检。开发版的源码归档不含 Git 历史。
 
 ## 能力边界
 

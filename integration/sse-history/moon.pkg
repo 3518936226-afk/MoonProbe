@@ -1,0 +1,13 @@
+import {
+  "3518936226-afk/moonprobe/stream",
+  "gaato/mttp/clock/fake",
+  "gaato/mttp/client",
+  "gaato/mttp/endpoint",
+  "gaato/mttp/model",
+  "gaato/mttp/schema",
+  "gaato/mttp/testing",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")

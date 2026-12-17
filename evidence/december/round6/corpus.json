@@ -1,0 +1,342 @@
+{
+  "original": {
+    "status": "FAIL",
+    "total": 2,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 2,
+      "CHANGED": 0,
+      "ERROR": 0
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": true
+      },
+      {
+        "index": 2,
+        "mode": "reference",
+        "file": "model.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": true
+      }
+    ]
+  },
+  "fixed": {
+    "status": "PASS",
+    "total": 2,
+    "counts": {
+      "PASS": 2,
+      "FAIL": 0,
+      "CHANGED": 0,
+      "ERROR": 0
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "PASS",
+        "originalDiff": false,
+        "reducedDiff": false
+      },
+      {
+        "index": 2,
+        "mode": "reference",
+        "file": "model.json",
+        "status": "PASS",
+        "originalDiff": false,
+        "reducedDiff": false
+      }
+    ]
+  },
+  "web": {
+    "status": "FAIL",
+    "total": 2,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 2,
+      "CHANGED": 0,
+      "ERROR": 0
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": true
+      },
+      {
+        "index": 2,
+        "mode": "reference",
+        "file": "model.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": true
+      }
+    ]
+  },
+  "webFixed": {
+    "status": "PASS",
+    "total": 2,
+    "counts": {
+      "PASS": 2,
+      "FAIL": 0,
+      "CHANGED": 0,
+      "ERROR": 0
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "PASS",
+        "originalDiff": false,
+        "reducedDiff": false
+      },
+      {
+        "index": 2,
+        "mode": "reference",
+        "file": "model.json",
+        "status": "PASS",
+        "originalDiff": false,
+        "reducedDiff": false
+      }
+    ]
+  },
+  "precedence": {
+    "status": "CHANGED",
+    "total": 2,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "CHANGED": 1,
+      "ERROR": 0
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "changed.json",
+        "status": "CHANGED",
+        "originalDiff": true,
+        "reducedDiff": true
+      },
+      {
+        "index": 2,
+        "mode": "split",
+        "file": "split.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": true
+      }
+    ]
+  },
+  "mixed": {
+    "status": "ERROR",
+    "total": 5,
+    "counts": {
+      "PASS": 1,
+      "FAIL": 2,
+      "CHANGED": 1,
+      "ERROR": 1
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "bad.json",
+        "status": "ERROR",
+        "reason": "Invalid witness or mismatched replay mode or reference"
+      },
+      {
+        "index": 2,
+        "mode": "split",
+        "file": "split.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": false
+      },
+      {
+        "index": 3,
+        "mode": "split",
+        "file": "changed.json",
+        "status": "CHANGED",
+        "originalDiff": true,
+        "reducedDiff": false
+      },
+      {
+        "index": 4,
+        "mode": "reference",
+        "file": "雪 case.json",
+        "status": "PASS",
+        "originalDiff": false,
+        "reducedDiff": false
+      },
+      {
+        "index": 5,
+        "mode": "split",
+        "file": "split.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": false
+      }
+    ]
+  },
+  "inputs": {
+    "status": "ERROR",
+    "total": 4,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "CHANGED": 0,
+      "ERROR": 3
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "reference",
+        "file": "split.json",
+        "status": "ERROR",
+        "reason": "Invalid witness or mismatched replay mode or reference"
+      },
+      {
+        "index": 2,
+        "mode": "split",
+        "file": "model.json",
+        "status": "ERROR",
+        "reason": "Invalid witness or mismatched replay mode or reference"
+      },
+      {
+        "index": 3,
+        "mode": "split",
+        "file": "missing.json",
+        "status": "ERROR",
+        "reason": "Cannot read witness file (maximum 1 MiB)"
+      },
+      {
+        "index": 4,
+        "mode": "reference",
+        "file": "model.json",
+        "status": "FAIL",
+        "originalDiff": true,
+        "reducedDiff": true
+      }
+    ]
+  },
+  "throw": {
+    "status": "ERROR",
+    "total": 1,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "CHANGED": 0,
+      "ERROR": 1
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "ERROR",
+        "reason": "Adapter could not load or replay this witness"
+      }
+    ]
+  },
+  "noisy": {
+    "status": "ERROR",
+    "total": 1,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "CHANGED": 0,
+      "ERROR": 1
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "ERROR",
+        "reason": "Missing or noisy CLI output"
+      }
+    ]
+  },
+  "unstable": {
+    "status": "CHANGED",
+    "total": 1,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "CHANGED": 1,
+      "ERROR": 0
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "CHANGED",
+        "reason": "Unstable observations across repeats"
+      }
+    ]
+  },
+  "timeout": {
+    "status": "ERROR",
+    "total": 2,
+    "counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "CHANGED": 0,
+      "ERROR": 1
+    },
+    "results": [
+      {
+        "index": 1,
+        "mode": "split",
+        "file": "split.json",
+        "status": "ERROR",
+        "reason": "Async replay timed out"
+      },
+      {
+        "index": 2,
+        "mode": "reference",
+        "file": "model.json",
+        "status": "PASS",
+        "originalDiff": false,
+        "reducedDiff": false
+      }
+    ]
+  },
+  "usage": {
+    "status": "ERROR",
+    "total": 0,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "CHANGED": 0,
+      "ERROR": 0
+    },
+    "results": [],
+    "reason": "regression.mjs ADAPTER.mjs (--split FILE | --reference FILE)... [--async [--timeout-ms 1..600000]]"
+  },
+  "noInput": {
+    "status": "ERROR",
+    "total": 0,
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "CHANGED": 0,
+      "ERROR": 0
+    },
+    "results": [],
+    "reason": "regression.mjs ADAPTER.mjs (--split FILE | --reference FILE)... [--async [--timeout-ms 1..600000]]"
+  }
+}

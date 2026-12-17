@@ -1,0 +1,5 @@
+moon test engine stream --target js --deny-warn
+Total tests: 82, passed: 82, failed: 0.
+
+
+exit 0

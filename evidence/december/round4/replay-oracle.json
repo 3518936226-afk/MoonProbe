@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "seed": 20261213,
+  "node": "v24.20.0",
+  "alphabet": [
+    0,
+    255
+  ],
+  "minBytes": 2,
+  "maxBytes": 5,
+  "sources": 620,
+  "deletions": 57588,
+  "reachable": 12820,
+  "impossibleCuts": 13836,
+  "impossibleBytes": 1240,
+  "malformed": 83,
+  "signatures": 5,
+  "replayVerdicts": 4,
+  "getterChecks": 3,
+  "invalidRaw": 7,
+  "domainRejections": 2,
+  "byLength": [
+    {
+      "bytes": 2,
+      "sources": 4,
+      "reachable": 4,
+      "impossibleCuts": 0
+    },
+    {
+      "bytes": 3,
+      "sources": 24,
+      "reachable": 80,
+      "impossibleCuts": 40
+    },
+    {
+      "bytes": 4,
+      "sources": 112,
+      "reachable": 1056,
+      "impossibleCuts": 876
+    },
+    {
+      "bytes": 5,
+      "sources": 480,
+      "reachable": 11680,
+      "impossibleCuts": 12920
+    }
+  ]
+}

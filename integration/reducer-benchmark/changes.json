@@ -1,0 +1,136 @@
+{
+  "round5": {
+    "stream/check.mbt": {
+      "source": "ee2c06ba0900619440d54c94cde81a4fee2526bb8039e2e3b6bf3edbc252e99b",
+      "expected": "ca72871294bd2df9bc09021df72e0945df0be79c3056354ee60079951b140fa2",
+      "edits": [
+        [
+          295,
+          304,
+          ""
+        ],
+        [
+          308,
+          309,
+          "  if report.difference is Some(d) {\n"
+        ],
+        [
+          314,
+          315,
+          "      let raw = report.to_json().stringify()\n"
+        ],
+        [
+          320,
+          320,
+          "  finish(report)\n"
+        ]
+      ]
+    },
+    "cmd/streambridge/reference.mbt": {
+      "source": "d35461ee1ffea442083f23d75a35786b48a6ce86495e641c05a7b920c108c492",
+      "expected": "0581679eec6161fb5624c154b9f93fc12157181e693fcdf6c351b71bd7d70a95",
+      "edits": [
+        [
+          52,
+          77,
+          ""
+        ]
+      ]
+    },
+    "scripts/stream-probe.mjs": {
+      "source": "3458c715ddfd6395afe76c8f930b8ce6e3e5b1e10b7db068e45601bd3258b213",
+      "expected": "95413f6e5886abf946ff3a1a373389aca92129d2bc902d28b0c4f3c06abd7f62",
+      "edits": [
+        [
+          258,
+          267,
+          ""
+        ]
+      ]
+    }
+  },
+  "prefix": {
+    "stream/exact.mbt": {
+      "source": "07c216b63a225f1408a0752404e076337705251db03d137b5450b2d7cf7f7113",
+      "expected": "d74b3552f0a1aa33d8e46c7c6ae33a2bc55770b3c5f01365c9eb49cf7a4071f0",
+      "edits": [
+        [
+          117,
+          133,
+          ""
+        ]
+      ]
+    },
+    "scripts/reference-performance.mjs": {
+      "source": "0a24b1c90a575d0c3798025550956272fcd74651b29b32ea0c6a0b984f6b8e72",
+      "expected": "719da794edc175fae92345875e06e2d8a92d65db368571cfe1b57803f480bc2f",
+      "edits": [
+        [
+          1,
+          2,
+          "// node bench-demand.mjs --before <base> --after <demand> --out <new directory>\n"
+        ],
+        [
+          20,
+          21,
+          "const labels=args.reverse ? ['demand','base'] : ['base','demand'];\n"
+        ],
+        [
+          45,
+          46,
+          "    const sourceDir=label==='base'?args.before:args.after;\n"
+        ],
+        [
+          60,
+          63,
+          "  const keys=[...new Set([...Object.keys(source.base),...Object.keys(source.demand)])];\n  const difference=keys.filter(k=>source.base[k]!==source.demand[k]).sort();\n  assert.deepEqual(difference,['stream/exact.mbt'],'unrelated production source change');\n"
+        ],
+        [
+          129,
+          130,
+          "  // Hash a framed event stream to compare model, observer and domain order.\n  // This lives strictly outside benchmark timing.\n  const hash=createHash('sha256');\n  const hooks=adapters(f,calls);\n  function traced(kind, fn) {\n    return (d,c)=>{\n      hash.update(kind+':'+d.length+':').update(d);\n      if(kind==='observe') hash.update(JSON.stringify(c));\n      return fn(d,c);\n    };\n  }\n  hooks.observe=traced('observe',hooks.observe);\n  hooks.spec.expected=traced('expected',hooks.spec.expected);\n  if (hooks.spec.domain) hooks.spec.domain=traced('domain',hooks.spec.domain);\n  const proof=invoke(api,f,hooks);\n  calls.traceSHA256=hash.digest('hex');\n"
+        ],
+        [
+          162,
+          162,
+          "  assert.deepEqual(results.base,results.demand,'different callback order or outcome '+f.name);\n"
+        ],
+        [
+          163,
+          164,
+          "    optimum:f.optimum,base:results.base,demand:results.demand};\n"
+        ],
+        [
+          215,
+          216,
+          "  const ratio=p=>p.demand/p.base;\n"
+        ],
+        [
+          219,
+          221,
+          "    baseUs:dist('base'),demandUs:dist('demand'),ratio:stats(t.rounds.map(ratio)),\n    medianByFirst:{base:order('base'),demand:order('demand')},batchNs:t.rounds};\n"
+        ],
+        [
+          222,
+          223,
+          "const summary=Object.fromEntries(['base','demand'].map(label=>[label,{\n"
+        ],
+        [
+          236,
+          237,
+          "  'Paired medians include MoonBit search, JS callback delivery, snapshots and JSON report handling. They exclude the correctness checks, callback counters and replay. Positive ratios above 1 mean demand took longer.',\n"
+        ],
+        [
+          238,
+          239,
+          "  '| Case | Bytes / cuts base → demand | Observer calls | base µs | demand µs | Median ratio | Ratio IQR | Pairs |',\n"
+        ],
+        [
+          240,
+          242,
+          "  ...rows.map(r=>['',r.name,show(r.base)+' → '+show(r.demand),\n    r.base.calls.observe+' → '+r.demand.calls.observe,r.baseUs.p50.toFixed(1),r.demandUs.p50.toFixed(1),\n"
+        ]
+      ]
+    }
+  }
+}

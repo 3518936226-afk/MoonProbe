@@ -1,0 +1,62 @@
+{
+  "wasm-gc": {
+    "consumer": "trail-it/moonstream@0.1.1",
+    "seed": 20261213,
+    "cases": 28,
+    "generated": 16,
+    "accepted": 21,
+    "rejected": 7,
+    "leaves": 28,
+    "checked": 2152,
+    "covered": 560,
+    "injected": {
+      "kind": "EVENT_COUNT",
+      "event": 1,
+      "cuts": [
+        3,
+        4
+      ]
+    },
+    "status": "PASS"
+  },
+  "js": {
+    "consumer": "trail-it/moonstream@0.1.1",
+    "seed": 20261213,
+    "cases": 28,
+    "generated": 16,
+    "accepted": 21,
+    "rejected": 7,
+    "leaves": 28,
+    "checked": 2152,
+    "covered": 560,
+    "injected": {
+      "kind": "EVENT_COUNT",
+      "event": 1,
+      "cuts": [
+        3,
+        4
+      ]
+    },
+    "status": "PASS"
+  },
+  "wasm": {
+    "consumer": "trail-it/moonstream@0.1.1",
+    "seed": 20261213,
+    "cases": 28,
+    "generated": 16,
+    "accepted": 21,
+    "rejected": 7,
+    "leaves": 28,
+    "checked": 2152,
+    "covered": 560,
+    "injected": {
+      "kind": "EVENT_COUNT",
+      "event": 1,
+      "cuts": [
+        3,
+        4
+      ]
+    },
+    "status": "PASS"
+  }
+}

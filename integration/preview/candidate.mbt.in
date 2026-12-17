@@ -1,0 +1,28 @@
+///|
+/// This consumer is compiled only in the temporary patched workspace.
+/// The input is the unchanged format-1 failure emitted by the pristine run.
+fn run() -> Json raise {
+  let raw =
+    #|__WITNESS__
+  let replay = @stream.verify_witness(raw, observe, domain=eligible)
+  assert_true(replay.status == "PASS" && replay.original is None && replay.reduced is None)
+  let all = @stream.check_prefixes(b"\"a\\u1234\"", observe, limit=8192, domain=eligible)
+  assert_true(all.status == "PASS" && all.exhaustive && all.checked == 502)
+  let minimal = inspect_prefix(b"\"a\\", [])
+  assert_true(minimal.events == ["{\"text\":\"a\",\"start\":0,\"end\":2}"])
+  assert_true(minimal.code == "Incomplete")
+  {
+    "replay": replay.to_json(),
+    "all": all.to_json(),
+    "preview": @json.parse(minimal.value),
+  }
+}
+
+///|
+fn main {
+  try run() catch {
+    e => abort(e.to_string())
+  } noraise {
+    r => println(r.stringify())
+  }
+}

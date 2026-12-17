@@ -1,0 +1,40 @@
+///|
+extern "js" fn now() -> Double = "(function() { return performance.now() })"
+
+///|
+fn main {
+  try {
+    let spec = @engine.load_spec(@engine.parse_bounded_json(__FIXTURE_JSON__))
+    let original = @engine.test_report(spec, 20261123, 32, "buggy")
+    let corpus = @engine.arr(@engine.field(original, "corpus"))
+    let replay = @engine.replay_report(spec, corpus, "fixed")
+    let mut n = 0
+    for i in 0..<40 {
+      n += @engine.generate_result(spec, i, 32).cases.length()
+      n += @engine.num(@engine.field(@engine.replay_report(spec, corpus, "fixed"), "passed")).to_int()
+    }
+    let rows : Array[Json] = []
+    for i in 0..<7 {
+      let start = now()
+      for j in 0..<100 {
+        n += @engine.generate_result(spec, i * 100 + j, 32).cases.length()
+      }
+      let mid = now()
+      for _ in 0..<300 {
+        n += @engine.num(@engine.field(@engine.replay_report(spec, corpus, "fixed"), "passed")).to_int()
+      }
+      let end = now()
+      rows.push({ "generation_ms_100": mid - start, "replay_ms_300": end - mid })
+    }
+    let result : Json = {
+      "checksum": n,
+      "report_hash": @engine.sha256(@engine.canonical(original)),
+      "replay_hash": @engine.sha256(@engine.canonical(replay)),
+      "corpus_len": corpus.length(),
+      "samples": rows,
+    }
+    println(result.stringify())
+  } catch {
+    @engine.Invalid(msg) => println(msg)
+  }
+}

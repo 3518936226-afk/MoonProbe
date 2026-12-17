@@ -1,0 +1,241 @@
+{
+  "status": "PASS",
+  "experiment": "local only, not an upstream release",
+  "baseline": "16926f17d9ca20920cde2ffbb94e3f97da7c00de",
+  "coreTree": "e69a1b54a88b6a8f56f8554f584ff06747ab2983",
+  "before": {
+    "parser.mbt": "76c2cb7c6b4f7967b38aa78969d8564b6b5aae181e6821fc994e82d4a83a03ca",
+    "scanner.mbt": "570a7c832d100288da41cd10209cf30ad4a4e1720365a34dbe854e8c93c182ab"
+  },
+  "after": {
+    "parser.mbt": "70e8eff7f7df9d484647cc266ea3584a95a6d90a44ee78cd7fef444af146b9e6",
+    "scanner.mbt": "e619879818c2840182bc1917fd6a8e36337d4c27fe438730182554d562ec9ed8"
+  },
+  "upstreamTests": {
+    "before": {
+      "js": 116,
+      "wasm-gc": 116,
+      "wasm": 116
+    },
+    "after": {
+      "js": 116,
+      "wasm-gc": 116,
+      "wasm": 116
+    }
+  },
+  "checks": {
+    "js": {
+      "preview": {
+        "replay": {
+          "status": "PASS",
+          "expected": {
+            "kind": "EVENT_COUNT",
+            "event": 0,
+            "control": "Incomplete",
+            "observed": "Incomplete",
+            "expectedItem": null,
+            "actualItem": "{\"text\":\"a\",\"start\":0,\"end\":2}"
+          },
+          "original": null,
+          "reduced": null
+        },
+        "all": {
+          "status": "PASS",
+          "sourceBytes": 9,
+          "eligible": 8,
+          "visited": 8,
+          "checked": 502,
+          "exhaustive": true,
+          "finding": null
+        },
+        "preview": [
+          "IncompleteString",
+          {
+            "text": "a"
+          }
+        ]
+      },
+      "comparison": {
+        "total": 19898,
+        "restored": 1106,
+        "unchangedCompleted": 17684,
+        "normalizedDisagreements": 0,
+        "finishChanges": 0,
+        "leafCountChanges": 0
+      },
+      "sha256": "c3962c2baec6eda1cbb5d864530b3dc8afcba640c27050ef576ec121e093db63",
+      "extended": {
+        "plans": 17924,
+        "oldEventDifferences": 4728,
+        "oldPreviewDifferences": 4702,
+        "newEventDifferences": 0,
+        "newPreviewDifferences": 0,
+        "cases": {
+          "utf-first": 4,
+          "utf-second": 8,
+          "utf-only": 4,
+          "utf-key": 16,
+          "utf-complete": 32,
+          "utf-slash": 32,
+          "utf-after-escape": 8,
+          "utf-after-escape-fixed": 64,
+          "utf-four": 16,
+          "utf-four-complete": 64,
+          "key-slash": 8,
+          "key-hex": 64,
+          "key-complete": 8192,
+          "value-hex": 1024,
+          "value-slash-first": 64,
+          "root-slash-first": 2,
+          "empty": 2,
+          "after-escape": 128,
+          "after-pair": 8192
+        },
+        "before": "08b695f0ff0a615e71db8e07039ce8c894cbc6f78f4ed4960c3297c540eaad27",
+        "after": "3bf2c24f942714f0435c0a57bf895e784c8776156c6e426d4f57e0900368e648"
+      }
+    },
+    "wasm-gc": {
+      "preview": {
+        "replay": {
+          "status": "PASS",
+          "expected": {
+            "kind": "EVENT_COUNT",
+            "event": 0,
+            "control": "Incomplete",
+            "observed": "Incomplete",
+            "expectedItem": null,
+            "actualItem": "{\"text\":\"a\",\"start\":0,\"end\":2}"
+          },
+          "original": null,
+          "reduced": null
+        },
+        "all": {
+          "status": "PASS",
+          "sourceBytes": 9,
+          "eligible": 8,
+          "visited": 8,
+          "checked": 502,
+          "exhaustive": true,
+          "finding": null
+        },
+        "preview": [
+          "IncompleteString",
+          {
+            "text": "a"
+          }
+        ]
+      },
+      "comparison": {
+        "total": 19898,
+        "restored": 1106,
+        "unchangedCompleted": 17684,
+        "normalizedDisagreements": 0,
+        "finishChanges": 0,
+        "leafCountChanges": 0
+      },
+      "sha256": "c3962c2baec6eda1cbb5d864530b3dc8afcba640c27050ef576ec121e093db63",
+      "extended": {
+        "plans": 17924,
+        "oldEventDifferences": 4728,
+        "oldPreviewDifferences": 4702,
+        "newEventDifferences": 0,
+        "newPreviewDifferences": 0,
+        "cases": {
+          "utf-first": 4,
+          "utf-second": 8,
+          "utf-only": 4,
+          "utf-key": 16,
+          "utf-complete": 32,
+          "utf-slash": 32,
+          "utf-after-escape": 8,
+          "utf-after-escape-fixed": 64,
+          "utf-four": 16,
+          "utf-four-complete": 64,
+          "key-slash": 8,
+          "key-hex": 64,
+          "key-complete": 8192,
+          "value-hex": 1024,
+          "value-slash-first": 64,
+          "root-slash-first": 2,
+          "empty": 2,
+          "after-escape": 128,
+          "after-pair": 8192
+        },
+        "before": "08b695f0ff0a615e71db8e07039ce8c894cbc6f78f4ed4960c3297c540eaad27",
+        "after": "3bf2c24f942714f0435c0a57bf895e784c8776156c6e426d4f57e0900368e648"
+      }
+    },
+    "wasm": {
+      "preview": {
+        "replay": {
+          "status": "PASS",
+          "expected": {
+            "kind": "EVENT_COUNT",
+            "event": 0,
+            "control": "Incomplete",
+            "observed": "Incomplete",
+            "expectedItem": null,
+            "actualItem": "{\"text\":\"a\",\"start\":0,\"end\":2}"
+          },
+          "original": null,
+          "reduced": null
+        },
+        "all": {
+          "status": "PASS",
+          "sourceBytes": 9,
+          "eligible": 8,
+          "visited": 8,
+          "checked": 502,
+          "exhaustive": true,
+          "finding": null
+        },
+        "preview": [
+          "IncompleteString",
+          {
+            "text": "a"
+          }
+        ]
+      },
+      "comparison": {
+        "total": 19898,
+        "restored": 1106,
+        "unchangedCompleted": 17684,
+        "normalizedDisagreements": 0,
+        "finishChanges": 0,
+        "leafCountChanges": 0
+      },
+      "sha256": "c3962c2baec6eda1cbb5d864530b3dc8afcba640c27050ef576ec121e093db63",
+      "extended": {
+        "plans": 17924,
+        "oldEventDifferences": 4728,
+        "oldPreviewDifferences": 4702,
+        "newEventDifferences": 0,
+        "newPreviewDifferences": 0,
+        "cases": {
+          "utf-first": 4,
+          "utf-second": 8,
+          "utf-only": 4,
+          "utf-key": 16,
+          "utf-complete": 32,
+          "utf-slash": 32,
+          "utf-after-escape": 8,
+          "utf-after-escape-fixed": 64,
+          "utf-four": 16,
+          "utf-four-complete": 64,
+          "key-slash": 8,
+          "key-hex": 64,
+          "key-complete": 8192,
+          "value-hex": 1024,
+          "value-slash-first": 64,
+          "root-slash-first": 2,
+          "empty": 2,
+          "after-escape": 128,
+          "after-pair": 8192
+        },
+        "before": "08b695f0ff0a615e71db8e07039ce8c894cbc6f78f4ed4960c3297c540eaad27",
+        "after": "3bf2c24f942714f0435c0a57bf895e784c8776156c6e426d4f57e0900368e648"
+      }
+    }
+  }
+}
