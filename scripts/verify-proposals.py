@@ -75,17 +75,26 @@ def check_jsonl(original, proposed, targets):
         tests(text,1)
     content=public_contents(proposed/'tests/partitions')
     def package(folder):
+        # A git archive has no repository boundary. Under work/ the parent
+        # checkout's ignore rules otherwise make BOTH ZIPs empty. Initialize
+        # only the two disposable extractions, without templates or hooks.
+        need(not (folder/'.git').exists(), 'unexpected repository in archive')
+        D['git'](folder, 'init', '--quiet', '--template=', '.')
         command(folder,'pack','moon','package','--list')
         archive,=(folder/'_build/publish').glob('*.zip')
         with zipfile.ZipFile(archive) as z:
             need(len(z.namelist())==len(set(z.namelist())), 'duplicate package path')
             return {path:sha(z.read(path)) for path in z.namelist()}
-    before=package(original)
-    need(before==package(proposed) and len(before)==24,'JSONL package changed')
+    before,after=package(original),package(proposed)
+    need(len(before)==24, f'expected 24 original JSONL files, got {len(before)}')
+    need(before==after, f'JSONL package changed, {len(before)} original and {len(after)} proposed')
+    checksum=sha(json.dumps(before,sort_keys=True,separators=(',',':')).encode())
+    need(checksum=='03ca66d57114e7c85b546d05bec7114ed99fd6cf1ac28c40ed8cad5a4d15dc70',
+         'JSONL package differs from the verified standalone checkout')
     need(all(not k.startswith('tests/partitions/') for k in before),'test module leaked')
     return dict(added=len(added), moduleTests=15, cliTests=7, partitionTest='PASS',
                 schedules=4095, registryContentSHA256=content, unchangedFiles=len(before),
-                packageContentSHA256=sha(json.dumps(before,sort_keys=True,separators=(',',':')).encode()))
+                packageContentSHA256=checksum)
 
 
 def check_csv(original, proposed, targets):
@@ -122,6 +131,8 @@ def main():
     os.environ.update(TMP=str(tmp),TEMP=str(tmp),TMPDIR=str(tmp),GIT_ALLOW_PROTOCOL='https',
                       NODE_COMPILE_CACHE=str(tmp/'node'),GIT_TERMINAL_PROMPT='0',
                       GIT_NO_REPLACE_OBJECTS='1',GIT_NO_LAZY_FETCH='1',NO_COLOR='1')
+    for key in ('GIT_DIR','GIT_COMMON_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_OBJECT_DIRECTORY'):
+        os.environ.pop(key,None)
     dirs={name:extract(name,out,cache) for name in PINS}
     jsonl=check_jsonl(dirs['jsonl'],dirs['jsonl_test'],args.target)
     print('JSONL: 15 module + 7 CLI, 4095 split schedules, 24 package files unchanged',flush=True)
