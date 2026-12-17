@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "browserFiles": 3,
+  "generatedFiles": 60,
+  "mixedValid": 3,
+  "mixedInvalid": 11,
+  "editable": {
+    "total": 26790,
+    "cases": 2439,
+    "limited": 19852,
+    "errors": 0,
+    "count": 60
+  }
+}

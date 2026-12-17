@@ -1,0 +1,6 @@
+[3518936226-afk/moonprobe] test engine/adapter_isolation_wbtest.mbt:26 ("callbacks can edit nested values without altering cases or generated evidence") failed: engine/adapter_isolation_wbtest.mbt:39:3-39:60@3518936226-afk/moonprobe FAILED: `false` is not true
+[3518936226-afk/moonprobe] test engine/adapter_isolation_wbtest.mbt:50 ("replaying a serialized corpus twice keeps equal inputs equal") failed: engine/adapter_isolation_wbtest.mbt:73:5-73:58@3518936226-afk/moonprobe FAILED: `false` is not true
+[3518936226-afk/moonprobe] test engine/adapter_isolation_wbtest.mbt:78 ("adapter family mismatch cannot produce a corpus or reproduce a callback error") failed: engine/adapter_isolation_wbtest.mbt:106:5-106:66@3518936226-afk/moonprobe FAILED: `false` is not true
+[3518936226-afk/moonprobe] test engine/adapter_isolation_wbtest.mbt:111 ("an empty callback error has a replayable and distinct signature") failed: 3518936226-afk/moonprobe/engine.ProbeError.Invalid
+[3518936226-afk/moonprobe] test engine/adapter_isolation_wbtest.mbt:133 ("mutating the source enum after import cannot alter compiled validation") failed: engine/adapter_isolation_wbtest.mbt:150:3-150:46@3518936226-afk/moonprobe FAILED: `false` is not true
+Total tests: 55, passed: 50, failed: 5.

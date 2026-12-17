@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "arch": "AMD64",
+  "units": {
+    "wasm-gc": 50,
+    "js": 50,
+    "wasm": 50
+  },
+  "nativeStream": {
+    "passed": 13,
+    "failed": 0
+  },
+  "upstreamCommit": "16926f17d9ca20920cde2ffbb94e3f97da7c00de",
+  "coreTree": "e69a1b54a88b6a8f56f8554f584ff06747ab2983",
+  "archiveSHA256": "4a16a03a284037a719b957ec451dceacea629543fcda6c03e05dd8d7d9bc999c",
+  "cliChecks": 13,
+  "mutantsKilled": 7,
+  "demo": {
+    "upstream": "vercel/ai#16230",
+    "originalBytes": 40,
+    "originalCuts": 39,
+    "reduced": "{\"a\":\"\\u1234\"}",
+    "cuts": [
+      11
+    ],
+    "attempts": 66,
+    "oldReplay": "FAIL",
+    "newReplay": "PASS",
+    "newPartitions": 8192,
+    "exhaustive": true
+  },
+  "seed": 20261213
+}

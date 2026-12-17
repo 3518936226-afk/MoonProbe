@@ -1,0 +1,7 @@
+[3518936226-afk/moonprobe] test stream/drift_test.mbt:2 ("witness replay compares controls across different cuts of the same bytes") failed: stream/drift_test.mbt:21:3-21:35@3518936226-afk/moonprobe FAILED: `false != true`
+diff:
+-false +true
+[3518936226-afk/moonprobe] test stream/drift_test.mbt:25 ("a stable signature cannot hide a changed observation on final replay") failed: stream/drift_test.mbt:45:5-45:43@3518936226-afk/moonprobe FAILED: `"FAIL" != "UNSTABLE"`
+diff:
+-"FAIL" +"UNSTABLE"
+Total tests: 25, passed: 23, failed: 2.

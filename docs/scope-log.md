@@ -1,8 +1,10 @@
 # Scope log
 
+For 0.4.0, `<PROJECT>` replaces the original machine-specific checkout path in this log and the historical 0.2.x benchmark and harness summaries. Measurements, assertions and source identities are unchanged. The earlier public revisions retain their original bytes. Source exports omit the legacy 0.2.1 binary archive.
+
 2026-11-23: Full P0 selected by user. No Web UI, real MCP/HTTP calls, LLM semantic scoring or cloud deployment.
 
-2026-11-23: D:\VAPP is absent and the D-drive root grants no normal user write permission. Continue the existing D:\Users\LX\VAPP\moonprobe directory. All configurable temporary/build/cache paths stay here.
+2026-11-23: D:\VAPP is absent and the D-drive root grants no normal user write permission. Continue the existing <PROJECT> directory. All configurable temporary/build/cache paths stay here.
 
 2026-11-23: Official MoonBit v0.10.22 Native builder unconditionally builds the Windows async runtime, which requires MSVC. No usable MSVC was found. MinGW GCC 15.2 is available. build-native.ps1 uses the official compiler planner, compiles the emitted MoonBit C and links four unmodified official synchronous runtime source files. A small C file handles UTF-8 Windows paths and exclusive local file IO. No engine logic moved out of MoonBit. Direct moon build/test remains a known incompatibility on this MinGW environment; the tested build and Harness commands are the acceptance entrypoints.
 

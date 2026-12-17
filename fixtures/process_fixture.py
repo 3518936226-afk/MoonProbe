@@ -8,6 +8,16 @@ mode = sys.argv[1]
 value = json.load(sys.stdin)
 if mode == 'echo':
     json.dump(value, sys.stdout)
+elif mode == 'replay':
+    # The URL witness loses its optional context during shrinking. Record one
+    # line per process before responding, including nonzero exits.
+    with open('replay-inputs.jsonl', 'a', encoding='utf-8') as log:
+        print(json.dumps(value), file=log)
+    action = sys.argv[2] if 'context' in value else sys.argv[3]
+    if action == 'exit':
+        sys.exit(7)
+    values = {'empty': [], 'ok': [''], 'extra': ['', '']}
+    json.dump({'values': values[action]}, sys.stdout)
 elif mode == 'argv':
     assert sys.argv[2:] == ['space arg', '中文', 'a"b', '', 'tail\\', '& | > % ! $(literal)']
     json.dump(value, sys.stdout)

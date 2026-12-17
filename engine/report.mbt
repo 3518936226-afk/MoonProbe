@@ -23,6 +23,9 @@ pub fn test_adapter_report(
   adapter : Adapter,
   budget~ : Int32 = 100,
 ) -> Json raise ProbeError {
+  if adapter.family != spec.adapter {
+    raise Invalid("ADAPTER_FAMILY_MISMATCH")
+  }
   let version = adapter.version
   if budget < 1 || budget > 1000 {
     raise Invalid("shrink budget must be 1..1000")
@@ -183,6 +186,9 @@ pub fn replay_adapter_report(
   entries : Array[Json],
   adapter : Adapter,
 ) -> Json raise ProbeError {
+  if adapter.family != spec.adapter {
+    raise Invalid("ADAPTER_FAMILY_MISMATCH")
+  }
   let version = adapter.version
   if entries.is_empty() || entries.length() > 200 {
     raise Invalid("corpus must contain 1..200 entries")
@@ -206,8 +212,8 @@ pub fn replay_adapter_report(
       raise Invalid("CORPUS_INVALID: missing inputs or expectation")
     }
     let expected = decode_expected(field(e, "expected"))
-    if validate(spec.input, field(e, "original_input")) != expected ||
-      validate(spec.input, field(e, "reduced_input")) != expected {
+    if validate_ir(spec.input_ir, field(e, "original_input")) != expected ||
+      validate_ir(spec.input_ir, field(e, "reduced_input")) != expected {
       raise Invalid("CORPUS_INVALID: input violates stored expectation")
     }
     let sig = field(e, "signature")
@@ -227,24 +233,51 @@ pub fn replay_adapter_report(
       category: "replay",
       expected: decode_expected(field(e, "expected")),
     }
-    let actual = run_adapter(spec, c, adapter).failure
-    let status = match actual {
-      None => "fixed"
-      Some(f) => {
-        failed += 1
-        if failure_json(f) == field(e, "signature") {
-          "reproduced"
-        } else {
-          "different_failure"
-        }
+    let original = field(e, "original_input")
+    let stored = field(e, "signature")
+    let full = run_adapter(spec, { ..c, args: original, }, adapter).failure
+    let small = if original == c.args {
+      full
+    } else {
+      run_adapter(spec, c, adapter).failure
+    }
+    // The row names the input that actually produced its signature. Prefer a
+    // changed failure on either side, then a surviving one. Break ties in
+    // favor of the small witness to preserve the old successful report shape.
+    let changed_full = full is Some(f) && failure_json(f) != stored
+    let changed_small = small is Some(f) && failure_json(f) != stored
+    let choose_original = !changed_small &&
+      (changed_full || (small is None && full is Some(_)))
+    let actual = if choose_original { full } else { small }
+    let status = if actual is None {
+      "fixed"
+    } else {
+      failed += 1
+      if changed_full || changed_small {
+        "different_failure"
+      } else {
+        "reproduced"
       }
     }
-    results.push({
+    let row : Json = {
       "status": status,
-      "original_signature": field(e, "signature"),
+      "original_signature": stored,
       "actual_signature": actual.map(failure_json).unwrap_or(Json::null()),
-      "input": c.args,
-    })
+      "input": if choose_original {
+        original
+      } else {
+        c.args
+      },
+    }
+    if full != small {
+      let paths : Json = {
+        "original": full.map(failure_json).unwrap_or(Json::null()),
+        "reduced": small.map(failure_json).unwrap_or(Json::null()),
+      }
+      results.push(replace_key(row, "by_input", paths))
+    } else {
+      results.push(row)
+    }
   }
   {
     "format_version": 1,

@@ -153,9 +153,9 @@
       "expected_exit": 0,
       "actual_exit": 0,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json"
+        "<PROJECT>\\examples\\extract-deadline.json"
       ],
       "status": "passed",
       "id": "inspect"
@@ -164,9 +164,9 @@
       "expected_exit": 1,
       "actual_exit": 1,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--mock",
         "buggy",
         "--seed",
@@ -174,7 +174,7 @@
         "--cases",
         "32",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\buggy"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\buggy"
       ],
       "status": "passed",
       "id": "buggy"
@@ -183,9 +183,9 @@
       "expected_exit": 1,
       "actual_exit": 1,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--mock",
         "buggy",
         "--seed",
@@ -193,7 +193,7 @@
         "--cases",
         "32",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\buggy-repeat"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\buggy-repeat"
       ],
       "status": "passed",
       "id": "buggy-repeat"
@@ -202,9 +202,9 @@
       "expected_exit": 0,
       "actual_exit": 0,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--mock",
         "fixed",
         "--seed",
@@ -212,7 +212,7 @@
         "--cases",
         "32",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\fixed"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\fixed"
       ],
       "status": "passed",
       "id": "fixed"
@@ -245,10 +245,10 @@
       "expected_exit": 1,
       "actual_exit": 1,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\buggy\\corpus",
+        "<PROJECT>\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-release-proof\\harness\\buggy\\corpus",
         "--mock",
         "buggy"
       ],
@@ -259,10 +259,10 @@
       "expected_exit": 0,
       "actual_exit": 0,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\buggy\\corpus",
+        "<PROJECT>\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-release-proof\\harness\\buggy\\corpus",
         "--mock",
         "fixed"
       ],
@@ -273,9 +273,9 @@
       "expected_exit": 3,
       "actual_exit": 3,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\not-found.json"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\not-found.json"
       ],
       "status": "passed",
       "id": "missing-file"
@@ -284,13 +284,13 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--cases",
         "201",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\bad"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\bad"
       ],
       "status": "passed",
       "id": "bad-args"
@@ -299,15 +299,15 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--cases",
         "1",
         "--cases",
         "2",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\bad"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\bad"
       ],
       "status": "passed",
       "id": "duplicate-option"
@@ -316,9 +316,9 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\malformed.json"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\malformed.json"
       ],
       "status": "passed",
       "id": "malformed-json"
@@ -327,9 +327,9 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\unsupported.json"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\unsupported.json"
       ],
       "status": "passed",
       "id": "unsupported-schema"
@@ -338,9 +338,9 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\duplicate.json"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\duplicate.json"
       ],
       "status": "passed",
       "id": "duplicate-key"
@@ -349,9 +349,9 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\invalid-utf8.json"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\invalid-utf8.json"
       ],
       "status": "passed",
       "id": "invalid-utf8"
@@ -360,9 +360,9 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\too-large.json"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\too-large.json"
       ],
       "status": "passed",
       "id": "file-budget"
@@ -371,10 +371,10 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\corrupt",
+        "<PROJECT>\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-release-proof\\harness\\corrupt",
         "--mock",
         "fixed"
       ],
@@ -397,15 +397,15 @@
       "expected_exit": 1,
       "actual_exit": 1,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--mock",
         "buggy",
         "--shrink-budget",
         "1",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\budget-one"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\budget-one"
       ],
       "status": "passed",
       "id": "shrink-budget"
@@ -418,13 +418,13 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--shrink-budget",
         "1001",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\bad-budget"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\bad-budget"
       ],
       "status": "passed",
       "id": "bad-shrink-budget"
@@ -433,10 +433,10 @@
       "expected_exit": 0,
       "actual_exit": 0,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\fixtures\\v1-corpus",
+        "<PROJECT>\\examples\\extract-deadline.json",
+        "<PROJECT>\\fixtures\\v1-corpus",
         "--mock",
         "fixed"
       ],
@@ -447,10 +447,10 @@
       "expected_exit": 1,
       "actual_exit": 1,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\fixtures\\v1-corpus",
+        "<PROJECT>\\examples\\extract-deadline.json",
+        "<PROJECT>\\fixtures\\v1-corpus",
         "--mock",
         "buggy"
       ],
@@ -461,11 +461,11 @@
       "expected_exit": 2,
       "actual_exit": 2,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\fixed"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\fixed"
       ],
       "status": "passed",
       "id": "no-overwrite"
@@ -474,11 +474,11 @@
       "expected_exit": 3,
       "actual_exit": 3,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\extract-deadline.json",
+        "<PROJECT>\\examples\\extract-deadline.json",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\blocked-output"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\blocked-output"
       ],
       "status": "passed",
       "id": "write-error"
@@ -487,11 +487,11 @@
       "expected_exit": 0,
       "actual_exit": 0,
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\examples\\echo.json",
+        "<PROJECT>\\examples\\echo.json",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-release-proof\\harness\\中文目录"
+        "<PROJECT>\\work\\v021-release-proof\\harness\\中文目录"
       ],
       "status": "passed",
       "id": "unicode-path"

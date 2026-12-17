@@ -1,0 +1,92 @@
+[
+  {
+    "id": "duplicate",
+    "file": "cuts.mbt",
+    "from": "k <= last",
+    "to": "k < last",
+    "source": "35e27806e2af62f9e68f57d05dd827ca18780e0669fee580a3399f6720bcbb16",
+    "changed": "37ff3c05e9ab55ad19e281323272692e0fb039f3dfd518d200daa4286dfaf300",
+    "outcome": "killed",
+    "tests": [
+      "byte offsets can split a scalar and preserve the exact byte stream"
+    ]
+  },
+  {
+    "id": "drop-pairs",
+    "file": "schedule.mbt",
+    "from": "d <= m / 2",
+    "to": "d < m / 2",
+    "source": "d408ac54bdd9868664c9c024a30dc72049b4b523fe957aaa26abd18419fa85ef",
+    "changed": "97284a7f46906235e2bcf2a2da004bee40517ddca03d29399d0cede16a686f90",
+    "outcome": "killed",
+    "tests": [
+      "check every partition of short documents, with one whole-input control",
+      "short partitions, repeated trials, seed order and a truncated schedule"
+    ]
+  },
+  {
+    "id": "omit-first-event",
+    "file": "check.mbt",
+    "from": "a.events[i] != b.events[i]",
+    "to": "a.events[i] == b.events[i]",
+    "source": "b6d5d83926fdde8866e02e657080d90a9476ef810062f1576c844991535c8d42",
+    "changed": "3fc01270e6127b4127ff04a21ec46173c9ec287ae9d5bbdef9c9799414d376d0",
+    "outcome": "killed",
+    "tests": [
+      "preserve the mismatch category and the affected event through ddmin",
+      "truncated shrink preserves the original evidence and reports exhaustion"
+    ]
+  },
+  {
+    "id": "lose-value",
+    "file": "check.mbt",
+    "from": "a.value != b.value",
+    "to": "a.value == b.value",
+    "source": "b6d5d83926fdde8866e02e657080d90a9476ef810062f1576c844991535c8d42",
+    "changed": "740ef7cb442cf55a1c223ee32709fd72f4233cc14b5d5ee1d62d19fcb69c81c1",
+    "outcome": "killed",
+    "tests": [
+      "check every partition of short documents, with one whole-input control",
+      "byte deletion rebases cuts and cannot leave the declared input language",
+      "replay snapshots caller-owned cut arrays before callbacks",
+      "short partitions, repeated trials, seed order and a truncated schedule"
+    ]
+  },
+  {
+    "id": "cut-alias",
+    "file": "check.mbt",
+    "from": "original_cuts: bad.copy()",
+    "to": "original_cuts: bad",
+    "source": "b6d5d83926fdde8866e02e657080d90a9476ef810062f1576c844991535c8d42",
+    "changed": "bc444efe2a67c47068293b6305d53300f7a39bdbda8f81a86385fe6d779c0f53",
+    "outcome": "killed",
+    "tests": [
+      "editing a local replay does not mutate the original schedule"
+    ]
+  },
+  {
+    "id": "unguarded-domain",
+    "file": "check.mbt",
+    "from": "&& !ok(next.data)",
+    "to": "&& ok(next.data)",
+    "source": "b6d5d83926fdde8866e02e657080d90a9476ef810062f1576c844991535c8d42",
+    "changed": "943c0fcc4ac69a38b107d980a7421ca0c1e65622fdd587eba82d5320eec9d332",
+    "outcome": "killed",
+    "tests": [
+      "byte deletion rebases cuts and cannot leave the declared input language",
+      "JSON mode preserves wire escapes and can remove complete peers around the fault"
+    ]
+  },
+  {
+    "id": "exhaustion",
+    "file": "reduce.mbt",
+    "from": "if visits == budget {\n            return",
+    "to": "if visits > budget {\n            return",
+    "source": "9ff6a135804168b84189f3da3a14b16ba2bf84edc698d6a44cea071695024250",
+    "changed": "89e569fc0e69487e38e919b62574bd43167646a1e0666088bcf7b03508744559",
+    "outcome": "killed",
+    "tests": [
+      "truncated shrink preserves the original evidence and reports exhaustion"
+    ]
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "duplicate",
+    "file": "cuts.mbt",
+    "from": "k <= last",
+    "to": "k < last",
+    "source": "35e27806e2af62f9e68f57d05dd827ca18780e0669fee580a3399f6720bcbb16",
+    "changed": "37ff3c05e9ab55ad19e281323272692e0fb039f3dfd518d200daa4286dfaf300",
+    "outcome": "killed",
+    "tests": [
+      "byte offsets can split a scalar and preserve the exact byte stream"
+    ]
+  },
+  {
+    "id": "drop-pairs",
+    "file": "schedule.mbt",
+    "from": "d <= m / 2",
+    "to": "d < m / 2",
+    "source": "c346a0727735b1f032a138595ee3a51b48a09aa80951e89875ed75a99ce80db0",
+    "changed": "0e1e0812d5e729c02605050a390637c26f111a02de8a9ff26233673315d3c475",
+    "outcome": "killed",
+    "tests": [
+      "check every partition of short documents, with one whole-input control",
+      "short partitions, repeated trials, seed order and a truncated schedule",
+      "pairwise checks distinguish the absence of a second cut within a small budget",
+      "prefix search covers each nonempty plan once and accounts for controls separately"
+    ]
+  },
+  {
+    "id": "omit-first-event",
+    "file": "check.mbt",
+    "from": "a.events[i] != b.events[i]",
+    "to": "a.events[i] == b.events[i]",
+    "source": "f62e23ee319e8d3ccafa5ba3465f82c4e06d458ea1ff1338c77cf83f87c90497",
+    "changed": "85f6c4a8e343130263a90c79c43e75d62ecf2d272fdb961bb20c90762670bb19",
+    "outcome": "killed",
+    "tests": [
+      "preserve the mismatch category and the affected event through ddmin",
+      "truncated shrink preserves the original evidence and reports exhaustion"
+    ]
+  },
+  {
+    "id": "lose-value",
+    "file": "check.mbt",
+    "from": "a.value != b.value",
+    "to": "a.value == b.value",
+    "source": "f62e23ee319e8d3ccafa5ba3465f82c4e06d458ea1ff1338c77cf83f87c90497",
+    "changed": "1e66c12cb7d20cd67261a24a9647eba5adbab419992683e55771727bc1b4298b",
+    "outcome": "killed",
+    "tests": [
+      "check every partition of short documents, with one whole-input control",
+      "byte deletion rebases cuts and cannot leave the declared input language",
+      "replay snapshots caller-owned cut arrays before callbacks",
+      "short partitions, repeated trials, seed order and a truncated schedule",
+      "replaying a saved failure checks both the dense original and the smaller fix",
+      "replay keeps the restored original, reduced and changed failure semantics distinct",
+      "oversized escaped observations cannot become unreplayable records",
+      "pairwise checks distinguish the absence of a second cut within a small budget",
+      "prefix search covers each nonempty plan once and accounts for controls separately",
+      "full document passes but an earlier endpoint loses a committed event",
+      "prefix domain rejects a whole run without eligible prefixes and filters reduction"
+    ]
+  },
+  {
+    "id": "cut-alias",
+    "file": "check.mbt",
+    "from": "original_cuts: bad.copy()",
+    "to": "original_cuts: bad",
+    "source": "f62e23ee319e8d3ccafa5ba3465f82c4e06d458ea1ff1338c77cf83f87c90497",
+    "changed": "e886d604cafa925787fd53f298f0a242ba3eb6856d48818ab3facf8542d99ea6",
+    "outcome": "killed",
+    "tests": [
+      "editing a local replay does not mutate the original schedule"
+    ]
+  },
+  {
+    "id": "unguarded-domain",
+    "file": "check.mbt",
+    "from": "&& !ok(next.data)",
+    "to": "&& ok(next.data)",
+    "source": "f62e23ee319e8d3ccafa5ba3465f82c4e06d458ea1ff1338c77cf83f87c90497",
+    "changed": "9f4953db46c3b997ff3ab1d5fdebffdf972c79c4211af812fcff1ecdc9ea4fb3",
+    "outcome": "killed",
+    "tests": [
+      "byte deletion rebases cuts and cannot leave the declared input language",
+      "JSON mode preserves wire escapes and can remove complete peers around the fault"
+    ]
+  },
+  {
+    "id": "exhaustion",
+    "file": "reduce.mbt",
+    "from": "if visits == budget {\n            return",
+    "to": "if visits > budget {\n            return",
+    "source": "9ff6a135804168b84189f3da3a14b16ba2bf84edc698d6a44cea071695024250",
+    "changed": "89e569fc0e69487e38e919b62574bd43167646a1e0666088bcf7b03508744559",
+    "outcome": "killed",
+    "tests": [
+      "truncated shrink preserves the original evidence and reports exhaustion"
+    ]
+  },
+  {
+    "id": "partial-fix",
+    "file": "witness.mbt",
+    "from": "original is None && reduced is None",
+    "to": "reduced is None",
+    "source": "2ce098d17f566d75026b82f984c5913196a698bfd0a3b76e68486deb98a52a63",
+    "changed": "d06ebc829b242f666d5b2369de1c4b754fca876bc5cd889046aef18090486ef3",
+    "outcome": "killed",
+    "tests": [
+      "replaying a saved failure checks both the dense original and the smaller fix"
+    ]
+  },
+  {
+    "id": "unreachable",
+    "file": "witness.mbt",
+    "from": "if !reachable(a, b)",
+    "to": "if !reachable(a, b) && false",
+    "source": "2ce098d17f566d75026b82f984c5913196a698bfd0a3b76e68486deb98a52a63",
+    "changed": "56796da002b4d91b7e740260c2546cf675c24591b0e78eafa1e6c12cdc49fd9e",
+    "outcome": "killed",
+    "tests": [
+      "unreachable wire edits never reach the observer"
+    ]
+  },
+  {
+    "id": "lose-column-bit",
+    "file": "schedule.mbt",
+    "from": "words[order[selected] - 1] = code",
+    "to": "words[order[selected] - 1] = code & 254",
+    "source": "c346a0727735b1f032a138595ee3a51b48a09aa80951e89875ed75a99ce80db0",
+    "changed": "2055d85d114654013c73fe1e62b1b61c0795709e41f8a89eb7a82e1129c221f8",
+    "outcome": "killed",
+    "tests": [
+      "pairwise checks distinguish the absence of a second cut within a small budget"
+    ]
+  },
+  {
+    "id": "coverage-budget",
+    "file": "check.mbt",
+    "from": "checked >= pairwise_limit",
+    "to": "checked > pairwise_limit",
+    "source": "f62e23ee319e8d3ccafa5ba3465f82c4e06d458ea1ff1338c77cf83f87c90497",
+    "changed": "8b8ad5d37c52860ec786c9769afeced2c3e231bf2c19ac23fe2880fb959feaf0",
+    "outcome": "killed",
+    "tests": [
+      "pairwise checks distinguish the absence of a second cut within a small budget"
+    ]
+  },
+  {
+    "id": "skip-smallest-prefix",
+    "file": "prefix.mbt",
+    "from": "n >= 2; n = n - 1",
+    "to": "n >= 3; n = n - 1",
+    "source": "d3e05d006b26e95bdb8c1a767b343627f2a306dcc2f1cfc8ec50f633cb4d8a0e",
+    "changed": "534d1dae4d792f963bfa8525129e8e787ea45f5229ca1fe6da4d265891ff5eff",
+    "outcome": "killed",
+    "tests": [
+      "prefix search covers each nonempty plan once and accounts for controls separately",
+      "full document passes but an earlier endpoint loses a committed event"
+    ]
+  },
+  {
+    "id": "discard-bom",
+    "file": "text.mbt",
+    "from": "ignore_bom=false",
+    "to": "ignore_bom=true",
+    "source": "5207660b3d183dd81c50d1ebf789b1327de8f18110c30d948264ca0d1df6f7af",
+    "changed": "3edea189061388016e3a4312628c2bc27b847b25d7b531bbb2262ac5cd42e75e",
+    "outcome": "killed",
+    "tests": [
+      "a text observer sees each completed scalar once, including BOM inside a stream"
+    ]
+  }
+]

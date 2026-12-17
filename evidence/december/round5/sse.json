@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "cases": 10,
+  "checked": 14335,
+  "endpoints": 247,
+  "prefixes": 2560,
+  "allPairs": 10,
+  "reference": {
+    "cases": 13,
+    "sha256": "a1c6e2dc152ec9f4f1cd14013496165bbc5524ee49ef85d839bddbf28f397553",
+    "whole": 409,
+    "bytewise": 409
+  },
+  "consumer": "gaato/mttp_core@0.3.3",
+  "seed": 20261213,
+  "upstreamTests": 6,
+  "upstreamCommit": "3673702af9b49f9620257ce3f5a31cfe0e2845ac",
+  "upstreamTree": "5d0520c1795da642cffd3536cf2e55a8f0d9e414",
+  "subtrees": {
+    "mttp_core": "8c4b63fdc0bb658b7bfadba39c38425e41ceddbe",
+    "mttp_core/src/sse": "72cb895e382cd699b62ac1b4f2bede09c39956a6",
+    "conformance": "1ac562a2a39cbf880eb6c2f9f2b50d1e4a8a07d5",
+    "conformance/src/sse": "8796efef7bfb3aaea562d458d1b5896d8b09a56c"
+  },
+  "targets": [
+    "js",
+    "wasm-gc"
+  ],
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0"
+}

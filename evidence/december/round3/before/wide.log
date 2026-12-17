@@ -1,0 +1,7 @@
+[3518936226-afk/moonprobe] test stream/wide_test.mbt:2 ("wide arrays reduce under the default budget even with both endpoints required") failed: stream/wide_test.mbt:20:5-20:47@3518936226-afk/moonprobe FAILED: `true != false`
+diff:
+-true +false
+[3518936226-afk/moonprobe] test stream/wide_test.mbt:30 ("nested object spans retain raw escape spellings and both boundary fields") failed: stream/wide_test.mbt:46:3-46:72@3518936226-afk/moonprobe FAILED: `1659 != 27`
+diff:
+-1659 +27
+Total tests: 27, passed: 25, failed: 2.

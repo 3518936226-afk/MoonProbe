@@ -1,0 +1,6 @@
+import {
+  "3518936226-afk/moonprobe/stream",
+  "moonbitlang/core/encoding/base64",
+}
+
+pkgtype(kind: "executable")

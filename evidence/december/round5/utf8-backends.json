@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "records": 1277,
+  "recordsSha256": "a04e27b6780332b28fb3325a1a02a866d18a9470a11ce818d5d5e4aaf1732b1f",
+  "corePerBackend": 1276,
+  "valid": 556,
+  "invalid": 713,
+  "badCuts": 8,
+  "fractionalCuts": 1,
+  "targets": [
+    "js",
+    "wasm-gc",
+    "wasm"
+  ],
+  "backends": {
+    "js": {
+      "matched": 1277,
+      "sha256": "a2fc2efafe152506f6866b4cd36de985060e995d860261cf850cdf7dbc8f824e"
+    },
+    "wasm-gc": {
+      "matched": 1277,
+      "sha256": "a2fc2efafe152506f6866b4cd36de985060e995d860261cf850cdf7dbc8f824e"
+    },
+    "wasm": {
+      "matched": 1277,
+      "sha256": "a2fc2efafe152506f6866b4cd36de985060e995d860261cf850cdf7dbc8f824e"
+    }
+  }
+}

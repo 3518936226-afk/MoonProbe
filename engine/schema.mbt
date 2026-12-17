@@ -156,7 +156,7 @@ fn check_schema(s : Json, p : String, depth : Int32) -> Unit raise ProbeError {
     let plain = obj(s).copy()
     plain.remove("enum")
     for e in a {
-      if legacy_validate(Json::object(plain), e) is Some(_) {
+      if legacy_validate_checked(Json::object(plain), e) is Some(_) {
         invalid(ptr(p, "enum"), "enum member violates declared type or bounds")
       }
     }
@@ -165,6 +165,20 @@ fn check_schema(s : Json, p : String, depth : Int32) -> Unit raise ProbeError {
 
 ///|
 pub fn legacy_validate(
+  s : Json,
+  value : Json,
+  path~ : String = "",
+) -> Violation? {
+  check_schema(s, "", 1) catch {
+    Invalid(_) => return Some({ code: "INVALID_SCHEMA", path, })
+  }
+  legacy_validate_checked(s, value, path~)
+}
+
+///|
+// The caller has already checked the schema. Keep recursion free of repeated
+// schema validation, including the enum-member checks inside check_schema.
+fn legacy_validate_checked(
   s : Json,
   value : Json,
   path~ : String = "",
@@ -187,7 +201,7 @@ pub fn legacy_validate(
       let props = field(s, "properties")
       for k in keys(value) {
         if has(props, k) {
-          if legacy_validate(field(props, k), m[k], path=ptr(path, k))
+          if legacy_validate_checked(field(props, k), m[k], path=ptr(path, k))
             is Some(v) {
             return Some(v)
           }
@@ -205,7 +219,11 @@ pub fn legacy_validate(
         return Some({ code: "MAX_ITEMS", path, })
       }
       for i, v in a {
-        if legacy_validate(field(s, "items"), v, path=ptr(path, i.to_string()))
+        if legacy_validate_checked(
+            field(s, "items"),
+            v,
+            path=ptr(path, i.to_string()),
+          )
           is Some(e) {
           return Some(e)
         }
@@ -267,6 +285,8 @@ pub fn load_spec(j : Json) -> Spec raise ProbeError {
       "/input_schema", "GENERATION_CAPACITY expanded sample exceeds 512 nodes or 65536 bytes",
     )
   }
+  let input = snapshot_json(input)
+  let output = output.map(snapshot_json)
   let semantics : Json = {
     "name": name,
     "input_schema": semantic(input),

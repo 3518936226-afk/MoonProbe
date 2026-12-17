@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "workspaceSha256": "0175285198d1ee37488a744fc9581b4253dd10ee7118d354ea810bcf741e8e70",
+  "inputBytes": 4096,
+  "maxPlans": 8192,
+  "maxPlanRuns": 9,
+  "parallelRounds": 12,
+  "parallelWidth": 30,
+  "scope": "Cooperative RC1 scheduler without OS I/O. Memory is diagnostic only.",
+  "measurements": {
+    "wasm": {
+      "searches": 372,
+      "passed": 126,
+      "threw": 123,
+      "cancelled": 123,
+      "calls": 194376,
+      "resumes": 98949,
+      "memory": {
+        "metric": "linear memory capacity",
+        "duringBytes": [
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304
+        ],
+        "afterBytes": [
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304,
+          4194304
+        ]
+      }
+    },
+    "wasm-gc": {
+      "searches": 372,
+      "passed": 126,
+      "threw": 123,
+      "cancelled": 123,
+      "calls": 194376,
+      "resumes": 98949,
+      "memory": null
+    },
+    "node-gc": {
+      "searches": 372,
+      "passed": 126,
+      "threw": 123,
+      "cancelled": 123,
+      "calls": 194376,
+      "resumes": 98949,
+      "memory": {
+        "metric": "V8 heapUsed after forced GC",
+        "afterBytes": [
+          4817472,
+          4817472,
+          4817520,
+          4817520,
+          4817720,
+          4817720,
+          4818336,
+          4818336,
+          4818336,
+          4818336,
+          4818336,
+          4818336
+        ]
+      },
+      "node": "v24.20.0"
+    },
+    "native": {
+      "searches": 372,
+      "passed": 126,
+      "threw": 123,
+      "cancelled": 123,
+      "calls": 194376,
+      "resumes": 98949,
+      "memory": {
+        "metric": "GNU wrapped malloc/free balance via _msize",
+        "duringBytes": [
+          1874695,
+          1874695,
+          1874695,
+          1874695,
+          1874695,
+          1874695,
+          1874695,
+          1874695,
+          1874695,
+          1874695,
+          1874697,
+          1874697
+        ],
+        "afterBytes": [
+          313,
+          313,
+          313,
+          313,
+          313,
+          313,
+          313,
+          313,
+          313,
+          313,
+          315,
+          315
+        ]
+      },
+      "gcc": "15.2.0"
+    }
+  }
+}

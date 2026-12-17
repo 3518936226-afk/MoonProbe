@@ -1,0 +1,4 @@
+[3518936226-afk/moonprobe] test stream/reference_test.mbt:12 ("a shared semantic error is invisible to partition equivalence") failed: stream/reference_test.mbt:17:3-17:32@3518936226-afk/moonprobe FAILED: `"PASS" != "FAIL"`
+diff:
+-"PASS" +"FAIL"
+Total tests: 30, passed: 29, failed: 1.

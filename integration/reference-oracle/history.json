@@ -1,0 +1,233 @@
+{
+  "baseline": {
+    "reduce": "9102dd42f12f9b4ada2cce93bbb1ccd5b12d5ef1b69e957828f25d8456b3e468",
+    "reference": "19eab48b4ac42d5dbce4f620d4ef15bba6fcf23580c855e76c9cea537f404b5c",
+    "stdout": "a3c70e3bc61812886d99cfb580c32f56288c99f23f33596027c1007f21d67d29",
+    "budgets": {
+      "0": {
+        "attempts": 0,
+        "hits": 5644,
+        "gaps": 5628,
+        "certified": 0
+      },
+      "1": {
+        "attempts": 5644,
+        "hits": 5639,
+        "gaps": 5523,
+        "certified": 0
+      },
+      "2": {
+        "attempts": 11283,
+        "hits": 5363,
+        "gaps": 5115,
+        "certified": 0
+      },
+      "4": {
+        "attempts": 21877,
+        "hits": 4848,
+        "gaps": 3365,
+        "certified": 0
+      },
+      "8": {
+        "attempts": 35682,
+        "hits": 1390,
+        "gaps": 1668,
+        "certified": 0
+      },
+      "16": {
+        "attempts": 40972,
+        "hits": 71,
+        "gaps": 1453,
+        "certified": 0
+      },
+      "24": {
+        "attempts": 41181,
+        "hits": 0,
+        "gaps": 1453,
+        "certified": 0
+      },
+      "128": {
+        "attempts": 41181,
+        "hits": 0,
+        "gaps": 1453,
+        "certified": 0
+      },
+      "4096": {
+        "attempts": 41181,
+        "hits": 0,
+        "gaps": 1453,
+        "certified": 0
+      }
+    }
+  },
+  "intermediate": {
+    "reduce": "a3a3ee33c341e4e6519d09f948088f58c5a99739494ff965ffc9e4cbde636592",
+    "reference": "19eab48b4ac42d5dbce4f620d4ef15bba6fcf23580c855e76c9cea537f404b5c",
+    "stdout": "797522e6461f6bbe779130c598e24f008ccab0e4b3e99fb3647f0ae35b2b9eeb",
+    "budgets": {
+      "0": {
+        "attempts": 0,
+        "hits": 5644,
+        "gaps": 5628,
+        "certified": 0
+      },
+      "1": {
+        "attempts": 5644,
+        "hits": 5061,
+        "gaps": 5041,
+        "certified": 0
+      },
+      "2": {
+        "attempts": 10705,
+        "hits": 3617,
+        "gaps": 3501,
+        "certified": 0
+      },
+      "4": {
+        "attempts": 17932,
+        "hits": 3587,
+        "gaps": 1806,
+        "certified": 0
+      },
+      "8": {
+        "attempts": 29649,
+        "hits": 1475,
+        "gaps": 542,
+        "certified": 0
+      },
+      "16": {
+        "attempts": 36094,
+        "hits": 149,
+        "gaps": 115,
+        "certified": 0
+      },
+      "24": {
+        "attempts": 36539,
+        "hits": 0,
+        "gaps": 111,
+        "certified": 0
+      },
+      "128": {
+        "attempts": 36539,
+        "hits": 0,
+        "gaps": 111,
+        "certified": 0
+      },
+      "4096": {
+        "attempts": 36539,
+        "hits": 0,
+        "gaps": 111,
+        "certified": 0
+      }
+    }
+  },
+  "change": {
+    "0": {
+      "smaller": 0,
+      "same": 5712,
+      "larger": 0
+    },
+    "1": {
+      "smaller": 3280,
+      "same": 1948,
+      "larger": 484
+    },
+    "2": {
+      "smaller": 2137,
+      "same": 2644,
+      "larger": 931
+    },
+    "4": {
+      "smaller": 1811,
+      "same": 3439,
+      "larger": 462
+    },
+    "8": {
+      "smaller": 1348,
+      "same": 3965,
+      "larger": 399
+    },
+    "16": {
+      "smaller": 1342,
+      "same": 4366,
+      "larger": 4
+    },
+    "24": {
+      "smaller": 1342,
+      "same": 4370,
+      "larger": 0
+    },
+    "128": {
+      "smaller": 1342,
+      "same": 4370,
+      "larger": 0
+    },
+    "4096": {
+      "smaller": 1342,
+      "same": 4370,
+      "larger": 0
+    }
+  },
+  "masks": {
+    "reduce": "8d933a85a191e7ee55051c855fe4d0d0e001ff0ad518b4d66fcd9041843ea376",
+    "reference": "6b565ae28c9cf11a09412d59b6e2e57d725fbcfd396a84ed31cb46ea1358fc01",
+    "exact": "0518353bb818dbac07f8c00c6cc2a921ad91e4903f671a6f473fcb66c721088f",
+    "stdout": "5f607c52f8ba43e675c35b4e6f613d2329b2193be9c56e16a6bfdbe18e911fe2",
+    "budgets": {
+      "0": {
+        "attempts": 0,
+        "hits": 5644,
+        "gaps": 5628,
+        "certified": 6
+      },
+      "1": {
+        "attempts": 5644,
+        "hits": 5061,
+        "gaps": 5041,
+        "certified": 13
+      },
+      "2": {
+        "attempts": 10705,
+        "hits": 3617,
+        "gaps": 3501,
+        "certified": 13
+      },
+      "4": {
+        "attempts": 17918,
+        "hits": 3585,
+        "gaps": 1806,
+        "certified": 43
+      },
+      "8": {
+        "attempts": 29514,
+        "hits": 1475,
+        "gaps": 542,
+        "certified": 135
+      },
+      "16": {
+        "attempts": 35454,
+        "hits": 149,
+        "gaps": 115,
+        "certified": 392
+      },
+      "24": {
+        "attempts": 35899,
+        "hits": 0,
+        "gaps": 111,
+        "certified": 392
+      },
+      "128": {
+        "attempts": 24370,
+        "hits": 0,
+        "gaps": 49,
+        "certified": 4296
+      },
+      "4096": {
+        "attempts": 19509,
+        "hits": 0,
+        "gaps": 0,
+        "certified": 5712
+      }
+    }
+  }
+}

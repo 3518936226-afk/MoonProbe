@@ -19,6 +19,27 @@ priv struct Job {
 }
 
 ///|
+/// Count distinct obligations, not offers or the nodes of any single case.
+/// Every visited task offers ACCEPT and TYPE at its own path, so traversal
+/// is bounded even when many small candidate trees cover a large catalog.
+priv struct Catalog {
+  items : Array[Job]
+  seen : Map[String, Bool]
+}
+
+///|
+fn Catalog::push(self : Catalog, job : Job) -> Unit raise ProbeError {
+  if self.seen.contains(job.id) {
+    return
+  }
+  if self.items.length() >= 2000 {
+    raise Invalid("GOAL_BUDGET exceeds 2000 obligations")
+  }
+  self.seen[job.id] = true
+  self.items.push(job)
+}
+
+///|
 priv struct Task {
   schema : Schema
   trail : Array[String]
@@ -133,8 +154,18 @@ fn sample(s : Schema, seed : Int32, index : Int32, p : String) -> Json {
     Integral(lo, hi) | Real(lo, hi) => {
       let low = lo.unwrap_or(-1000.0)
       let high = hi.unwrap_or(1000.0)
-      let lower = if lo is None { low.min(high) } else { low }
-      let upper = if hi is None { high.max(lower) } else { high }
+      // A missing endpoint is a sampling preference, never a constraint.
+      // Keep at least one integer reachable beyond the default window.
+      let lower = if lo is None {
+        low.min(if s.shape is Integral(_, _) { high.floor() } else { high })
+      } else {
+        low
+      }
+      let upper = if hi is None {
+        high.max(if s.shape is Integral(_, _) { lower.ceil() } else { lower })
+      } else {
+        high
+      }
       let x = if index == 0 {
         0.0.max(lower).min(upper)
       } else {
@@ -179,7 +210,7 @@ fn goal_id(source : String, p : String, rule : String, kind : String) -> String 
 
 ///|
 fn offer(
-  jobs : Array[Job],
+  jobs : Catalog,
   s : Schema,
   trail : Array[String],
   context : Json,
@@ -187,7 +218,7 @@ fn offer(
   rule : String,
   kind : String,
   negative : Bool,
-) -> Unit {
+) -> Unit raise ProbeError {
   let p = path_text(trail)
   let expected = if negative { Some({ code: rule, path: p, }) } else { None }
   jobs.push({
@@ -202,8 +233,85 @@ fn offer(
 }
 
 ///|
-fn jobs_for(spec : Spec) -> (Array[Job], Array[Json]) {
-  let jobs : Array[Job] = []
+/// The fast seeded search can be confined to the enum itself. Visit up to
+/// |enum| + 1 distinct scalars after a miss. The first gap is a true
+/// complement. Reaching the end proves exhaustion within the numeric policy.
+fn scalar_gap(shape : Shape, values : Array[Json]) -> Json? {
+  match shape {
+    Str(min, max) => {
+      if max == Some(0) {
+        return None
+      }
+      let tail = String::make(min.max(1) - 1, 'x')
+      // 65 distinct leading scalars suffice for any admitted enum (max 64).
+      for
+        ch in "x界😀y\nABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuv0123456789!?" {
+        let v = Json::string(ch.to_string() + tail)
+        if !values.contains(v) {
+          return Some(v)
+        }
+      }
+    }
+    Integral(lo, hi) | Real(lo, hi) => {
+      let up = lo is Some(_) || hi is None
+      let integer = shape is Integral(_, _)
+      let low = lo.unwrap_or(-9007199254740991.0)
+      let high = hi.unwrap_or(9007199254740991.0)
+      let first = if up { lo.unwrap_or(0.0) } else { high }
+      let mut x = if !integer {
+        first
+      } else if up {
+        first.ceil()
+      } else {
+        first.floor()
+      }
+      for _ in 0..<(values.length() + 1) {
+        if x < low || x > high {
+          break
+        }
+        let v = Json::number(x)
+        if !values.contains(v) {
+          return Some(v)
+        }
+        x = if !integer {
+          next_float(x, up)
+        } else if up {
+          x + 1.0
+        } else {
+          x - 1.0
+        }
+      }
+    }
+    Boolean =>
+      for flag in [false, true] {
+        let v = Json::boolean(flag)
+        if !values.contains(v) {
+          return Some(v)
+        }
+      }
+    Nil | Arr(_, _, _) | Obj(_, _, _) => ()
+  }
+  None
+}
+
+///|
+fn length_witness(s : Schema, length : Int32) -> Json? {
+  let default_value = Json::string(String::make(length, 'x'))
+  guard s.choices is Some(values) else { return Some(default_value) }
+  if values.contains(default_value) {
+    return Some(default_value)
+  }
+  for v in values {
+    if text(v).char_length() == length {
+      return Some(v)
+    }
+  }
+  None
+}
+
+///|
+fn jobs_for(spec : Spec) -> (Array[Job], Array[Json]) raise ProbeError {
+  let jobs : Catalog = { items: [], seen: Map([]), }
   let excluded : Array[Json] = []
   let base = sample(spec.input_ir, 0, 0, "")
   let tasks : Array[Task] = [
@@ -255,25 +363,19 @@ fn jobs_for(spec : Spec) -> (Array[Job], Array[Json]) {
           break
         }
       }
+      if outside is None {
+        outside = scalar_gap(plain.shape, a)
+      }
       if outside is Some(v) {
         offer(jobs, s, trail, context, v, "ENUM", "outside", true)
       } else {
-        let enum_values : Map[String, Bool] = Map([])
-        for v in a {
-          enum_values[canonical(v)] = true
-        }
-        let proven = finite_size(plain) is Some(n) && enum_values.length() == n
         excluded.push({
           "schema_path": s.source_path,
           "path": path_text(trail),
           "rule": "ENUM",
           "kind": "outside",
-          "status": if proven {
-            "not_applicable"
-          } else {
-            "uncovered"
-          },
-          "reason": "no_complement_found_in_128_candidates",
+          "status": "not_applicable",
+          "reason": "enum_exhausts_supported_domain",
         })
       }
     }
@@ -396,8 +498,7 @@ fn jobs_for(spec : Spec) -> (Array[Job], Array[Json]) {
       }
       Str(min, max) => {
         for length in [min, max.unwrap_or((min + 12).min(1024))] {
-          let v = Json::string(String::make(length, 'x'))
-          if validate_ir(s, v) is None {
+          if length_witness(s, length) is Some(v) {
             offer(
               jobs,
               s,
@@ -515,9 +616,6 @@ fn jobs_for(spec : Spec) -> (Array[Job], Array[Json]) {
         }
       _ => ()
     }
-    if jobs.length() > 2000 || tasks.length() > 512 {
-      break
-    }
   }
   // Pairwise optional presence follows unary obligations.
   for task in tasks {
@@ -550,18 +648,27 @@ fn jobs_for(spec : Spec) -> (Array[Job], Array[Json]) {
               task.context,
               Json::object(m),
               "PAIRWISE",
-              optional[i].0 + ":" + optional[j].0 + ":" + state.to_string(),
+              pair_kind(optional[i].0, optional[j].0, state),
               false,
             )
           }
         }
       }
     }
-    if jobs.length() > 2000 {
-      break
-    }
   }
-  (jobs, excluded)
+  (jobs.items, excluded)
+}
+
+///|
+fn pair_kind(left : String, right : String, state : Int32) -> String {
+  // Preserve existing IDs whenever both keys are unambiguous. Array labels
+  // end with ']' and cannot collide with legacy labels ending in a digit.
+  if left.contains(":") || right.contains(":") {
+    let triple : Json = [left, right, state]
+    canonical(triple)
+  } else {
+    left + ":" + right + ":" + state.to_string()
+  }
 }
 
 ///|
@@ -573,15 +680,7 @@ pub fn generate_result(
   if count < 1 || count > 200 || seed < 0 {
     raise Invalid("cases must be 1..200 and seed nonnegative")
   }
-  let (raw_jobs, raw_excluded) = jobs_for(spec)
-  let jobs : Array[Job] = []
-  let ids : Map[String, Bool] = Map([])
-  for job in raw_jobs {
-    if !ids.contains(job.id) {
-      ids[job.id] = true
-      jobs.push(job)
-    }
-  }
+  let (jobs, raw_excluded) = jobs_for(spec)
   let excluded : Array[Json] = []
   let facts : Map[String, Bool] = Map([])
   for fact in raw_excluded {
@@ -590,9 +689,6 @@ pub fn generate_result(
       facts[key] = true
       excluded.push(fact)
     }
-  }
-  if jobs.length() > 2000 {
-    raise Invalid("GOAL_BUDGET exceeds 2000 obligations")
   }
   let out : Array[Case] = []
   let goals : Array[Json] = []
@@ -698,10 +794,19 @@ pub fn generate_result(
     visited += 1
     let v = sample(spec.input_ir, seed, index, "")
     index += 1
+    // Unbounded arrays can grow beyond the import-time estimate. Discard
+    // oversized supplemental candidates while still charging the visit.
+    if nodes(v) > 512 {
+      continue
+    }
     if validate_ir(spec.input_ir, v) is Some(_) {
       raise Invalid("ENGINE_EXPECTATION_MISMATCH seeded")
     }
     let key = canonical(v)
+    // Each UTF-16 code unit encodes to at most three UTF-8 bytes.
+    if key.length() > 65536 / 3 && @utf8.encode(key).length() > 65536 {
+      continue
+    }
     if seen.contains(key) {
       duplicates += 1
       continue

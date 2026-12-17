@@ -1,0 +1,133 @@
+"""Run the portable and JS-only MoonBit snippets printed in the *packaged* README."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from moonprobe_env import use_sdk
+
+
+def require(ok, error):
+    if not ok:
+        raise RuntimeError(error)
+
+
+def verify_release_tree(z, config):
+    match = re.search(r'(?m)^version\s*=\s*"(\d+\.\d+\.\d+)"', config)
+    require(match, 'expected a release version in moon.mod')
+    version = match[1]
+    manifest = ROOT/'evidence'/'releases'/version/'archive-files.json'
+    # A new file may be harmless, but the package needs an explicit review
+    # before a repository-only guide, test data or a local secret can ship.
+    expected = json.loads(manifest.read_bytes())
+    names = set(z.namelist())
+    require(names == set(expected), 'package paths differ from reviewed list: ' +
+            str(sorted(names.symmetric_difference(expected))))
+    for name, digest in expected.items():
+        require(hashlib.sha256(z.read(name)).hexdigest() == digest,
+                'package contents differ from reviewed source: '+name)
+    canonical = json.dumps(expected,sort_keys=True,separators=(',',':')).encode()
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--archive',type=Path,required=True)
+    ap.add_argument('--out',type=Path,required=True)
+    args = ap.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True,exist_ok=False)
+    temp = out/'tmp'
+    temp.mkdir()
+    os.environ.update(TEMP=str(temp),TMP=str(temp),TMPDIR=str(temp),
+                      NODE_COMPILE_CACHE=str(temp/'node'),GIT_ALLOW_PROTOCOL='file')
+    with zipfile.ZipFile(args.archive) as z:
+        names = z.namelist()
+        require(len(set(names)) == len(names), 'duplicate archive path')
+        for name in names:
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and '..' not in path.parts and ':' not in name
+                    and '\\' not in name, 'invalid path in archive')
+        config = z.read('moon.mod').decode()
+        content_hash = verify_release_tree(z, config)
+        readme = re.search(r'(?m)^readme\s*=\s*"([^"]+)"',config)[1]
+        text = z.read(readme).decode().replace('\r\n','\n')
+        links = re.findall(r'\]\(([^)]+)\)',text)
+        for href in links:
+            require(href in names, 'broken package link '+href)
+        blocks = re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',text)
+        require(len(blocks)==7, 'expected a test import, a partition test and five consumer snippets')
+        z.extractall(out/'probe')
+    (out/'consumer').mkdir()
+    files = ['moon.work','consumer/moon.mod','consumer/moon.pkg','consumer/main.mbt']
+    for name, block in zip(files, blocks[2:6], strict=True):
+        (out/name).write_bytes(block.encode())
+    # Run the first quickstart in its own package so its test-only import
+    # cannot be satisfied accidentally by the executable's normal imports.
+    tests = out/'consumer'/'quickstart'
+    tests.mkdir()
+    (tests/'moon.pkg').write_bytes(blocks[0].encode())
+    (tests/'partition_test.mbt').write_bytes(blocks[1].encode())
+    english = (ROOT/'docs/QUICKSTART.md').read_text(encoding='utf8')
+    require(re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',english) == blocks[:2],
+            'English quickstart must use the tested examples')
+    # Exercise the intentional regression in the instructions as well. Moving
+    # the declaration would put offset out of scope, making this a compile error.
+    anchor = '      for part in parts {\n'
+    require(blocks[1].count(anchor) == 1, 'expected one chunk loop in quickstart')
+    broken_test = blocks[1].replace(anchor,anchor+'        offset = 0\n')
+    negative = out/'consumer'/'reset_offset'
+    negative.mkdir()
+    (negative/'moon.pkg').write_bytes(blocks[0].encode())
+    (negative/'partition_test.mbt').write_bytes(broken_test.encode())
+    reset = {}
+    results = {}
+    quickstart = {}
+    for target in ('js','wasm-gc','wasm'):
+        tested = subprocess.run(['moon','test','consumer/quickstart','--target',target,'--deny-warn'],
+                                cwd=out,capture_output=True,timeout=100)
+        detail = tested.stdout + tested.stderr
+        (out/('test-'+target+'.log')).write_bytes(detail)
+        require(tested.returncode == 0 and b'Total tests: 1, passed: 1, failed: 0.' in detail,
+                target+' partition test failed\n'+detail.decode('utf8','replace')[-1200:])
+        quickstart[target] = 'PASS'
+        broken = subprocess.run(['moon','test','consumer/reset_offset','--target',target,'--deny-warn'],
+                                cwd=out,capture_output=True,timeout=100)
+        detail = broken.stdout + broken.stderr
+        (out/('reset-'+target+'.log')).write_bytes(detail)
+        require(broken.returncode != 0 and b'Total tests: 1, passed: 0, failed: 1.' in detail
+                and b'MoonProbe FAIL EVENT event=0 bytes=7' in detail
+                and b'reducedBytes=7 reducedCuts=[2]' in detail,
+                target+' offset reset must reproduce a specific event mismatch, not a compiler error\n'
+                +detail.decode('utf8','replace')[-1200:])
+        reset[target] = 'EXPECTED_DIFFERENCE'
+        cmd = ['moon','run','consumer','--target',target,'--deny-warn']
+        result = subprocess.run(cmd,cwd=out,capture_output=True,timeout=100)
+        (out/(target+'.log')).write_bytes(result.stdout+result.stderr)
+        require(result.returncode == 0 and result.stdout.strip() == b'PASS',
+                target+' consumer failed\n'+result.stderr.decode('utf8','replace')[-1000:])
+        results[target] = 'PASS'
+    (out/'consumer/main.mbt').write_bytes(blocks[6].encode())
+    async_js = subprocess.run(['moon','run','consumer','--target','js','--deny-warn'],
+                              cwd=out,capture_output=True,timeout=100)
+    (out/'async-js.log').write_bytes(async_js.stdout+async_js.stderr)
+    require(async_js.returncode == 0 and async_js.stdout.strip() == b'PASS',
+            'async JS consumer failed '+async_js.stderr.decode('utf8','replace')[-1000:])
+    (out/'consumer/main.mbt').write_bytes(blocks[5].encode())
+    report = dict(asyncJS='PASS', status='PASS', archiveSHA256=hashlib.sha256(args.archive.read_bytes()).hexdigest(),
+                  contentSHA256=content_hash, archiveBytes=args.archive.stat().st_size, archiveEntries=len(names), readme=readme,
+                  links=links, examples=len(blocks), targets=results, quickstart=quickstart, resetOffset=reset)
+    (out/'guide.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')
+    print(json.dumps(report))
+
+
+if __name__ == '__main__':
+    use_sdk(ROOT)
+    main()

@@ -1,0 +1,5 @@
+import {
+  "3518936226-afk/moonprobe/stream",
+}
+
+pkgtype(kind: "executable")

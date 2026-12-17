@@ -1,0 +1,10 @@
+[3518936226-afk/moonprobe] test stream/stream_test.mbt:79 ("alternating results cannot be certified as stable, even for a passing split") failed: stream/stream_test.mbt:89:3-89:34@3518936226-afk/moonprobe FAILED: `false != true`
+diff:
+-false +true
+[3518936226-afk/moonprobe] test stream/stream_test.mbt:92 ("a flaky split blocks a clean exhaustive result") failed: stream/stream_test.mbt:98:3-98:41@3518936226-afk/moonprobe FAILED: `"PASS" != "UNSTABLE"`
+diff:
+-"PASS" +"UNSTABLE"
+[3518936226-afk/moonprobe] test stream/stream_test.mbt:102 ("replay snapshots caller-owned cut arrays before callbacks") failed: stream/stream_test.mbt:108:3-108:38@3518936226-afk/moonprobe FAILED: `false != true`
+diff:
+-false +true
+Total tests: 7, passed: 4, failed: 3.

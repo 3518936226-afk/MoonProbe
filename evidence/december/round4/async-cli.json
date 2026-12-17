@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "checks": 22,
+  "rows": [
+    {
+      "id": "web-stream",
+      "status": "FAIL",
+      "exit": 1
+    },
+    {
+      "id": "original",
+      "status": "FAIL",
+      "exit": 1
+    },
+    {
+      "id": "fixed",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "id": "prefixes",
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "id": "explicit-opt-in",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "missing-async",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "repeated-async",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "invalid-budget",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "replay-option",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "preserve-evidence",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "rejected",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "pending",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "aborted",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "microtasks",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "import-pending",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "ignores-abort",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "synchronous",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "replay-pending",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "no-reply",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "thrown-null",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "cleanup",
+      "status": "ERROR",
+      "exit": 2
+    },
+    {
+      "id": "one-result",
+      "status": "PASS",
+      "exit": 0
+    }
+  ]
+}

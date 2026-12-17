@@ -1,0 +1,368 @@
+[
+  {
+    "node": "v24.20.0",
+    "seed": 1,
+    "rng": "xorshift32",
+    "cases": 1236,
+    "methods": {
+      "check": 522,
+      "verifyWitness": 233,
+      "replay": 239,
+      "checkPrefixes": 242
+    },
+    "results": {
+      "FAIL": 903,
+      "UNSTABLE": 27,
+      "THREW": 28,
+      "PASS": 276,
+      "CHANGED": 2
+    },
+    "random": 720,
+    "pairwise": 376,
+    "jsonMode": 246,
+    "mutable": 239,
+    "shrinkBudgets": {
+      "0": 180,
+      "1": 180,
+      "128": 186,
+      "4096": 186,
+      "4097": 1
+    },
+    "differences": {
+      "CODE": 170,
+      "EVENT": 174,
+      "EVENT_COUNT": 174,
+      "VALUE": 163
+    },
+    "unstableAt": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "observe": 91295,
+    "domain": 37057,
+    "rejected": 15797,
+    "attempts": 28152,
+    "stress": [
+      {
+        "label": "8192 search plans",
+        "status": "PASS",
+        "observe": 16386,
+        "domain": 0,
+        "maxRejected": 0,
+        "checked": 8192,
+        "attempts": 0,
+        "budgetHit": false
+      },
+      {
+        "label": "4095 eligible end positions",
+        "status": "PASS",
+        "observe": 24574,
+        "domain": 8190,
+        "maxRejected": 0,
+        "checked": 8192,
+        "visited": 4095
+      },
+      {
+        "label": "4096 rejected edits (stateful domain)",
+        "status": "FAIL",
+        "observe": 10,
+        "domain": 4097,
+        "maxRejected": 4096,
+        "checked": 1,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "4096 nonmatching signatures",
+        "status": "FAIL",
+        "observe": 4106,
+        "domain": 0,
+        "maxRejected": 0,
+        "checked": 1,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "immutable length domain",
+        "status": "FAIL",
+        "observe": 42,
+        "domain": 4094,
+        "maxRejected": 4093,
+        "checked": 17,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "wide JSON siblings",
+        "status": "FAIL",
+        "observe": 45,
+        "domain": 29,
+        "maxRejected": 0,
+        "checked": 1,
+        "attempts": 46,
+        "budgetHit": false
+      }
+    ],
+    "bridges": {
+      "before": "7749970cdd6ec7932509bd35c0fc4a115bff16d313062b1a4783b9da88f619b8",
+      "after": "61581f8d21f9345bb38c1fb4ddf1bfb48775e58d324e9a6420d468445869b40b"
+    },
+    "traceSHA256": "4ba0e07eb26fc3fb3bff6deeb62a98cd0a95a980c11dbd8d06e4b63797ff160e",
+    "traceGroups": 39,
+    "mode": "paired",
+    "status": "PASS"
+  },
+  {
+    "node": "v24.20.0",
+    "seed": 20261213,
+    "rng": "xorshift32",
+    "cases": 1216,
+    "methods": {
+      "check": 522,
+      "verifyWitness": 216,
+      "replay": 236,
+      "checkPrefixes": 242
+    },
+    "results": {
+      "FAIL": 863,
+      "UNSTABLE": 27,
+      "THREW": 28,
+      "PASS": 296,
+      "CHANGED": 2
+    },
+    "random": 720,
+    "pairwise": 355,
+    "jsonMode": 246,
+    "mutable": 241,
+    "shrinkBudgets": {
+      "0": 180,
+      "1": 180,
+      "128": 186,
+      "4096": 186,
+      "4097": 1
+    },
+    "differences": {
+      "CODE": 164,
+      "EVENT": 189,
+      "EVENT_COUNT": 150,
+      "VALUE": 155
+    },
+    "unstableAt": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "observe": 95222,
+    "domain": 36809,
+    "rejected": 14887,
+    "attempts": 27230,
+    "stress": [
+      {
+        "label": "8192 search plans",
+        "status": "PASS",
+        "observe": 16386,
+        "domain": 0,
+        "maxRejected": 0,
+        "checked": 8192,
+        "attempts": 0,
+        "budgetHit": false
+      },
+      {
+        "label": "4095 eligible end positions",
+        "status": "PASS",
+        "observe": 24574,
+        "domain": 8190,
+        "maxRejected": 0,
+        "checked": 8192,
+        "visited": 4095
+      },
+      {
+        "label": "4096 rejected edits (stateful domain)",
+        "status": "FAIL",
+        "observe": 10,
+        "domain": 4097,
+        "maxRejected": 4096,
+        "checked": 1,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "4096 nonmatching signatures",
+        "status": "FAIL",
+        "observe": 4106,
+        "domain": 0,
+        "maxRejected": 0,
+        "checked": 1,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "immutable length domain",
+        "status": "FAIL",
+        "observe": 42,
+        "domain": 4094,
+        "maxRejected": 4093,
+        "checked": 17,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "wide JSON siblings",
+        "status": "FAIL",
+        "observe": 45,
+        "domain": 29,
+        "maxRejected": 0,
+        "checked": 1,
+        "attempts": 46,
+        "budgetHit": false
+      }
+    ],
+    "bridges": {
+      "before": "7749970cdd6ec7932509bd35c0fc4a115bff16d313062b1a4783b9da88f619b8",
+      "after": "61581f8d21f9345bb38c1fb4ddf1bfb48775e58d324e9a6420d468445869b40b"
+    },
+    "traceSHA256": "97db69b4bc893c2d61ad8824e0b55085b46f13f96b63d65c07ef9a2333d4d3d9",
+    "traceGroups": 38,
+    "mode": "paired",
+    "status": "PASS"
+  },
+  {
+    "node": "v24.20.0",
+    "seed": 4294967295,
+    "rng": "xorshift32",
+    "cases": 1258,
+    "methods": {
+      "check": 522,
+      "verifyWitness": 244,
+      "replay": 250,
+      "checkPrefixes": 242
+    },
+    "results": {
+      "FAIL": 947,
+      "UNSTABLE": 27,
+      "THREW": 28,
+      "PASS": 254,
+      "CHANGED": 2
+    },
+    "random": 720,
+    "pairwise": 358,
+    "jsonMode": 246,
+    "mutable": 242,
+    "shrinkBudgets": {
+      "0": 180,
+      "1": 180,
+      "128": 186,
+      "4096": 186,
+      "4097": 1
+    },
+    "differences": {
+      "CODE": 174,
+      "VALUE": 196,
+      "EVENT_COUNT": 169,
+      "EVENT": 175
+    },
+    "unstableAt": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "observe": 94134,
+    "domain": 36418,
+    "rejected": 15339,
+    "attempts": 31158,
+    "stress": [
+      {
+        "label": "8192 search plans",
+        "status": "PASS",
+        "observe": 16386,
+        "domain": 0,
+        "maxRejected": 0,
+        "checked": 8192,
+        "attempts": 0,
+        "budgetHit": false
+      },
+      {
+        "label": "4095 eligible end positions",
+        "status": "PASS",
+        "observe": 24574,
+        "domain": 8190,
+        "maxRejected": 0,
+        "checked": 8192,
+        "visited": 4095
+      },
+      {
+        "label": "4096 rejected edits (stateful domain)",
+        "status": "FAIL",
+        "observe": 10,
+        "domain": 4097,
+        "maxRejected": 4096,
+        "checked": 1,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "4096 nonmatching signatures",
+        "status": "FAIL",
+        "observe": 4106,
+        "domain": 0,
+        "maxRejected": 0,
+        "checked": 1,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "immutable length domain",
+        "status": "FAIL",
+        "observe": 42,
+        "domain": 4094,
+        "maxRejected": 4093,
+        "checked": 17,
+        "attempts": 4096,
+        "budgetHit": true
+      },
+      {
+        "label": "wide JSON siblings",
+        "status": "FAIL",
+        "observe": 45,
+        "domain": 29,
+        "maxRejected": 0,
+        "checked": 1,
+        "attempts": 46,
+        "budgetHit": false
+      }
+    ],
+    "bridges": {
+      "before": "7749970cdd6ec7932509bd35c0fc4a115bff16d313062b1a4783b9da88f619b8",
+      "after": "61581f8d21f9345bb38c1fb4ddf1bfb48775e58d324e9a6420d468445869b40b"
+    },
+    "traceSHA256": "b6c2db23d033f21b5d610257ff36a5056a4f550dba23fdcf836d471e7bbc8761",
+    "traceGroups": 40,
+    "mode": "paired",
+    "status": "PASS"
+  }
+]

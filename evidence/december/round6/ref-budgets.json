@@ -1,0 +1,56 @@
+{
+  "0": {
+    "attempts": 0,
+    "hits": 5644,
+    "gaps": 5628,
+    "certified": 68
+  },
+  "1": {
+    "attempts": 5644,
+    "hits": 5061,
+    "gaps": 5041,
+    "certified": 73
+  },
+  "2": {
+    "attempts": 10705,
+    "hits": 3611,
+    "gaps": 3501,
+    "certified": 85
+  },
+  "4": {
+    "attempts": 17876,
+    "hits": 3572,
+    "gaps": 1806,
+    "certified": 399
+  },
+  "8": {
+    "attempts": 29089,
+    "hits": 1459,
+    "gaps": 542,
+    "certified": 770
+  },
+  "16": {
+    "attempts": 33363,
+    "hits": 149,
+    "gaps": 114,
+    "certified": 1627
+  },
+  "24": {
+    "attempts": 30722,
+    "hits": 0,
+    "gaps": 103,
+    "certified": 2602
+  },
+  "128": {
+    "attempts": 19536,
+    "hits": 0,
+    "gaps": 0,
+    "certified": 5689
+  },
+  "4096": {
+    "attempts": 19513,
+    "hits": 0,
+    "gaps": 0,
+    "certified": 5712
+  }
+}

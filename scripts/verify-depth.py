@@ -1,6 +1,8 @@
 """Independent differential and unmodified upstream fixture verification; development only."""
 import collections,hashlib,json,math,os,pathlib,random,subprocess,sys
 ROOT=pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from source_identity import source_identity
 sys.path.insert(0,str(ROOT/'work'/'oracle-deps'))
 from jsonschema import Draft202012Validator
 OUT=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'work'/'depth-verification'
@@ -141,6 +143,6 @@ for si,s in enumerate(schemas):
         assert key not in seen;seen.add(key)
         assert validator.is_valid(c['args'])==(c['expected'] is None),(si,c)
     generated+=len(seen);unique_total+=len(seen)
-summary={'status':'passed','seed':20261123,'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'reference':'jsonschema 4.26.0 Draft202012Validator','suite_commit':json.loads((SUITE/'PINNED.json').read_text(encoding='utf-8'))['commit'],'official_selected':len(official),'official_excluded':len(excluded),'official_exclusion_reasons':dict(collections.Counter(x['reason'] for x in excluded)),'official_source_sha256':file_hashes,'differential_schemas':len(schemas),'differential_pairs':len(rows),'generated_unique_inputs':generated,'mismatches':0}
+summary={'status':'passed','seed':20261123,**source_identity(ROOT),'reference':'jsonschema 4.26.0 Draft202012Validator','suite_commit':json.loads((SUITE/'PINNED.json').read_text(encoding='utf-8'))['commit'],'official_selected':len(official),'official_excluded':len(excluded),'official_exclusion_reasons':dict(collections.Counter(x['reason'] for x in excluded)),'official_source_sha256':file_hashes,'differential_schemas':len(schemas),'differential_pairs':len(rows),'generated_unique_inputs':generated,'mismatches':0}
 dump(OUT/'summary.json',summary)
 print(json.dumps(summary,ensure_ascii=True))

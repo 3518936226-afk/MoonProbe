@@ -1,0 +1,71 @@
+name: Portable library and downstream regressions
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MOON_NO_TELEMETRY: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install the pinned Linux RC2 toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=1.0.0-rc2%2Bca74ebe6d
+          cli=https://cli.moonbitlang.com
+          cd "$RUNNER_TEMP"
+          curl --retry 3 --max-time 180 -fsSL "$cli/binaries/$version/moonbit-linux-x86_64.tar.gz" -o sdk.tgz
+          curl --retry 3 --max-time 120 -fsSL "$cli/cores/core-$version.tar.gz" -o core.tgz
+          echo 'bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca  sdk.tgz' | sha256sum -c -
+          echo '34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64  core.tgz' | sha256sum -c -
+          export MOON_HOME="$RUNNER_TEMP/moon"
+          mkdir "$MOON_HOME"
+          tar xzf sdk.tgz -C "$MOON_HOME"
+          tar xzf core.tgz -C "$MOON_HOME/lib"
+          chmod +x "$MOON_HOME"/bin/* "$MOON_HOME/bin/internal/tcc"
+          export PATH="$MOON_HOME/bin:$PATH"
+          echo "MOON_HOME=$MOON_HOME" >> "$GITHUB_ENV"
+          echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
+          moon version --all
+          moon -C "$MOON_HOME/lib/core" bundle --warn-list -a --all
+      - name: Run core tests and verify archived inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/check-evidence.py
+          for target in js wasm-gc wasm native; do
+            moon test engine stream --target "$target" --deny-warn --frozen
+          done
+      - name: Test the packaged README and the actual downstream code
+        shell: bash
+        run: |
+          set -euo pipefail
+          moon package --list
+          packages=(_build/publish/*.zip)
+          test "${#packages[@]}" -eq 1
+          python3 -B scripts/verify-consumer.py --archive "${packages[0]}" --out work/guide
+          python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: downstream-regressions
+          path: |
+            work/guide/guide.json
+            work/consumers/summary.json
+            work/consumers/csv/*.log
+            work/consumers/candidate/*.log
+            work/consumers/jsonl/*.log
+            work/consumers/simulated/*.log

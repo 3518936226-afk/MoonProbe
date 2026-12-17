@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "cases": 2,
+  "targets": [
+    "js",
+    "wasm-gc"
+  ],
+  "prototype": "design/prototype/mttp",
+  "revisions": 4,
+  "results": {
+    "utf8": {
+      "partition": "FAIL",
+      "checked": 1,
+      "fixedChecked": 2047,
+      "difference": "EVENT",
+      "cuts": [
+        8
+      ],
+      "before": "FAIL",
+      "fixed": "PASS"
+    },
+    "fields": {
+      "partition": "PASS",
+      "checked": 511,
+      "fixedChecked": 511,
+      "difference": "EVENT_COUNT",
+      "cuts": [],
+      "before": "FAIL",
+      "fixed": "PASS"
+    }
+  },
+  "commits": {
+    "utf8-before": "a2579029ce05b02c03177cd87a4d62b5edba9d51",
+    "utf8-fixed": "5487565f4aa2b225edc6639f6484615bd3f44f49",
+    "fields-before": "3ca551eed17aa7fc60b2605d993bda293bcbfa40",
+    "fields-fixed": "60c78df8f28d8201e2b8c634977fe4c3e69b9400"
+  },
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0"
+}

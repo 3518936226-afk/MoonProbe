@@ -1,0 +1,3279 @@
+{
+  "status": "PASS",
+  "cases": 21,
+  "summary": {
+    "base": {
+      "certified": 17,
+      "optimal": 20
+    },
+    "demand": {
+      "certified": 17,
+      "optimal": 20
+    }
+  },
+  "runtime": {
+    "node": "v24.20.0",
+    "v8": "13.6.233.17-node.53",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-14650HX",
+    "moon": [
+      "moon 0.1.20261126 (ccd306a 2026-11-26)",
+      "moonc v1.0.0-rc1+3c0520448 (2026-11-26)"
+    ]
+  },
+  "artifacts": {
+    "demand": "ecf872f7ed36ae956c334374ac1b1b7dde50c5b6e3c7720a5690b80ab3021940",
+    "base": "9100b9ecd619a29af27e272194e76a89ca2799dcf57e3a1e883c5de749ea7f77"
+  },
+  "sourceSHA256": "719da794edc175fae92345875e06e2d8a92d65db368571cfe1b57803f480bc2f",
+  "order": [
+    "demand",
+    "base"
+  ],
+  "rounds": 16,
+  "targetBatchMs": 10,
+  "hardLimitSeconds": 180,
+  "rows": [
+    {
+      "name": "repeat-12",
+      "bytes": 12,
+      "cuts": [],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        1,
+        0
+      ],
+      "base": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 52,
+          "observeBytes": 52,
+          "traceSHA256": "0daa298c432316217357c93792dd93b5872bb62659eb997053bdc60d3071ac7b"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "demand": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 52,
+          "observeBytes": 52,
+          "traceSHA256": "0daa298c432316217357c93792dd93b5872bb62659eb997053bdc60d3071ac7b"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "iterations": 110,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 20.11431818181818,
+        "p50": 24.840454545454545,
+        "p75": 31.269545454545458
+      },
+      "demandUs": {
+        "p25": 16.673863636363635,
+        "p50": 19.554545454545455,
+        "p75": 31.36659090909091
+      },
+      "ratio": {
+        "p25": 0.7094094672343564,
+        "p50": 0.8361351318250179,
+        "p75": 0.9709876143416261
+      },
+      "medianByFirst": {
+        "base": 0.7812905397414425,
+        "demand": 0.8545274533962446
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 2525200,
+          "base": 2694100
+        },
+        {
+          "first": "base",
+          "base": 9843400,
+          "demand": 5045000
+        },
+        {
+          "first": "demand",
+          "demand": 5256300,
+          "base": 6735000
+        },
+        {
+          "first": "base",
+          "base": 4473800,
+          "demand": 2139900
+        },
+        {
+          "first": "demand",
+          "demand": 1746600,
+          "base": 2048000
+        },
+        {
+          "first": "base",
+          "base": 2652600,
+          "demand": 3144500
+        },
+        {
+          "first": "demand",
+          "demand": 4367800,
+          "base": 3310800
+        },
+        {
+          "first": "base",
+          "base": 3826200,
+          "demand": 5381600
+        },
+        {
+          "first": "demand",
+          "demand": 2162100,
+          "base": 3040000
+        },
+        {
+          "first": "base",
+          "base": 2235800,
+          "demand": 1832100
+        },
+        {
+          "first": "demand",
+          "demand": 2196800,
+          "base": 2049200
+        },
+        {
+          "first": "base",
+          "base": 1897000,
+          "demand": 1664500
+        },
+        {
+          "first": "demand",
+          "demand": 1834800,
+          "base": 2142900
+        },
+        {
+          "first": "base",
+          "base": 2728200,
+          "demand": 1703800
+        },
+        {
+          "first": "demand",
+          "demand": 1926600,
+          "base": 2736700
+        },
+        {
+          "first": "base",
+          "base": 2840100,
+          "demand": 2110600
+        }
+      ]
+    },
+    {
+      "name": "repeat-12-full",
+      "bytes": 12,
+      "cuts": [],
+      "budget": 4096,
+      "policy": "any",
+      "optimum": [
+        12,
+        0
+      ],
+      "base": {
+        "solution": [
+          12,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 12,
+        "budgetHit": false,
+        "calls": {
+          "expected": 28,
+          "observe": 28,
+          "domain": 13,
+          "expectedBytes": 180,
+          "observeBytes": 180,
+          "traceSHA256": "58a6b7b4ce2477ee07ad7e6cec408f6f6156cd20c258a992382b4b713b92c6bd"
+        },
+        "sha256": "0592cedeabbf836d8d1c7456417c7653ac208f71e904d3d0ab37faf711021aff",
+        "hex": "414141414141414141414141"
+      },
+      "demand": {
+        "solution": [
+          12,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 12,
+        "budgetHit": false,
+        "calls": {
+          "expected": 28,
+          "observe": 28,
+          "domain": 13,
+          "expectedBytes": 180,
+          "observeBytes": 180,
+          "traceSHA256": "58a6b7b4ce2477ee07ad7e6cec408f6f6156cd20c258a992382b4b713b92c6bd"
+        },
+        "sha256": "0592cedeabbf836d8d1c7456417c7653ac208f71e904d3d0ab37faf711021aff",
+        "hex": "414141414141414141414141"
+      },
+      "iterations": 150,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 34.24866666666667,
+        "p50": 38.721333333333334,
+        "p75": 44.785833333333336
+      },
+      "demandUs": {
+        "p25": 29.146500000000003,
+        "p50": 37.49433333333333,
+        "p75": 43.379333333333335
+      },
+      "ratio": {
+        "p25": 0.8345264663007496,
+        "p50": 0.9296644001502252,
+        "p75": 1.1126509670073585
+      },
+      "medianByFirst": {
+        "base": 0.9296644001502252,
+        "demand": 0.9442788077143678
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 6606200,
+          "demand": 6174500
+        },
+        {
+          "first": "demand",
+          "demand": 14381000,
+          "base": 6353900
+        },
+        {
+          "first": "base",
+          "base": 8334100,
+          "demand": 14182900
+        },
+        {
+          "first": "demand",
+          "demand": 6071700,
+          "base": 5479300
+        },
+        {
+          "first": "base",
+          "base": 4893500,
+          "demand": 4079000
+        },
+        {
+          "first": "demand",
+          "demand": 7664500,
+          "base": 7921700
+        },
+        {
+          "first": "base",
+          "base": 8244200,
+          "demand": 5609700
+        },
+        {
+          "first": "demand",
+          "demand": 6495900,
+          "base": 7052900
+        },
+        {
+          "first": "base",
+          "base": 5006500,
+          "demand": 5638600
+        },
+        {
+          "first": "demand",
+          "demand": 4375500,
+          "base": 5731200
+        },
+        {
+          "first": "base",
+          "base": 4877200,
+          "demand": 5566800
+        },
+        {
+          "first": "demand",
+          "demand": 4361400,
+          "base": 5180900
+        },
+        {
+          "first": "base",
+          "base": 4405000,
+          "demand": 4073200
+        },
+        {
+          "first": "demand",
+          "demand": 6539900,
+          "base": 6470000
+        },
+        {
+          "first": "base",
+          "base": 5885200,
+          "demand": 4171200
+        },
+        {
+          "first": "demand",
+          "demand": 4530900,
+          "base": 5427200
+        }
+      ]
+    },
+    {
+      "name": "distinct-7-full",
+      "bytes": 7,
+      "cuts": [],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        7,
+        0
+      ],
+      "base": {
+        "solution": [
+          7,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 127,
+        "budgetHit": false,
+        "calls": {
+          "expected": 258,
+          "observe": 258,
+          "domain": 128,
+          "expectedBytes": 910,
+          "observeBytes": 910,
+          "traceSHA256": "5ef0e4d4ce1aa5e950ef7babd4975f4a562909e0050a247544882c4fff1a31d3"
+        },
+        "sha256": "57355ac3303c148f11aef7cb179456b9232cde33a818dfda2c2fcb9325749a6b",
+        "hex": "00010203040506"
+      },
+      "demand": {
+        "solution": [
+          7,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 127,
+        "budgetHit": false,
+        "calls": {
+          "expected": 258,
+          "observe": 258,
+          "domain": 128,
+          "expectedBytes": 910,
+          "observeBytes": 910,
+          "traceSHA256": "5ef0e4d4ce1aa5e950ef7babd4975f4a562909e0050a247544882c4fff1a31d3"
+        },
+        "sha256": "57355ac3303c148f11aef7cb179456b9232cde33a818dfda2c2fcb9325749a6b",
+        "hex": "00010203040506"
+      },
+      "iterations": 20,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 243.1725,
+        "p50": 272.0925,
+        "p75": 320.865
+      },
+      "demandUs": {
+        "p25": 222.4275,
+        "p50": 254.2275,
+        "p75": 289.86625
+      },
+      "ratio": {
+        "p25": 0.8416336091904196,
+        "p50": 0.9778168685925793,
+        "p75": 1.0987016099816704
+      },
+      "medianByFirst": {
+        "base": 0.9831434876345727,
+        "demand": 0.9346731099440948
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 5186300,
+          "base": 6352500
+        },
+        {
+          "first": "base",
+          "base": 6762400,
+          "demand": 10717000
+        },
+        {
+          "first": "demand",
+          "demand": 5348700,
+          "base": 5269500
+        },
+        {
+          "first": "base",
+          "base": 4473300,
+          "demand": 5211200
+        },
+        {
+          "first": "demand",
+          "demand": 4382100,
+          "base": 4088200
+        },
+        {
+          "first": "base",
+          "base": 4735800,
+          "demand": 4035100
+        },
+        {
+          "first": "demand",
+          "demand": 7082000,
+          "base": 5321300
+        },
+        {
+          "first": "base",
+          "base": 8161000,
+          "demand": 8370600
+        },
+        {
+          "first": "demand",
+          "demand": 4982800,
+          "base": 5832500
+        },
+        {
+          "first": "base",
+          "base": 6194900,
+          "demand": 4566000
+        },
+        {
+          "first": "demand",
+          "demand": 4470700,
+          "base": 6888800
+        },
+        {
+          "first": "base",
+          "base": 5259600,
+          "demand": 4947200
+        },
+        {
+          "first": "demand",
+          "demand": 4343700,
+          "base": 4000900
+        },
+        {
+          "first": "base",
+          "base": 4906000,
+          "demand": 3861500
+        },
+        {
+          "first": "demand",
+          "demand": 5620200,
+          "base": 6611700
+        },
+        {
+          "first": "base",
+          "base": 5562400,
+          "demand": 6328700
+        }
+      ]
+    },
+    {
+      "name": "distinct-8-full",
+      "bytes": 8,
+      "cuts": [],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        8,
+        0
+      ],
+      "base": {
+        "solution": [
+          8,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": false,
+        "attempts": 15,
+        "budgetHit": false,
+        "calls": {
+          "expected": 34,
+          "observe": 34,
+          "domain": 16,
+          "expectedBytes": 208,
+          "observeBytes": 208,
+          "traceSHA256": "6c57295ee9ae1f20fac96aae62e2c07b6ad857b70169974dd85065c9a5fc9a6e"
+        },
+        "sha256": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+        "hex": "0001020304050607"
+      },
+      "demand": {
+        "solution": [
+          8,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": false,
+        "attempts": 15,
+        "budgetHit": false,
+        "calls": {
+          "expected": 34,
+          "observe": 34,
+          "domain": 16,
+          "expectedBytes": 208,
+          "observeBytes": 208,
+          "traceSHA256": "6c57295ee9ae1f20fac96aae62e2c07b6ad857b70169974dd85065c9a5fc9a6e"
+        },
+        "sha256": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+        "hex": "0001020304050607"
+      },
+      "iterations": 93,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 35.15,
+        "p50": 36.71182795698925,
+        "p75": 43.90403225806451
+      },
+      "demandUs": {
+        "p25": 35.97795698924732,
+        "p50": 37.93978494623656,
+        "p75": 50.29516129032258
+      },
+      "ratio": {
+        "p25": 0.9649344580350493,
+        "p50": 1.032298701863407,
+        "p75": 1.114216845383626
+      },
+      "medianByFirst": {
+        "base": 0.9569491578219551,
+        "demand": 1.1035238397915328
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 4519400,
+          "demand": 4111900
+        },
+        {
+          "first": "demand",
+          "demand": 5830600,
+          "base": 3753000
+        },
+        {
+          "first": "base",
+          "base": 4305900,
+          "demand": 4818500
+        },
+        {
+          "first": "demand",
+          "demand": 4803000,
+          "base": 3915900
+        },
+        {
+          "first": "base",
+          "base": 3093400,
+          "demand": 3338900
+        },
+        {
+          "first": "demand",
+          "demand": 3348300,
+          "base": 3408700
+        },
+        {
+          "first": "base",
+          "base": 3391900,
+          "demand": 3395300
+        },
+        {
+          "first": "demand",
+          "demand": 4693200,
+          "base": 4008800
+        },
+        {
+          "first": "base",
+          "base": 3263400,
+          "demand": 3397000
+        },
+        {
+          "first": "demand",
+          "demand": 3227800,
+          "base": 3153200
+        },
+        {
+          "first": "base",
+          "base": 5196500,
+          "demand": 4672200
+        },
+        {
+          "first": "demand",
+          "demand": 3580900,
+          "base": 3271900
+        },
+        {
+          "first": "base",
+          "base": 3270800,
+          "demand": 2985900
+        },
+        {
+          "first": "demand",
+          "demand": 3297100,
+          "base": 2963400
+        },
+        {
+          "first": "base",
+          "base": 5079300,
+          "demand": 4469500
+        },
+        {
+          "first": "demand",
+          "demand": 3475900,
+          "base": 3419700
+        }
+      ]
+    },
+    {
+      "name": "distinct-12-full",
+      "bytes": 12,
+      "cuts": [],
+      "budget": 4096,
+      "policy": "any",
+      "optimum": [
+        12,
+        0
+      ],
+      "base": {
+        "solution": [
+          12,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4095,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8194,
+          "observe": 8194,
+          "domain": 4096,
+          "expectedBytes": 49176,
+          "observeBytes": 49176,
+          "traceSHA256": "e8c276a1aff4df6ef4110e9eb4bd157557a77e3472c47cb3696acb30dcdef586"
+        },
+        "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+        "hex": "000102030405060708090a0b"
+      },
+      "demand": {
+        "solution": [
+          12,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4095,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8194,
+          "observe": 8194,
+          "domain": 4096,
+          "expectedBytes": 49176,
+          "observeBytes": 49176,
+          "traceSHA256": "e8c276a1aff4df6ef4110e9eb4bd157557a77e3472c47cb3696acb30dcdef586"
+        },
+        "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+        "hex": "000102030405060708090a0b"
+      },
+      "iterations": 1,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 7671.425,
+        "p50": 8140.150000000001,
+        "p75": 8554.2
+      },
+      "demandUs": {
+        "p25": 7603.875,
+        "p50": 8147.1,
+        "p75": 8990.55
+      },
+      "ratio": {
+        "p25": 0.9346239479947904,
+        "p50": 1.003127921536652,
+        "p75": 1.1369340942911723
+      },
+      "medianByFirst": {
+        "base": 0.929097724145707,
+        "demand": 1.138914036258142
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 8758300,
+          "base": 7663400
+        },
+        {
+          "first": "base",
+          "base": 10211500,
+          "demand": 11376900
+        },
+        {
+          "first": "demand",
+          "demand": 9672300,
+          "base": 7830500
+        },
+        {
+          "first": "base",
+          "base": 8389400,
+          "demand": 6936900
+        },
+        {
+          "first": "demand",
+          "demand": 7401500,
+          "base": 7674100
+        },
+        {
+          "first": "base",
+          "base": 9136200,
+          "demand": 8589400
+        },
+        {
+          "first": "demand",
+          "demand": 9858500,
+          "base": 8468500
+        },
+        {
+          "first": "base",
+          "base": 8493500,
+          "demand": 8028100
+        },
+        {
+          "first": "demand",
+          "demand": 9734300,
+          "base": 8011100
+        },
+        {
+          "first": "base",
+          "base": 8269200,
+          "demand": 7591500
+        },
+        {
+          "first": "demand",
+          "demand": 8763300,
+          "base": 7847100
+        },
+        {
+          "first": "base",
+          "base": 7302900,
+          "demand": 7608000
+        },
+        {
+          "first": "demand",
+          "demand": 7847300,
+          "base": 6914200
+        },
+        {
+          "first": "base",
+          "base": 7214800,
+          "demand": 6545700
+        },
+        {
+          "first": "demand",
+          "demand": 8266100,
+          "base": 8736300
+        },
+        {
+          "first": "base",
+          "base": 11260900,
+          "demand": 7636400
+        }
+      ]
+    },
+    {
+      "name": "ab-11",
+      "bytes": 3,
+      "cuts": [
+        1,
+        2
+      ],
+      "budget": 11,
+      "policy": "any",
+      "optimum": [
+        2,
+        1
+      ],
+      "base": {
+        "solution": [
+          3,
+          1
+        ],
+        "cuts": [
+          2
+        ],
+        "optimal": false,
+        "certified": false,
+        "attempts": 9,
+        "budgetHit": false,
+        "calls": {
+          "expected": 24,
+          "observe": 24,
+          "domain": 10,
+          "expectedBytes": 54,
+          "observeBytes": 54,
+          "traceSHA256": "a852cc882458c2c8cab9b08b67d56f66b4b0c999331743707751d5203df8eb72"
+        },
+        "sha256": "3814c41d30b8d801812e0c0f7b6613d7e0a49aace2d9cdb5d2965bcc7249a324",
+        "hex": "414241"
+      },
+      "demand": {
+        "solution": [
+          3,
+          1
+        ],
+        "cuts": [
+          2
+        ],
+        "optimal": false,
+        "certified": false,
+        "attempts": 9,
+        "budgetHit": false,
+        "calls": {
+          "expected": 24,
+          "observe": 24,
+          "domain": 10,
+          "expectedBytes": 54,
+          "observeBytes": 54,
+          "traceSHA256": "a852cc882458c2c8cab9b08b67d56f66b4b0c999331743707751d5203df8eb72"
+        },
+        "sha256": "3814c41d30b8d801812e0c0f7b6613d7e0a49aace2d9cdb5d2965bcc7249a324",
+        "hex": "414241"
+      },
+      "iterations": 114,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 31.775657894736845,
+        "p50": 34.87850877192982,
+        "p75": 36.61907894736842
+      },
+      "demandUs": {
+        "p25": 31.680701754385964,
+        "p50": 35.646491228070175,
+        "p75": 41.1438596491228
+      },
+      "ratio": {
+        "p25": 0.9385394622855091,
+        "p50": 1.0161803366578392,
+        "p75": 1.1793352221587092
+      },
+      "medianByFirst": {
+        "base": 1.2047779582460434,
+        "demand": 0.9850599919929024
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 3984600,
+          "demand": 4597800
+        },
+        {
+          "first": "demand",
+          "demand": 5022200,
+          "base": 4885200
+        },
+        {
+          "first": "base",
+          "base": 3969500,
+          "demand": 3552300
+        },
+        {
+          "first": "demand",
+          "demand": 3688400,
+          "base": 3684500
+        },
+        {
+          "first": "base",
+          "base": 3418300,
+          "demand": 4601100
+        },
+        {
+          "first": "demand",
+          "demand": 4958300,
+          "base": 4818300
+        },
+        {
+          "first": "base",
+          "base": 3982800,
+          "demand": 6063100
+        },
+        {
+          "first": "demand",
+          "demand": 3765300,
+          "base": 3997200
+        },
+        {
+          "first": "base",
+          "base": 4081900,
+          "demand": 6481400
+        },
+        {
+          "first": "demand",
+          "demand": 3351600,
+          "base": 4452600
+        },
+        {
+          "first": "base",
+          "base": 3447300,
+          "demand": 3199800
+        },
+        {
+          "first": "demand",
+          "demand": 4110900,
+          "base": 3625300
+        },
+        {
+          "first": "base",
+          "base": 3522600,
+          "demand": 4423200
+        },
+        {
+          "first": "demand",
+          "demand": 3558200,
+          "base": 3671800
+        },
+        {
+          "first": "base",
+          "base": 3613800,
+          "demand": 3629400
+        },
+        {
+          "first": "demand",
+          "demand": 4016500,
+          "base": 4508400
+        }
+      ]
+    },
+    {
+      "name": "ab-12",
+      "bytes": 3,
+      "cuts": [
+        1,
+        2
+      ],
+      "budget": 12,
+      "policy": "any",
+      "optimum": [
+        2,
+        1
+      ],
+      "base": {
+        "solution": [
+          2,
+          1
+        ],
+        "cuts": [
+          1
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 7,
+        "budgetHit": false,
+        "calls": {
+          "expected": 20,
+          "observe": 20,
+          "domain": 8,
+          "expectedBytes": 36,
+          "observeBytes": 36,
+          "traceSHA256": "a9b3d1787f17a529fa6e2ef2e092484f156893f2f0b42cf673bf015430121bb2"
+        },
+        "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+        "hex": "4142"
+      },
+      "demand": {
+        "solution": [
+          2,
+          1
+        ],
+        "cuts": [
+          1
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 7,
+        "budgetHit": false,
+        "calls": {
+          "expected": 20,
+          "observe": 20,
+          "domain": 8,
+          "expectedBytes": 36,
+          "observeBytes": 36,
+          "traceSHA256": "a9b3d1787f17a529fa6e2ef2e092484f156893f2f0b42cf673bf015430121bb2"
+        },
+        "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+        "hex": "4142"
+      },
+      "iterations": 159,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 29.73679245283019,
+        "p50": 32.11540880503144,
+        "p75": 35.901729559748425
+      },
+      "demandUs": {
+        "p25": 28.982704402515726,
+        "p50": 32.042767295597486,
+        "p75": 37.37767295597484
+      },
+      "ratio": {
+        "p25": 0.8722606049421493,
+        "p50": 0.9918801921018222,
+        "p75": 1.1554966907266206
+      },
+      "medianByFirst": {
+        "base": 0.9847032284960113,
+        "demand": 0.9976498960264965
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 5376900,
+          "base": 6183200
+        },
+        {
+          "first": "base",
+          "base": 6782100,
+          "demand": 5921200
+        },
+        {
+          "first": "demand",
+          "demand": 6008600,
+          "base": 4847600
+        },
+        {
+          "first": "base",
+          "base": 4129100,
+          "demand": 5598300
+        },
+        {
+          "first": "demand",
+          "demand": 4626400,
+          "base": 4093300
+        },
+        {
+          "first": "base",
+          "base": 9855300,
+          "demand": 16307400
+        },
+        {
+          "first": "demand",
+          "demand": 6833700,
+          "base": 5550100
+        },
+        {
+          "first": "base",
+          "base": 5426200,
+          "demand": 4720000
+        },
+        {
+          "first": "demand",
+          "demand": 4959600,
+          "base": 5086400
+        },
+        {
+          "first": "base",
+          "base": 5378300,
+          "demand": 4553800
+        },
+        {
+          "first": "demand",
+          "demand": 4236600,
+          "base": 4967800
+        },
+        {
+          "first": "base",
+          "base": 7382300,
+          "demand": 7092300
+        },
+        {
+          "first": "demand",
+          "demand": 4328300,
+          "base": 4769800
+        },
+        {
+          "first": "base",
+          "base": 3938500,
+          "demand": 4279200
+        },
+        {
+          "first": "demand",
+          "demand": 5230000,
+          "base": 5126300
+        },
+        {
+          "first": "base",
+          "base": 4603200,
+          "demand": 4643200
+        }
+      ]
+    },
+    {
+      "name": "dense-7",
+      "bytes": 7,
+      "cuts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        3,
+        2
+      ],
+      "base": {
+        "solution": [
+          3,
+          2
+        ],
+        "cuts": [
+          1,
+          2
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 8,
+        "budgetHit": false,
+        "calls": {
+          "expected": 22,
+          "observe": 22,
+          "domain": 9,
+          "expectedBytes": 68,
+          "observeBytes": 68,
+          "traceSHA256": "aa4d56bbbaf4558291c224b22c232ca469f27836fa23a751dc28f3093141693e"
+        },
+        "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+        "hex": "414141"
+      },
+      "demand": {
+        "solution": [
+          3,
+          2
+        ],
+        "cuts": [
+          1,
+          2
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 8,
+        "budgetHit": false,
+        "calls": {
+          "expected": 22,
+          "observe": 22,
+          "domain": 9,
+          "expectedBytes": 68,
+          "observeBytes": 68,
+          "traceSHA256": "aa4d56bbbaf4558291c224b22c232ca469f27836fa23a751dc28f3093141693e"
+        },
+        "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+        "hex": "414141"
+      },
+      "iterations": 177,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 43.275706214689265,
+        "p50": 45.789548022598865,
+        "p75": 52.25861581920904
+      },
+      "demandUs": {
+        "p25": 49.970197740112994,
+        "p50": 53.051977401129946,
+        "p75": 59.422457627118646
+      },
+      "ratio": {
+        "p25": 1.1059797357405259,
+        "p50": 1.1832386282653955,
+        "p75": 1.248173188395075
+      },
+      "medianByFirst": {
+        "base": 1.2154365785069694,
+        "demand": 1.1436681725993854
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 8644800,
+          "demand": 10003000
+        },
+        {
+          "first": "demand",
+          "demand": 8675000,
+          "base": 10354500
+        },
+        {
+          "first": "base",
+          "base": 10028000,
+          "demand": 12359300
+        },
+        {
+          "first": "demand",
+          "demand": 9440600,
+          "base": 8460500
+        },
+        {
+          "first": "base",
+          "base": 7665000,
+          "demand": 7153200
+        },
+        {
+          "first": "demand",
+          "demand": 11615300,
+          "base": 9363400
+        },
+        {
+          "first": "base",
+          "base": 8002400,
+          "demand": 11732400
+        },
+        {
+          "first": "demand",
+          "demand": 9057200,
+          "base": 7753900
+        },
+        {
+          "first": "base",
+          "base": 7509800,
+          "demand": 8999700
+        },
+        {
+          "first": "demand",
+          "demand": 9339800,
+          "base": 6797600
+        },
+        {
+          "first": "base",
+          "base": 7221300,
+          "demand": 8901300
+        },
+        {
+          "first": "demand",
+          "demand": 10394700,
+          "base": 7644200
+        },
+        {
+          "first": "base",
+          "base": 9211900,
+          "demand": 7641700
+        },
+        {
+          "first": "demand",
+          "demand": 8344900,
+          "base": 7752700
+        },
+        {
+          "first": "base",
+          "base": 8207100,
+          "demand": 10432800
+        },
+        {
+          "first": "demand",
+          "demand": 10772700,
+          "base": 9624900
+        }
+      ]
+    },
+    {
+      "name": "sparse-7",
+      "bytes": 7,
+      "cuts": [
+        2,
+        5
+      ],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        3,
+        2
+      ],
+      "base": {
+        "solution": [
+          3,
+          2
+        ],
+        "cuts": [
+          1,
+          2
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 8,
+        "budgetHit": false,
+        "calls": {
+          "expected": 22,
+          "observe": 22,
+          "domain": 9,
+          "expectedBytes": 68,
+          "observeBytes": 68,
+          "traceSHA256": "9c0ecc47815118e9dd735b63cbb0af2197b577491a3641f43ea6076815218a29"
+        },
+        "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+        "hex": "414141"
+      },
+      "demand": {
+        "solution": [
+          3,
+          2
+        ],
+        "cuts": [
+          1,
+          2
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 8,
+        "budgetHit": false,
+        "calls": {
+          "expected": 22,
+          "observe": 22,
+          "domain": 9,
+          "expectedBytes": 68,
+          "observeBytes": 68,
+          "traceSHA256": "9c0ecc47815118e9dd735b63cbb0af2197b577491a3641f43ea6076815218a29"
+        },
+        "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+        "hex": "414141"
+      },
+      "iterations": 191,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 34.36832460732984,
+        "p50": 38.077486910994764,
+        "p75": 40.4859947643979
+      },
+      "demandUs": {
+        "p25": 33.60680628272251,
+        "p50": 37.90706806282723,
+        "p75": 41.08141361256544
+      },
+      "ratio": {
+        "p25": 0.9095084440601515,
+        "p50": 1.0639026303044448,
+        "p75": 1.1372178388471146
+      },
+      "medianByFirst": {
+        "base": 1.0784530333460942,
+        "demand": 0.9552689492122663
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 7533000,
+          "base": 6791500
+        },
+        {
+          "first": "base",
+          "base": 7922300,
+          "demand": 10148100
+        },
+        {
+          "first": "demand",
+          "demand": 6178600,
+          "base": 6636900
+        },
+        {
+          "first": "base",
+          "base": 6050800,
+          "demand": 7356100
+        },
+        {
+          "first": "demand",
+          "demand": 6661600,
+          "base": 7544500
+        },
+        {
+          "first": "base",
+          "base": 7757800,
+          "demand": 7124400
+        },
+        {
+          "first": "demand",
+          "demand": 10864700,
+          "base": 7724500
+        },
+        {
+          "first": "base",
+          "base": 7320200,
+          "demand": 7953500
+        },
+        {
+          "first": "demand",
+          "demand": 8727600,
+          "base": 6354200
+        },
+        {
+          "first": "base",
+          "base": 7225400,
+          "demand": 5833500
+        },
+        {
+          "first": "demand",
+          "demand": 7444900,
+          "base": 9319500
+        },
+        {
+          "first": "base",
+          "base": 6109000,
+          "demand": 6787400
+        },
+        {
+          "first": "demand",
+          "demand": 6499000,
+          "base": 6634400
+        },
+        {
+          "first": "base",
+          "base": 5726500,
+          "demand": 6129600
+        },
+        {
+          "first": "demand",
+          "demand": 6148100,
+          "base": 8734400
+        },
+        {
+          "first": "base",
+          "base": 7386800,
+          "demand": 7810900
+        }
+      ]
+    },
+    {
+      "name": "dense-7-full",
+      "bytes": 7,
+      "cuts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        7,
+        6
+      ],
+      "base": {
+        "solution": [
+          7,
+          6
+        ],
+        "cuts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 127,
+        "budgetHit": false,
+        "calls": {
+          "expected": 258,
+          "observe": 258,
+          "domain": 128,
+          "expectedBytes": 1552,
+          "observeBytes": 1552,
+          "traceSHA256": "eda036f9bf0e770d914614189ad108472d83f00dc193a2cbc0a373774fb7e2d1"
+        },
+        "sha256": "0f0cf9286f065a2f38e3c4e4886578e35af4050c108e507998a05888c98667ea",
+        "hex": "41414141414141"
+      },
+      "demand": {
+        "solution": [
+          7,
+          6
+        ],
+        "cuts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 127,
+        "budgetHit": false,
+        "calls": {
+          "expected": 258,
+          "observe": 258,
+          "domain": 128,
+          "expectedBytes": 1552,
+          "observeBytes": 1552,
+          "traceSHA256": "eda036f9bf0e770d914614189ad108472d83f00dc193a2cbc0a373774fb7e2d1"
+        },
+        "sha256": "0f0cf9286f065a2f38e3c4e4886578e35af4050c108e507998a05888c98667ea",
+        "hex": "41414141414141"
+      },
+      "iterations": 18,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 260.0861111111111,
+        "p50": 267.9527777777778,
+        "p75": 314.5083333333334
+      },
+      "demandUs": {
+        "p25": 268.21527777777777,
+        "p50": 304.2472222222222,
+        "p75": 353.1152777777778
+      },
+      "ratio": {
+        "p25": 0.9090723916999496,
+        "p50": 1.0578654298241834,
+        "p75": 1.1843384931236427
+      },
+      "medianByFirst": {
+        "base": 1.106641213929132,
+        "demand": 1.0130392706750682
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 4749200,
+          "demand": 7632400
+        },
+        {
+          "first": "demand",
+          "demand": 5764800,
+          "base": 7671300
+        },
+        {
+          "first": "base",
+          "base": 5573200,
+          "demand": 4927200
+        },
+        {
+          "first": "demand",
+          "demand": 6191500,
+          "base": 5355900
+        },
+        {
+          "first": "base",
+          "base": 5295200,
+          "demand": 7819700
+        },
+        {
+          "first": "demand",
+          "demand": 4559100,
+          "base": 4711800
+        },
+        {
+          "first": "base",
+          "base": 4477300,
+          "demand": 4733600
+        },
+        {
+          "first": "demand",
+          "demand": 8045400,
+          "base": 4858100
+        },
+        {
+          "first": "base",
+          "base": 4469500,
+          "demand": 5229900
+        },
+        {
+          "first": "demand",
+          "demand": 4859300,
+          "base": 4590800
+        },
+        {
+          "first": "base",
+          "base": 4734100,
+          "demand": 5472800
+        },
+        {
+          "first": "demand",
+          "demand": 5480100,
+          "base": 4466400
+        },
+        {
+          "first": "base",
+          "base": 4788200,
+          "demand": 4381100
+        },
+        {
+          "first": "demand",
+          "demand": 4581400,
+          "base": 5925000
+        },
+        {
+          "first": "base",
+          "base": 6789900,
+          "demand": 6849800
+        },
+        {
+          "first": "demand",
+          "demand": 5608400,
+          "base": 6292000
+        }
+      ]
+    },
+    {
+      "name": "repeat-128-early",
+      "bytes": 128,
+      "cuts": [],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        1,
+        0
+      ],
+      "base": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 516,
+          "observeBytes": 516,
+          "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "demand": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 516,
+          "observeBytes": 516,
+          "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "iterations": 236,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 31.232309322033895,
+        "p50": 33.222245762711864,
+        "p75": 38.699364406779665
+      },
+      "demandUs": {
+        "p25": 24.56228813559322,
+        "p50": 27.758050847457625,
+        "p75": 30.820656779661018
+      },
+      "ratio": {
+        "p25": 0.7416599874621677,
+        "p50": 0.7865811692776492,
+        "p75": 0.827441173918264
+      },
+      "medianByFirst": {
+        "base": 0.7653738236670677,
+        "demand": 0.7938289814046964
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 6587200,
+          "base": 8713700
+        },
+        {
+          "first": "base",
+          "base": 10327200,
+          "demand": 7508200
+        },
+        {
+          "first": "demand",
+          "demand": 10065500,
+          "base": 9928900
+        },
+        {
+          "first": "base",
+          "base": 7838700,
+          "demand": 6528800
+        },
+        {
+          "first": "demand",
+          "demand": 7195500,
+          "base": 7318800
+        },
+        {
+          "first": "base",
+          "base": 7097300,
+          "demand": 5859700
+        },
+        {
+          "first": "demand",
+          "demand": 6333900,
+          "base": 7842200
+        },
+        {
+          "first": "base",
+          "base": 7733200,
+          "demand": 9777500
+        },
+        {
+          "first": "demand",
+          "demand": 5788300,
+          "base": 7375700
+        },
+        {
+          "first": "base",
+          "base": 7356200,
+          "demand": 5799500
+        },
+        {
+          "first": "demand",
+          "demand": 5521600,
+          "base": 9723900
+        },
+        {
+          "first": "base",
+          "base": 7736600,
+          "demand": 5399700
+        },
+        {
+          "first": "demand",
+          "demand": 5583300,
+          "base": 7323500
+        },
+        {
+          "first": "base",
+          "base": 8887900,
+          "demand": 6573000
+        },
+        {
+          "first": "demand",
+          "demand": 7174600,
+          "base": 8936100
+        },
+        {
+          "first": "base",
+          "base": 10573100,
+          "demand": 7849100
+        }
+      ]
+    },
+    {
+      "name": "repeat-128-full",
+      "bytes": 128,
+      "cuts": [],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        128,
+        0
+      ],
+      "base": {
+        "solution": [
+          128,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 128,
+        "budgetHit": false,
+        "calls": {
+          "expected": 260,
+          "observe": 260,
+          "domain": 129,
+          "expectedBytes": 16768,
+          "observeBytes": 16768,
+          "traceSHA256": "44e7a41ad7038fd161ca81ca4c938b837e3d5c3540d8c185004d19eb785a2118"
+        },
+        "sha256": "b6ac3cc10386331c765f04f041c147d0f278f2aed8eaa021e2d0057fc6f6ff9e"
+      },
+      "demand": {
+        "solution": [
+          128,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 128,
+        "budgetHit": false,
+        "calls": {
+          "expected": 260,
+          "observe": 260,
+          "domain": 129,
+          "expectedBytes": 16768,
+          "observeBytes": 16768,
+          "traceSHA256": "44e7a41ad7038fd161ca81ca4c938b837e3d5c3540d8c185004d19eb785a2118"
+        },
+        "sha256": "b6ac3cc10386331c765f04f041c147d0f278f2aed8eaa021e2d0057fc6f6ff9e"
+      },
+      "iterations": 19,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 514.0197368421052,
+        "p50": 530.9736842105262,
+        "p75": 586.2368421052631
+      },
+      "demandUs": {
+        "p25": 384.1276315789474,
+        "p50": 427.80789473684206,
+        "p75": 459.1407894736842
+      },
+      "ratio": {
+        "p25": 0.733640547511164,
+        "p50": 0.7813989231944914,
+        "p75": 0.8101907317942831
+      },
+      "medianByFirst": {
+        "base": 0.784457953540038,
+        "demand": 0.7813989231944914
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 11583200,
+          "demand": 9378500
+        },
+        {
+          "first": "demand",
+          "demand": 8843300,
+          "base": 9887500
+        },
+        {
+          "first": "base",
+          "base": 14258700,
+          "demand": 8449300
+        },
+        {
+          "first": "demand",
+          "demand": 7566200,
+          "base": 10198200
+        },
+        {
+          "first": "base",
+          "base": 8802800,
+          "demand": 10576500
+        },
+        {
+          "first": "demand",
+          "demand": 7307600,
+          "base": 9263600
+        },
+        {
+          "first": "base",
+          "base": 9576400,
+          "demand": 7270900
+        },
+        {
+          "first": "demand",
+          "demand": 7807400,
+          "base": 9947400
+        },
+        {
+          "first": "base",
+          "base": 10570100,
+          "demand": 8580500
+        },
+        {
+          "first": "demand",
+          "demand": 6644800,
+          "base": 9374500
+        },
+        {
+          "first": "base",
+          "base": 12842800,
+          "demand": 13573300
+        },
+        {
+          "first": "demand",
+          "demand": 6523700,
+          "base": 9978800
+        },
+        {
+          "first": "base",
+          "base": 11365900,
+          "demand": 7199000
+        },
+        {
+          "first": "demand",
+          "demand": 8683800,
+          "base": 10962800
+        },
+        {
+          "first": "base",
+          "base": 9829700,
+          "demand": 7390000
+        },
+        {
+          "first": "demand",
+          "demand": 8606000,
+          "base": 11062700
+        }
+      ]
+    },
+    {
+      "name": "repeat-128-gap",
+      "bytes": 128,
+      "cuts": [],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        1,
+        0
+      ],
+      "base": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 516,
+          "observeBytes": 516,
+          "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "demand": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 516,
+          "observeBytes": 516,
+          "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "iterations": 246,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 33.5515243902439,
+        "p50": 37.03495934959349,
+        "p75": 38.91026422764228
+      },
+      "demandUs": {
+        "p25": 25.55599593495935,
+        "p50": 26.319715447154472,
+        "p75": 32.641158536585365
+      },
+      "ratio": {
+        "p25": 0.7041678904262838,
+        "p50": 0.7669384255778231,
+        "p75": 0.8503615257656364
+      },
+      "medianByFirst": {
+        "base": 0.7567348807086014,
+        "demand": 0.7669384255778231
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 7470500,
+          "base": 9772400
+        },
+        {
+          "first": "base",
+          "base": 9111500,
+          "demand": 8253900
+        },
+        {
+          "first": "demand",
+          "demand": 9013600,
+          "base": 10585800
+        },
+        {
+          "first": "base",
+          "base": 8274100,
+          "demand": 5686300
+        },
+        {
+          "first": "demand",
+          "demand": 5904100,
+          "base": 8253700
+        },
+        {
+          "first": "base",
+          "base": 8927500,
+          "demand": 6352800
+        },
+        {
+          "first": "demand",
+          "demand": 8621000,
+          "base": 12145500
+        },
+        {
+          "first": "base",
+          "base": 9109700,
+          "demand": 6142100
+        },
+        {
+          "first": "demand",
+          "demand": 7172300,
+          "base": 9321600
+        },
+        {
+          "first": "base",
+          "base": 8007400,
+          "demand": 6420900
+        },
+        {
+          "first": "demand",
+          "demand": 9944700,
+          "base": 10401800
+        },
+        {
+          "first": "base",
+          "base": 7460100,
+          "demand": 6341000
+        },
+        {
+          "first": "demand",
+          "demand": 6528400,
+          "base": 8246600
+        },
+        {
+          "first": "base",
+          "base": 9505100,
+          "demand": 6335000
+        },
+        {
+          "first": "demand",
+          "demand": 5461200,
+          "base": 8253600
+        },
+        {
+          "first": "base",
+          "base": 9153800,
+          "demand": 7955000
+        }
+      ]
+    },
+    {
+      "name": "fixed-128-7",
+      "bytes": 128,
+      "cuts": [
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112
+      ],
+      "budget": 128,
+      "policy": "fixed",
+      "optimum": [
+        128,
+        7
+      ],
+      "base": {
+        "solution": [
+          128,
+          7
+        ],
+        "cuts": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 127,
+        "budgetHit": false,
+        "calls": {
+          "expected": 258,
+          "observe": 258,
+          "domain": 0,
+          "expectedBytes": 33024,
+          "observeBytes": 33024,
+          "traceSHA256": "56bfe832432b77cae2aefef6321be9b0ed872fbf620f8bc06c93b3b3119a4471"
+        },
+        "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+      },
+      "demand": {
+        "solution": [
+          128,
+          7
+        ],
+        "cuts": [
+          16,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 127,
+        "budgetHit": false,
+        "calls": {
+          "expected": 258,
+          "observe": 258,
+          "domain": 0,
+          "expectedBytes": 33024,
+          "observeBytes": 33024,
+          "traceSHA256": "56bfe832432b77cae2aefef6321be9b0ed872fbf620f8bc06c93b3b3119a4471"
+        },
+        "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+      },
+      "iterations": 13,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 493.1519230769231,
+        "p50": 548.626923076923,
+        "p75": 731.8173076923076
+      },
+      "demandUs": {
+        "p25": 490.4384615384616,
+        "p50": 532.2923076923078,
+        "p75": 592.2826923076923
+      },
+      "ratio": {
+        "p25": 0.882281667825334,
+        "p50": 0.954031247183395,
+        "p75": 1.0383591826865695
+      },
+      "medianByFirst": {
+        "base": 1.0085275925737374,
+        "demand": 0.9096681026458082
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 9672700,
+          "demand": 7578200
+        },
+        {
+          "first": "demand",
+          "demand": 7913200,
+          "base": 7632800
+        },
+        {
+          "first": "base",
+          "base": 9460600,
+          "demand": 8300900
+        },
+        {
+          "first": "demand",
+          "demand": 5970900,
+          "base": 6712900
+        },
+        {
+          "first": "base",
+          "base": 5818100,
+          "demand": 8651600
+        },
+        {
+          "first": "demand",
+          "demand": 6336400,
+          "base": 11869800
+        },
+        {
+          "first": "base",
+          "base": 10867100,
+          "demand": 10752600
+        },
+        {
+          "first": "demand",
+          "demand": 7111300,
+          "base": 6490200
+        },
+        {
+          "first": "base",
+          "base": 11015200,
+          "demand": 7628500
+        },
+        {
+          "first": "demand",
+          "demand": 6688500,
+          "base": 7551400
+        },
+        {
+          "first": "base",
+          "base": 6449500,
+          "demand": 6728300
+        },
+        {
+          "first": "demand",
+          "demand": 6113800,
+          "base": 6574900
+        },
+        {
+          "first": "base",
+          "base": 6295400,
+          "demand": 6469100
+        },
+        {
+          "first": "demand",
+          "demand": 5939000,
+          "base": 6071400
+        },
+        {
+          "first": "base",
+          "base": 5981400,
+          "demand": 6388800
+        },
+        {
+          "first": "demand",
+          "demand": 7229000,
+          "base": 8178500
+        }
+      ]
+    },
+    {
+      "name": "fixed-128-8",
+      "bytes": 128,
+      "cuts": [
+        14,
+        28,
+        42,
+        56,
+        71,
+        85,
+        99,
+        113
+      ],
+      "budget": 128,
+      "policy": "fixed",
+      "optimum": [
+        128,
+        8
+      ],
+      "base": {
+        "solution": [
+          128,
+          8
+        ],
+        "cuts": [
+          14,
+          28,
+          42,
+          56,
+          71,
+          85,
+          99,
+          113
+        ],
+        "optimal": true,
+        "certified": false,
+        "attempts": 15,
+        "budgetHit": false,
+        "calls": {
+          "expected": 34,
+          "observe": 34,
+          "domain": 0,
+          "expectedBytes": 4352,
+          "observeBytes": 4352,
+          "traceSHA256": "4fdaec2048a625fb0703f300b9aa729d86b6d87159b028d1574a64f0a70a4918"
+        },
+        "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+      },
+      "demand": {
+        "solution": [
+          128,
+          8
+        ],
+        "cuts": [
+          14,
+          28,
+          42,
+          56,
+          71,
+          85,
+          99,
+          113
+        ],
+        "optimal": true,
+        "certified": false,
+        "attempts": 15,
+        "budgetHit": false,
+        "calls": {
+          "expected": 34,
+          "observe": 34,
+          "domain": 0,
+          "expectedBytes": 4352,
+          "observeBytes": 4352,
+          "traceSHA256": "4fdaec2048a625fb0703f300b9aa729d86b6d87159b028d1574a64f0a70a4918"
+        },
+        "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+      },
+      "iterations": 107,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 84.29135514018691,
+        "p50": 93.6322429906542,
+        "p75": 103.70280373831775
+      },
+      "demandUs": {
+        "p25": 80.97196261682242,
+        "p50": 92.40093457943925,
+        "p75": 105.22196261682242
+      },
+      "ratio": {
+        "p25": 0.9352659065332871,
+        "p50": 1.0004268379450776,
+        "p75": 1.0415701400100574
+      },
+      "medianByFirst": {
+        "base": 0.9842107934298856,
+        "demand": 1.021309114537106
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 11751800,
+          "base": 11452300
+        },
+        {
+          "first": "base",
+          "base": 9054400,
+          "demand": 9849600
+        },
+        {
+          "first": "demand",
+          "demand": 14967700,
+          "base": 13102100
+        },
+        {
+          "first": "base",
+          "base": 10225200,
+          "demand": 9706600
+        },
+        {
+          "first": "demand",
+          "demand": 10448100,
+          "base": 8190900
+        },
+        {
+          "first": "base",
+          "base": 10977500,
+          "demand": 11230600
+        },
+        {
+          "first": "demand",
+          "demand": 13749000,
+          "base": 11735500
+        },
+        {
+          "first": "base",
+          "base": 15098500,
+          "demand": 11343200
+        },
+        {
+          "first": "demand",
+          "demand": 8673700,
+          "base": 9811100
+        },
+        {
+          "first": "base",
+          "base": 10081600,
+          "demand": 9924200
+        },
+        {
+          "first": "demand",
+          "demand": 8773000,
+          "base": 9821800
+        },
+        {
+          "first": "base",
+          "base": 8775000,
+          "demand": 8634900
+        },
+        {
+          "first": "demand",
+          "demand": 8503100,
+          "base": 8913500
+        },
+        {
+          "first": "base",
+          "base": 10895900,
+          "demand": 8356500
+        },
+        {
+          "first": "demand",
+          "demand": 8487900,
+          "base": 8350400
+        },
+        {
+          "first": "base",
+          "base": 9955700,
+          "demand": 10152800
+        }
+      ]
+    },
+    {
+      "name": "mixed-4096-128",
+      "bytes": 4096,
+      "cuts": [],
+      "budget": 128,
+      "policy": "any",
+      "optimum": [
+        4096,
+        0
+      ],
+      "base": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": false,
+        "attempts": 128,
+        "budgetHit": true,
+        "calls": {
+          "expected": 260,
+          "observe": 260,
+          "domain": 129,
+          "expectedBytes": 1007552,
+          "observeBytes": 1007552,
+          "traceSHA256": "0afc53668b60c3724bddca1d8aaa6482839b6e3a3f78448a0687653f35dfff45"
+        },
+        "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+      },
+      "demand": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": false,
+        "attempts": 128,
+        "budgetHit": true,
+        "calls": {
+          "expected": 260,
+          "observe": 260,
+          "domain": 129,
+          "expectedBytes": 1007552,
+          "observeBytes": 1007552,
+          "traceSHA256": "0afc53668b60c3724bddca1d8aaa6482839b6e3a3f78448a0687653f35dfff45"
+        },
+        "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+      },
+      "iterations": 2,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 3317.6375,
+        "p50": 3868.425,
+        "p75": 4528.225
+      },
+      "demandUs": {
+        "p25": 3586.125,
+        "p50": 4088.1,
+        "p75": 4909.1625
+      },
+      "ratio": {
+        "p25": 0.9311154532611312,
+        "p50": 1.0039297038080064,
+        "p75": 1.1307213574729607
+      },
+      "medianByFirst": {
+        "base": 1.1111292780700515,
+        "demand": 0.9080647674184726
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 8759700,
+          "demand": 9669700
+        },
+        {
+          "first": "demand",
+          "demand": 9012500,
+          "base": 10607900
+        },
+        {
+          "first": "base",
+          "base": 12683100,
+          "demand": 12774300
+        },
+        {
+          "first": "demand",
+          "demand": 10285200,
+          "base": 12602200
+        },
+        {
+          "first": "base",
+          "base": 6532700,
+          "demand": 7306000
+        },
+        {
+          "first": "demand",
+          "demand": 10264200,
+          "base": 9946700
+        },
+        {
+          "first": "base",
+          "base": 6787800,
+          "demand": 8608000
+        },
+        {
+          "first": "demand",
+          "demand": 7744400,
+          "base": 8031400
+        },
+        {
+          "first": "base",
+          "base": 6882300,
+          "demand": 12052000
+        },
+        {
+          "first": "demand",
+          "demand": 6931800,
+          "base": 8338900
+        },
+        {
+          "first": "base",
+          "base": 8053100,
+          "demand": 7684100
+        },
+        {
+          "first": "demand",
+          "demand": 6414700,
+          "base": 7442300
+        },
+        {
+          "first": "base",
+          "base": 6280500,
+          "demand": 6284700
+        },
+        {
+          "first": "demand",
+          "demand": 6346800,
+          "base": 6651400
+        },
+        {
+          "first": "base",
+          "base": 6210500,
+          "demand": 7252400
+        },
+        {
+          "first": "demand",
+          "demand": 9501400,
+          "base": 6586900
+        }
+      ]
+    },
+    {
+      "name": "repeat-4096-early",
+      "bytes": 4096,
+      "cuts": [],
+      "budget": 4096,
+      "policy": "any",
+      "optimum": [
+        1,
+        0
+      ],
+      "base": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 16388,
+          "observeBytes": 16388,
+          "traceSHA256": "f064c6076cd8a3942a13731ed1ccde62288897c75d72ccc4d78e105e0f1f4627"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "demand": {
+        "solution": [
+          1,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 2,
+        "budgetHit": false,
+        "calls": {
+          "expected": 10,
+          "observe": 10,
+          "domain": 3,
+          "expectedBytes": 16388,
+          "observeBytes": 16388,
+          "traceSHA256": "f064c6076cd8a3942a13731ed1ccde62288897c75d72ccc4d78e105e0f1f4627"
+        },
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      "iterations": 19,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 354.65,
+        "p50": 364.6921052631579,
+        "p75": 380.7342105263158
+      },
+      "demandUs": {
+        "p25": 142.2421052631579,
+        "p50": 150.72894736842105,
+        "p75": 199.7078947368421
+      },
+      "ratio": {
+        "p25": 0.37864227017815766,
+        "p50": 0.4153137237239244,
+        "p75": 0.5165850030036047
+      },
+      "medianByFirst": {
+        "base": 0.4321984615964146,
+        "demand": 0.4153137237239244
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 2888400,
+          "base": 6929600
+        },
+        {
+          "first": "base",
+          "base": 7664900,
+          "demand": 3954700
+        },
+        {
+          "first": "demand",
+          "demand": 3313600,
+          "base": 9845400
+        },
+        {
+          "first": "base",
+          "base": 8215100,
+          "demand": 4651500
+        },
+        {
+          "first": "demand",
+          "demand": 2591400,
+          "base": 6816700
+        },
+        {
+          "first": "base",
+          "base": 6928700,
+          "demand": 2573800
+        },
+        {
+          "first": "demand",
+          "demand": 3868400,
+          "base": 6695200
+        },
+        {
+          "first": "base",
+          "base": 6742800,
+          "demand": 3969400
+        },
+        {
+          "first": "demand",
+          "demand": 3769800,
+          "base": 7270700
+        },
+        {
+          "first": "base",
+          "base": 6725000,
+          "demand": 2780400
+        },
+        {
+          "first": "demand",
+          "demand": 2802300,
+          "base": 6772000
+        },
+        {
+          "first": "base",
+          "base": 6296200,
+          "demand": 2839300
+        },
+        {
+          "first": "demand",
+          "demand": 2520500,
+          "base": 6652900
+        },
+        {
+          "first": "base",
+          "base": 7221700,
+          "demand": 2712200
+        },
+        {
+          "first": "demand",
+          "demand": 3463700,
+          "base": 7160700
+        },
+        {
+          "first": "base",
+          "base": 7073600,
+          "demand": 2673800
+        }
+      ]
+    },
+    {
+      "name": "repeat-4096-full",
+      "bytes": 4096,
+      "cuts": [],
+      "budget": 4096,
+      "policy": "any",
+      "optimum": [
+        4096,
+        0
+      ],
+      "base": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4096,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8196,
+          "observe": 8196,
+          "domain": 4097,
+          "expectedBytes": 16789504,
+          "observeBytes": 16789504,
+          "traceSHA256": "ff712255c80f20ca65c9a6a5f6eba83aa5539bbb68782fa50114bae4cb6af7f0"
+        },
+        "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+      },
+      "demand": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4096,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8196,
+          "observe": 8196,
+          "domain": 4097,
+          "expectedBytes": 16789504,
+          "observeBytes": 16789504,
+          "traceSHA256": "ff712255c80f20ca65c9a6a5f6eba83aa5539bbb68782fa50114bae4cb6af7f0"
+        },
+        "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+      },
+      "iterations": 1,
+      "rounds": 4,
+      "baseUs": {
+        "p25": 133251.725,
+        "p50": 141440.2,
+        "p75": 150052.55
+      },
+      "demandUs": {
+        "p25": 54155.75,
+        "p50": 61779.100000000006,
+        "p75": 69682.75
+      },
+      "ratio": {
+        "p25": 0.3879361158189096,
+        "p50": 0.4176247720154249,
+        "p75": 0.4702750834969732
+      },
+      "medianByFirst": {
+        "base": 0.49975962331179663,
+        "demand": 0.3814132312891191
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 127787600,
+          "demand": 71398600
+        },
+        {
+          "first": "demand",
+          "demand": 53280800,
+          "base": 135073100
+        },
+        {
+          "first": "base",
+          "base": 156788300,
+          "demand": 69110800
+        },
+        {
+          "first": "demand",
+          "demand": 54447400,
+          "base": 147807300
+        }
+      ]
+    },
+    {
+      "name": "domain-4096-full",
+      "bytes": 4096,
+      "cuts": [],
+      "budget": 4096,
+      "policy": "only-full",
+      "optimum": [
+        4096,
+        0
+      ],
+      "base": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4096,
+        "budgetHit": false,
+        "calls": {
+          "expected": 4,
+          "observe": 4,
+          "domain": 4097,
+          "expectedBytes": 16384,
+          "observeBytes": 16384,
+          "traceSHA256": "820c2ee6cf5e978d53af06c60344285c3a7628c633f12303339bfb69583af58c"
+        },
+        "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+      },
+      "demand": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4096,
+        "budgetHit": false,
+        "calls": {
+          "expected": 4,
+          "observe": 4,
+          "domain": 4097,
+          "expectedBytes": 16384,
+          "observeBytes": 16384,
+          "traceSHA256": "820c2ee6cf5e978d53af06c60344285c3a7628c633f12303339bfb69583af58c"
+        },
+        "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+      },
+      "iterations": 1,
+      "rounds": 4,
+      "baseUs": {
+        "p25": 104079.20000000001,
+        "p50": 104794.6,
+        "p75": 105831.25
+      },
+      "demandUs": {
+        "p25": 23470.6,
+        "p50": 24459.45,
+        "p75": 25862.5
+      },
+      "ratio": {
+        "p25": 0.22397420631789217,
+        "p50": 0.2288403036722485,
+        "p75": 0.241776778675478
+      },
+      "medianByFirst": {
+        "base": 0.222258786092439,
+        "demand": 0.25156257654980435
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 27642400,
+          "base": 101951000
+        },
+        {
+          "first": "base",
+          "base": 104800600,
+          "demand": 22933300
+        },
+        {
+          "first": "demand",
+          "demand": 25269200,
+          "base": 108923200
+        },
+        {
+          "first": "base",
+          "base": 104788600,
+          "demand": 23649700
+        }
+      ]
+    },
+    {
+      "name": "fixed-4096-early",
+      "bytes": 4096,
+      "cuts": [
+        315,
+        630,
+        945,
+        1260,
+        1575,
+        1890,
+        2205,
+        2520,
+        2835,
+        3150,
+        3465,
+        3780
+      ],
+      "budget": 4096,
+      "policy": "fixed",
+      "optimum": [
+        4096,
+        0
+      ],
+      "base": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 1,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8,
+          "observe": 8,
+          "domain": 0,
+          "expectedBytes": 32768,
+          "observeBytes": 32768,
+          "traceSHA256": "8a74a9628c07b8b24b56ccc91e70be2d988a0328faeedd3d4fc409dc8d1a8f4f"
+        },
+        "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+      },
+      "demand": {
+        "solution": [
+          4096,
+          0
+        ],
+        "cuts": [],
+        "optimal": true,
+        "certified": true,
+        "attempts": 1,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8,
+          "observe": 8,
+          "domain": 0,
+          "expectedBytes": 32768,
+          "observeBytes": 32768,
+          "traceSHA256": "8a74a9628c07b8b24b56ccc91e70be2d988a0328faeedd3d4fc409dc8d1a8f4f"
+        },
+        "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+      },
+      "iterations": 20,
+      "rounds": 16,
+      "baseUs": {
+        "p25": 337.97749999999996,
+        "p50": 374.20000000000005,
+        "p75": 416.2525
+      },
+      "demandUs": {
+        "p25": 355.0825,
+        "p50": 373.27250000000004,
+        "p75": 422.565
+      },
+      "ratio": {
+        "p25": 0.8324229573246941,
+        "p50": 0.9910474062536628,
+        "p75": 1.114234052610997
+      },
+      "medianByFirst": {
+        "base": 0.9952190136371021,
+        "demand": 0.9768583339452246
+      },
+      "batchNs": [
+        {
+          "first": "base",
+          "base": 11606900,
+          "demand": 8426800
+        },
+        {
+          "first": "demand",
+          "demand": 7583600,
+          "base": 9314700
+        },
+        {
+          "first": "base",
+          "base": 7668400,
+          "demand": 8524800
+        },
+        {
+          "first": "demand",
+          "demand": 9321000,
+          "base": 6748900
+        },
+        {
+          "first": "base",
+          "base": 5876900,
+          "demand": 5744400
+        },
+        {
+          "first": "demand",
+          "demand": 7638000,
+          "base": 6808100
+        },
+        {
+          "first": "base",
+          "base": 8839700,
+          "demand": 7412200
+        },
+        {
+          "first": "demand",
+          "demand": 7418900,
+          "base": 9656300
+        },
+        {
+          "first": "base",
+          "base": 6763100,
+          "demand": 9528200
+        },
+        {
+          "first": "demand",
+          "demand": 7325100,
+          "base": 8048600
+        },
+        {
+          "first": "base",
+          "base": 8153500,
+          "demand": 6181100
+        },
+        {
+          "first": "demand",
+          "demand": 5839000,
+          "base": 6152300
+        },
+        {
+          "first": "base",
+          "base": 6137700,
+          "demand": 6662900
+        },
+        {
+          "first": "demand",
+          "demand": 7512000,
+          "base": 7477300
+        },
+        {
+          "first": "base",
+          "base": 7155000,
+          "demand": 7247900
+        },
+        {
+          "first": "demand",
+          "demand": 9200900,
+          "base": 7490700
+        }
+      ]
+    },
+    {
+      "name": "fixed-4096-full",
+      "bytes": 4096,
+      "cuts": [
+        315,
+        630,
+        945,
+        1260,
+        1575,
+        1890,
+        2205,
+        2520,
+        2835,
+        3150,
+        3465,
+        3780
+      ],
+      "budget": 4096,
+      "policy": "fixed",
+      "optimum": [
+        4096,
+        12
+      ],
+      "base": {
+        "solution": [
+          4096,
+          12
+        ],
+        "cuts": [
+          315,
+          630,
+          945,
+          1260,
+          1575,
+          1890,
+          2205,
+          2520,
+          2835,
+          3150,
+          3465,
+          3780
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4095,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8194,
+          "observe": 8194,
+          "domain": 0,
+          "expectedBytes": 33562624,
+          "observeBytes": 33562624,
+          "traceSHA256": "dfe4760cc22bc5b0924b1ad19622ba235a976e3103e794eab0224a0ca5358aa6"
+        },
+        "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+      },
+      "demand": {
+        "solution": [
+          4096,
+          12
+        ],
+        "cuts": [
+          315,
+          630,
+          945,
+          1260,
+          1575,
+          1890,
+          2205,
+          2520,
+          2835,
+          3150,
+          3465,
+          3780
+        ],
+        "optimal": true,
+        "certified": true,
+        "attempts": 4095,
+        "budgetHit": false,
+        "calls": {
+          "expected": 8194,
+          "observe": 8194,
+          "domain": 0,
+          "expectedBytes": 33562624,
+          "observeBytes": 33562624,
+          "traceSHA256": "dfe4760cc22bc5b0924b1ad19622ba235a976e3103e794eab0224a0ca5358aa6"
+        },
+        "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+      },
+      "iterations": 1,
+      "rounds": 4,
+      "baseUs": {
+        "p25": 71034,
+        "p50": 78133.35,
+        "p75": 81599.475
+      },
+      "demandUs": {
+        "p25": 66407.5,
+        "p50": 77017.9,
+        "p75": 86626.325
+      },
+      "ratio": {
+        "p25": 0.9727039739436246,
+        "p50": 1.0891247604444836,
+        "p75": 1.1508185965496633
+      },
+      "medianByFirst": {
+        "base": 1.1646388242052428,
+        "demand": 0.9041567958923657
+      },
+      "batchNs": [
+        {
+          "first": "demand",
+          "demand": 61787800,
+          "base": 80551200
+        },
+        {
+          "first": "base",
+          "base": 75715500,
+          "demand": 86088400
+        },
+        {
+          "first": "demand",
+          "demand": 88240100,
+          "base": 84744300
+        },
+        {
+          "first": "base",
+          "base": 56989500,
+          "demand": 67947400
+        }
+      ]
+    }
+  ]
+}

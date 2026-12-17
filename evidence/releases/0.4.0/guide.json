@@ -1,0 +1,36 @@
+{
+  "archiveBytes": 88790,
+  "archiveEntries": 59,
+  "archiveSHA256": "4d77cfab1d60e774c5d44f6d83557d932f00d1e6b59841039c70c08d16e4dd3d",
+  "asyncJS": "PASS",
+  "contentSHA256": "66aad659b42ffedb76c5d721d889f7c03eb661a353d25e85c49082bfede207b8",
+  "examples": 7,
+  "links": [
+    "stream/assert_chunks.mbt",
+    "engine/pkg.generated.mbti",
+    "examples/stream/main.mbt",
+    "examples/library/main.mbt",
+    "stream/check.mbt",
+    "stream/reference.mbt",
+    "examples/reference/main.mbt",
+    "stream/step.mbt",
+    "LICENSE"
+  ],
+  "quickstart": {
+    "js": "PASS",
+    "wasm": "PASS",
+    "wasm-gc": "PASS"
+  },
+  "readme": "README.mooncakes.md",
+  "resetOffset": {
+    "js": "EXPECTED_DIFFERENCE",
+    "wasm": "EXPECTED_DIFFERENCE",
+    "wasm-gc": "EXPECTED_DIFFERENCE"
+  },
+  "status": "PASS",
+  "targets": {
+    "js": "PASS",
+    "wasm": "PASS",
+    "wasm-gc": "PASS"
+  }
+}

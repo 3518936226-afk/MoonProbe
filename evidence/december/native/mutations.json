@@ -1,0 +1,987 @@
+{
+  "status": "passed",
+  "source_kind": "git",
+  "source_commit": "95a6278db6f183f161b6f74abe176eb7f0c18650",
+  "defined": 18,
+  "compiled": 18,
+  "killed": 18,
+  "survived": 0,
+  "mutations": [
+    {
+      "id": "M01_required",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "41a301f96f7ebe1dee3722b4e7a6147aa7754d05430fc5b1ef06b73b94880819",
+      "old": "if !m.contains(k)",
+      "new": "if false",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 1,
+          "message": "engine/engine_wbtest.mbt:92:3-92:80@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 8,
+          "message": "engine/engine_wbtest.mbt:290:3-290:73@3518936226-afk/moonprobe FAILED: `\"{\\\"context\\\":\\\"irrelevant context\\\",\\\"date\\\":\\\"2024-02-29\\\",\\\"options\\\":{\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}}\" != \"{\\\"date\\\":\\\"2024-02-29\\\"}\"`\ndiff:\n-\"{\\\"context\\\":\\\"irrelevant context\\\",\\\"date\\\":\\\"2024-02-29\\\",\\\"options\\\":{\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}}\"\n+\"{\\\"date\\\":\\\"2024-02-29\\\"}\""
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 13,
+          "message": "engine/engine_wbtest.mbt:451:3-451:61@3518936226-afk/moonprobe FAILED: `\"long context\" != \"\"`\ndiff:\n-\"long context\" +\"\""
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 16,
+          "message": "engine/engine_wbtest.mbt:546:3-546:61@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 4,
+          "message": "engine/depth_wbtest.mbt:161:3-161:56@3518936226-afk/moonprobe FAILED: `\"prefix\ud83d\ude00BUGsuffix\" != \"\ud83d\ude00BUG\"`\ndiff:\n-\"prefix\ud83d\ude00BUGsuffix\" +\"\ud83d\ude00BUG\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 5,
+          "message": "engine/depth_wbtest.mbt:210:3-213:4@3518936226-afk/moonprobe FAILED: `\"[9,9,2,7,8,8]\" != \"[2,7]\"`\ndiff:\n-\"[9,9,2,7,8,8]\" +\"[2,7]\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 7,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 8,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 2,
+          "message": "engine/contract_safety_wbtest.mbt:48:27-48:40@3518936226-afk/moonprobe FAILED: ENGINE_EXPECTATION_MISMATCH 5ebf3ba3e2cbdaf0ff2a7ad8faabe88d030b5c21f1879227880ccfbf30720d02"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 6,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        }
+      ]
+    },
+    {
+      "id": "M02_extra_properties",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "f4627c218ac20b8ee991ac20b44caa1e99dfdf79796556047e08ea669f714a91",
+      "old": "else if !extra",
+      "new": "else if false",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 1,
+          "message": "engine/engine_wbtest.mbt:105:3-108:4@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 7,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 8,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 10,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        }
+      ]
+    },
+    {
+      "id": "M03_fractional_integer",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "b5145c906f1b294e367df9950ec6f2d440d3f3e1c0e528575fd43922c8526d07",
+      "old": " && n.floor() == n",
+      "new": "",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 0,
+          "message": "engine/engine_wbtest.mbt:73:5-73:32@3518936226-afk/moonprobe FAILED: `\"\" != \"TYPE\"`\ndiff:\n-\"\" +\"TYPE\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 0,
+          "message": "engine/depth_wbtest.mbt:18:3-21:4@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M04_minimum_endpoint",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "17ec1808fdbe09f9f7dd50adeaa86f9a047b0131902923b2f84e80bd7e60f569",
+      "old": "x < n",
+      "new": "x <= n",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 14,
+          "message": "engine/engine_wbtest.mbt:485:3-485:57@3518936226-afk/moonprobe FAILED: `\"{\\\"n\\\":1}\" != \"{\\\"n\\\":0}\"`\ndiff:\n-\"{\\\"n\\\":1}\" +\"{\\\"n\\\":0}\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 0,
+          "message": "engine/depth_wbtest.mbt:13:3-13:62@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 3,
+          "message": "engine/depth_wbtest.mbt:113:3-113:58@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 6,
+          "message": "engine/depth_wbtest.mbt:279:3-282:4@3518936226-afk/moonprobe FAILED: `\"{\\\"n\\\":1}\" != \"{\\\"n\\\":0}\"`\ndiff:\n-\"{\\\"n\\\":1}\" +\"{\\\"n\\\":0}\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        }
+      ]
+    },
+    {
+      "id": "M05_maximum_endpoint",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "e0ba76ea813d17d5f3d85dcc9486e073ba986382723bcaa50e0c83a11f7193c0",
+      "old": "x > n",
+      "new": "x >= n",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 0,
+          "message": "engine/engine_wbtest.mbt:73:5-73:32@3518936226-afk/moonprobe FAILED: `\"MAXIMUM\" != \"\"`\ndiff:\n-\"MAXIMUM\" +\"\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 3,
+          "message": "engine/depth_wbtest.mbt:114:3-114:57@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M06_utf16_length",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "d6fd43529cfda09b2ba343db9e45ca6293550e3849787e50f33ed507af9141dd",
+      "old": "x.char_length()",
+      "new": "x.length()",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 0,
+          "message": "engine/engine_wbtest.mbt:73:5-73:32@3518936226-afk/moonprobe FAILED: `\"MAX_LENGTH\" != \"\"`\ndiff:\n-\"MAX_LENGTH\" +\"\""
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        }
+      ]
+    },
+    {
+      "id": "M07_enum_ignored",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "4345c6d6a1cd4bcf3e606062e85948ea1ec642cb431abd792e10f1dd1944bca3",
+      "old": "!a.contains(v)",
+      "new": "false",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 0,
+          "message": "engine/engine_wbtest.mbt:73:5-73:32@3518936226-afk/moonprobe FAILED: `\"\" != \"ENUM\"`\ndiff:\n-\"\" +\"ENUM\""
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 7,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 6,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 4,
+          "message": "engine/adapter_isolation_wbtest.mbt:151:3-151:50@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M08_array_items",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "a22b1b4eb117909852325b364eb49f693bcc814de619a2ba0b0b4c60909acbfd",
+      "old": "validate_ir(sub, x, path=ptr(path, i.to_string()))",
+      "new": "None",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 1,
+          "message": "engine/engine_wbtest.mbt:93:3-96:4@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 7,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 8,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 10,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 6,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        }
+      ]
+    },
+    {
+      "id": "M09_nested_property",
+      "file": "engine/ir.mbt",
+      "source_sha256": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "mutated_sha256": "bbd4433bc90ef8fd2a2f50caae0d1077dafe9f3eebb10f80437d88f5e5027bc2",
+      "old": "validate_ir(sub, m[k], path=ptr(path, k))",
+      "new": "None",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 1,
+          "message": "engine/engine_wbtest.mbt:93:3-96:4@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 5,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 14,
+          "message": "engine/engine_wbtest.mbt:485:3-485:57@3518936226-afk/moonprobe FAILED: `\"{\\\"n\\\":40}\" != \"{\\\"n\\\":0}\"`\ndiff:\n-\"{\\\"n\\\":40}\" +\"{\\\"n\\\":0}\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 0,
+          "message": "engine/depth_wbtest.mbt:14:3-17:4@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 6,
+          "message": "engine/depth_wbtest.mbt:279:3-282:4@3518936226-afk/moonprobe FAILED: `\"{\\\"n\\\":4}\" != \"{\\\"n\\\":0}\"`\ndiff:\n-\"{\\\"n\\\":4}\" +\"{\\\"n\\\":0}\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 7,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 8,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 9,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 10,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 2,
+          "message": "engine/contract_safety_wbtest.mbt:48:27-48:40@3518936226-afk/moonprobe FAILED: ENGINE_EXPECTATION_MISMATCH 6f670c0b1786a67662d71f42506292970f74ce5d384638354884d92f2438257f"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 4,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "contract_safety_wbtest.mbt",
+          "index": 6,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 0,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 2,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        }
+      ]
+    },
+    {
+      "id": "M10_output_unchecked",
+      "file": "engine/adapters.mbt",
+      "source_sha256": "584e0698269facd1ec971a32ae9831e941fd3b55d8c1d56de77554607b4f23c5",
+      "mutated_sha256": "e2c62643f5538b67f3e99720d78abf1389fe59e6bee20046645a067142345556",
+      "old": "if spec.output_ir is Some(schema)",
+      "new": "if false && spec.output_ir is Some(schema)",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 0,
+          "message": "engine/replay_pair_wbtest.mbt:29:3-29:37@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 1,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        },
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 2,
+          "message": "engine/replay_pair_wbtest.mbt:94:3-94:37@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 8,
+          "message": "engine/engine_wbtest.mbt:290:3-290:73@3518936226-afk/moonprobe FAILED: `\"{\\\"context\\\":\\\"irrelevant context\\\",\\\"date\\\":\\\"2024-02-29\\\",\\\"options\\\":{\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}}\" != \"{\\\"date\\\":\\\"2024-02-29\\\"}\"`\ndiff:\n-\"{\\\"context\\\":\\\"irrelevant context\\\",\\\"date\\\":\\\"2024-02-29\\\",\\\"options\\\":{\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}}\"\n+\"{\\\"date\\\":\\\"2024-02-29\\\"}\""
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 9,
+          "message": "engine/engine_wbtest.mbt:327:3-327:36@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 12,
+          "message": "engine/engine_wbtest.mbt:421:5-428:6@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 13,
+          "message": "engine/engine_wbtest.mbt:448:3-448:64@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 14,
+          "message": "engine/engine_wbtest.mbt:485:3-485:57@3518936226-afk/moonprobe FAILED: `\"{\\\"n\\\":40}\" != \"{\\\"n\\\":0}\"`\ndiff:\n-\"{\\\"n\\\":40}\" +\"{\\\"n\\\":0}\""
+        },
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 16,
+          "message": "engine/engine_wbtest.mbt:546:3-546:61@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 4,
+          "message": "engine/depth_wbtest.mbt:161:3-161:56@3518936226-afk/moonprobe FAILED: `\"prefix\ud83d\ude00BUGsuffix\" != \"\ud83d\ude00BUG\"`\ndiff:\n-\"prefix\ud83d\ude00BUGsuffix\" +\"\ud83d\ude00BUG\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 5,
+          "message": "engine/depth_wbtest.mbt:210:3-213:4@3518936226-afk/moonprobe FAILED: `\"[9,9,2,7,8,8]\" != \"[2,7]\"`\ndiff:\n-\"[9,9,2,7,8,8]\" +\"[2,7]\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 6,
+          "message": "engine/depth_wbtest.mbt:279:3-282:4@3518936226-afk/moonprobe FAILED: `\"{\\\"n\\\":4}\" != \"{\\\"n\\\":0}\"`\ndiff:\n-\"{\\\"n\\\":4}\" +\"{\\\"n\\\":0}\""
+        },
+        {
+          "file": "depth_wbtest.mbt",
+          "index": 7,
+          "message": "engine/depth_wbtest.mbt:320:3-320:71@3518936226-afk/moonprobe FAILED: `0 != 1`\ndiff:\n-0 +1"
+        }
+      ]
+    },
+    {
+      "id": "M11_changed_signature",
+      "file": "engine/shrink.mbt",
+      "source_sha256": "70b11f56cd9a2bc9435312b9391160edeefa1e4541756112486986977624c7a0",
+      "mutated_sha256": "bd9edf48e9c58728b5e344ce8caca9b07d2935d52529b2d188645da2127f0e52",
+      "old": "outcome.failure == Some(signature)",
+      "new": "outcome.failure is Some(_)",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 13,
+          "message": "engine/engine_wbtest.mbt:450:3-450:44@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M12_fingerprint",
+      "file": "engine/report.mbt",
+      "source_sha256": "cb878bfc90e581371765ccdf8eda96fe5fc4360602ad8256b79d61b065d518f7",
+      "mutated_sha256": "4c6ad3c2ab56942a2028c880d4f022b95b1901ebfc880e89f60bae8a273ca580",
+      "old": "text(field(e, \"schema_fingerprint\")) != spec.fingerprint",
+      "new": "false",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "engine_wbtest.mbt",
+          "index": 9,
+          "message": "engine/engine_wbtest.mbt:360:3-367:4@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M13_goal_limit",
+      "file": "engine/generator.mbt",
+      "source_sha256": "7358fc66a27d8598a256e1af49ecd93d5440aab715c8e11dc20f01f7b311ebce",
+      "mutated_sha256": "451d89266cb13f52914a9d4a8217f7c65141960b3a5f6bd3e0b18d0b38597c8d",
+      "old": "self.items.length() >= 2000",
+      "new": "self.items.length() > 2000",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "goal_budget_wbtest.mbt",
+          "index": 3,
+          "message": "engine/goal_budget_wbtest.mbt:127:3-127:24@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M14_reduced_only",
+      "file": "engine/report.mbt",
+      "source_sha256": "cb878bfc90e581371765ccdf8eda96fe5fc4360602ad8256b79d61b065d518f7",
+      "mutated_sha256": "a3a818b5af277cd16c55232ae3ba07f0158987dfe78e04d7056141a571fa401c",
+      "old": "run_adapter(spec, { ..c, args: original, }, adapter).failure",
+      "new": "run_adapter(spec, c, adapter).failure",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 0,
+          "message": "engine/replay_pair_wbtest.mbt:49:3-49:74@3518936226-afk/moonprobe FAILED: {\"adapter_family\":\"review\",\"adapter_version\":\"2\",\"engine_version\":\"0.3.1\",\"failed\":0,\"format_version\":1,\"passed\":1,\"results\":[{\"actual_signature\":null,\"input\":{},\"original_signature\":{\"code\":\"TYPE\",\"path\":\"\",\"stage\":\"OUTPUT_SCHEMA\"},\"status\":\"fixed\"}],\"schema_fingerprint\":\"cc705db9dcec8954dc4a7e92d7367a214a182e59ac90224e7b915c9d9a57fdd0\"}"
+        },
+        {
+          "file": "replay_pair_wbtest.mbt",
+          "index": 1,
+          "message": "engine/replay_pair_wbtest.mbt:79:5-82:6@3518936226-afk/moonprobe FAILED: {\"adapter_family\":\"review\",\"adapter_version\":\"3\",\"engine_version\":\"0.3.1\",\"failed\":1,\"format_version\":1,\"passed\":0,\"results\":[{\"actual_signature\":{\"code\":\"TYPE\",\"path\":\"\",\"stage\":\"OUTPUT_SCHEMA\"},\"input\":{},\"original_signature\":{\"code\":\"TYPE\",\"path\":\"\",\"stage\":\"OUTPUT_SCHEMA\"},\"status\":\"reproduced\"}],\"schema_fingerprint\":\"cc705db9dcec8954dc4a7e92d7367a214a182e59ac90224e7b915c9d9a57fdd0\"}"
+        }
+      ]
+    },
+    {
+      "id": "M15_enum_length",
+      "file": "engine/generator.mbt",
+      "source_sha256": "7358fc66a27d8598a256e1af49ecd93d5440aab715c8e11dc20f01f7b311ebce",
+      "mutated_sha256": "ffef703166149b006229427869ef044e84333daef80bfdf9a1ca2fb207f65609",
+      "old": "text(v).char_length() == length",
+      "new": "text(v).length() == length",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 3,
+          "message": "engine/enum_coverage_wbtest.mbt:99:3-104:4@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M16_alias",
+      "file": "engine/adapters.mbt",
+      "source_sha256": "584e0698269facd1ec971a32ae9831e941fd3b55d8c1d56de77554607b4f23c5",
+      "mutated_sha256": "ad7d1f79a08ec6e4d7a4f697dfc7f4f94a7edf7ca16d8f212fc76cbe97b8ef6e",
+      "old": "(adapter.invoke)(snapshot_json(c.args))",
+      "new": "(adapter.invoke)(c.args)",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 0,
+          "message": "engine/adapter_isolation_wbtest.mbt:39:3-39:60@3518936226-afk/moonprobe FAILED: `false` is not true"
+        },
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 1,
+          "message": "engine/adapter_isolation_wbtest.mbt:73:5-73:58@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    },
+    {
+      "id": "M17_empty_error",
+      "file": "engine/adapters.mbt",
+      "source_sha256": "584e0698269facd1ec971a32ae9831e941fd3b55d8c1d56de77554607b4f23c5",
+      "mutated_sha256": "c336fa0a7a76120293f6fbefd5a252d7219497f504be7b611b9985923c694ebb",
+      "old": "Err(\"\") =>",
+      "new": "Err(\"EMPTY_ERROR_CODE\") =>",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "adapter_isolation_wbtest.mbt",
+          "index": 3,
+          "message": "3518936226-afk/moonprobe/engine.ProbeError.Invalid"
+        }
+      ]
+    },
+    {
+      "id": "M18_enum_gap",
+      "file": "engine/generator.mbt",
+      "source_sha256": "7358fc66a27d8598a256e1af49ecd93d5440aab715c8e11dc20f01f7b311ebce",
+      "mutated_sha256": "4bc5b3fc0a425e13b242ef43734c5f9ae3d21099013648f8bb6569fa6bd05726",
+      "old": "if outside is None {",
+      "new": "if outside is None && false {",
+      "compiled": true,
+      "status": "killed",
+      "failed_tests": [
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 1,
+          "message": "engine/enum_coverage_wbtest.mbt:56:5-61:6@3518936226-afk/moonprobe FAILED: {\"enum\":[\"x\",\"\u754c\",\"\ud83d\ude00\",\"y\",\"\\n\"],\"maxLength\":1,\"minLength\":1,\"type\":\"string\"}"
+        },
+        {
+          "file": "enum_coverage_wbtest.mbt",
+          "index": 4,
+          "message": "engine/enum_coverage_wbtest.mbt:131:5-135:6@3518936226-afk/moonprobe FAILED: `false` is not true"
+        }
+      ]
+    }
+  ]
+}

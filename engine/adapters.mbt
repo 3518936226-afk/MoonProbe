@@ -71,8 +71,18 @@ pub fn run_adapter(spec : Spec, c : Case, adapter : Adapter) -> Outcome {
         }
       }
   }
-  let output = match (adapter.invoke)(c.args) {
+  let output = match (adapter.invoke)(snapshot_json(c.args)) {
     Ok(value) => value
+    Err("") =>
+      return {
+        failure: Some({
+          stage: "ADAPTER_PROTOCOL",
+          code: "EMPTY_ERROR_CODE",
+          path: "",
+        }),
+        called: true,
+        validations: 1,
+      }
     Err(code) =>
       return {
         failure: Some({ stage: "ADAPTER", code, path: "", }),

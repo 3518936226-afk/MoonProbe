@@ -1,0 +1,7 @@
+import {
+  "trail-it/moonstream",
+  "trail-it/moonstream/preview",
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "executable")

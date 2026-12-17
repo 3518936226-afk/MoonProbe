@@ -1,0 +1,146 @@
+{
+  "fields-before-js": {
+    "case": "fields",
+    "partition": "PASS",
+    "checked": 511,
+    "exhaustive": true,
+    "whole": [],
+    "selected": [],
+    "reduced": [],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-integer/1",
+      "status": "FAIL",
+      "original": "OgpkYXRhOjEKCg==",
+      "originalCuts": [
+        2,
+        8
+      ],
+      "bytes": "ZGF0YToxCgo=",
+      "cuts": [],
+      "difference": {
+        "kind": "EVENT_COUNT",
+        "event": 0,
+        "control": "OK",
+        "observed": "OK",
+        "expectedItem": "1",
+        "actualItem": null
+      },
+      "attempts": 1785,
+      "budgetHit": false,
+      "minimal": true
+    },
+    "replay": "FAIL",
+    "originalDiff": true,
+    "reducedDiff": true
+  },
+  "fields-before-wasm-gc": {
+    "case": "fields",
+    "partition": "PASS",
+    "checked": 511,
+    "exhaustive": true,
+    "whole": [],
+    "selected": [],
+    "reduced": [],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-integer/1",
+      "status": "FAIL",
+      "original": "OgpkYXRhOjEKCg==",
+      "originalCuts": [
+        2,
+        8
+      ],
+      "bytes": "ZGF0YToxCgo=",
+      "cuts": [],
+      "difference": {
+        "kind": "EVENT_COUNT",
+        "event": 0,
+        "control": "OK",
+        "observed": "OK",
+        "expectedItem": "1",
+        "actualItem": null
+      },
+      "attempts": 1785,
+      "budgetHit": false,
+      "minimal": true
+    },
+    "replay": "FAIL",
+    "originalDiff": true,
+    "reducedDiff": true
+  },
+  "fields-fixed-js": {
+    "case": "fields",
+    "partition": "PASS",
+    "checked": 511,
+    "exhaustive": true,
+    "whole": [
+      "1"
+    ],
+    "selected": [
+      "1"
+    ],
+    "reduced": [
+      "1"
+    ],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-integer/1",
+      "status": "PASS",
+      "original": "OgpkYXRhOjEKCg==",
+      "originalCuts": [
+        2,
+        8
+      ],
+      "bytes": "OgpkYXRhOjEKCg==",
+      "cuts": [
+        2,
+        8
+      ],
+      "difference": null,
+      "attempts": 0,
+      "budgetHit": false,
+      "minimal": false
+    },
+    "replay": "PASS",
+    "originalDiff": false,
+    "reducedDiff": false
+  },
+  "fields-fixed-wasm-gc": {
+    "case": "fields",
+    "partition": "PASS",
+    "checked": 511,
+    "exhaustive": true,
+    "whole": [
+      "1"
+    ],
+    "selected": [
+      "1"
+    ],
+    "reduced": [
+      "1"
+    ],
+    "comparison": {
+      "format": 2,
+      "reference": "sse-integer/1",
+      "status": "PASS",
+      "original": "OgpkYXRhOjEKCg==",
+      "originalCuts": [
+        2,
+        8
+      ],
+      "bytes": "OgpkYXRhOjEKCg==",
+      "cuts": [
+        2,
+        8
+      ],
+      "difference": null,
+      "attempts": 0,
+      "budgetHit": false,
+      "minimal": false
+    },
+    "replay": "PASS",
+    "originalDiff": false,
+    "reducedDiff": false
+  }
+}

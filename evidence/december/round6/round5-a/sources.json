@@ -1,0 +1,91 @@
+{
+  "source": {
+    "r5": {
+      "moon.mod": "61ecb51d49e626719317e954166cf216d9706791a637a1582a98cacba222cb34",
+      "engine/adapters.mbt": "584e0698269facd1ec971a32ae9831e941fd3b55d8c1d56de77554607b4f23c5",
+      "engine/generator.mbt": "7358fc66a27d8598a256e1af49ecd93d5440aab715c8e11dc20f01f7b311ebce",
+      "engine/ir.mbt": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "engine/json_input.mbt": "e99b57c0982c82bf205b99bf4097cd9e478c42fb4120306a3f54729b76acfa6c",
+      "engine/legacy_generator.mbt": "dba867f52b8761b1082482d66a8593f236093526e5fc7d773a7c975e5413e918",
+      "engine/legacy_shrink.mbt": "dab8d9753d913ff8a3f16bc57a57a05c4546056edc0f53f1215a836f189c9730",
+      "engine/model.mbt": "94db4f05081e1e5aca564c55883e4dd35b4bcd8bc747ef1413c6ff82c434cac7",
+      "engine/moon.pkg": "6dd455b80b7d01e1c16bc3833eb5bf547135fb1eee4220ed9a29799a7d1e070c",
+      "engine/report.mbt": "cb878bfc90e581371765ccdf8eda96fe5fc4360602ad8256b79d61b065d518f7",
+      "engine/runner.mbt": "47144f5b33da517582aa3a9fbbd10fd733824821994cd91dae9fc752295c629a",
+      "engine/schema.mbt": "a79ce36c05e8374bf3d381e9c44ae4ee4f275b0aeb4e2b283ee39b8c6fbb2d7e",
+      "engine/sha256.mbt": "3023efa44b71b1c277341987fa8d43d301f8ae7d32a1d4f75b30e9c1d8585b5e",
+      "engine/shrink.mbt": "70b11f56cd9a2bc9435312b9391160edeefa1e4541756112486986977624c7a0",
+      "stream/check.mbt": "ca72871294bd2df9bc09021df72e0945df0be79c3056354ee60079951b140fa2",
+      "stream/cuts.mbt": "35e27806e2af62f9e68f57d05dd827ca18780e0669fee580a3399f6720bcbb16",
+      "stream/exact.mbt": "0518353bb818dbac07f8c00c6cc2a921ad91e4903f671a6f473fcb66c721088f",
+      "stream/json.mbt": "823413d1dc95fbf47858ce664a789735a4d1bb3713bf02fe6f974cbcbdf50772",
+      "stream/moon.pkg": "a7c5657699fc7df6a422d2acd12d33127e5b8e70d8069600c3849f0fc23a02e0",
+      "stream/prefix.mbt": "e489be1c62d25eea40afe31b646842f3e82cc2886f83ffe9fefcc086664ffcb1",
+      "stream/reduce.mbt": "8d933a85a191e7ee55051c855fe4d0d0e001ff0ad518b4d66fcd9041843ea376",
+      "stream/reference.mbt": "6b565ae28c9cf11a09412d59b6e2e57d725fbcfd396a84ed31cb46ea1358fc01",
+      "stream/schedule.mbt": "ac9cb7aa86664e58b51665afa8948a43b9f63e073c5b012b5e1f4d85eb56991a",
+      "stream/step.mbt": "b6f00d35e0555041c57e83da591ada9470487e5d2cff899342fc89114d4c60ac",
+      "stream/text.mbt": "5207660b3d183dd81c50d1ebf789b1327de8f18110c30d948264ca0d1df6f7af",
+      "stream/witness.mbt": "0dea4049b0af2859811c30f5625e65dc243bfc09a32f1d6d4d639d9534708443",
+      "cmd/streambridge/async.mbt": "58664fe4c3b5b66385f17526abb949cf7f01693939f9afdcc05f35b3a929f715",
+      "cmd/streambridge/bridge.mbt": "09ba777815246476b25f6c90bfac32b3a3f0445e8a1eb38ff506ed78dce052cd",
+      "cmd/streambridge/moon.pkg": "fff473be124a4030136f9344ea5cc1c75618b606302cab36a72230c4de6ff230",
+      "cmd/streambridge/reference.mbt": "0581679eec6161fb5624c154b9f93fc12157181e693fcdf6c351b71bd7d70a95",
+      "scripts/stream-probe.mjs": "95413f6e5886abf946ff3a1a373389aca92129d2bc902d28b0c4f3c06abd7f62"
+    },
+    "r6": {
+      "moon.mod": "61ecb51d49e626719317e954166cf216d9706791a637a1582a98cacba222cb34",
+      "engine/adapters.mbt": "584e0698269facd1ec971a32ae9831e941fd3b55d8c1d56de77554607b4f23c5",
+      "engine/generator.mbt": "7358fc66a27d8598a256e1af49ecd93d5440aab715c8e11dc20f01f7b311ebce",
+      "engine/ir.mbt": "505df87a0fb47eee0795f76e344bb9838a184934262f84e920e3d8b0ed95b21d",
+      "engine/json_input.mbt": "e99b57c0982c82bf205b99bf4097cd9e478c42fb4120306a3f54729b76acfa6c",
+      "engine/legacy_generator.mbt": "dba867f52b8761b1082482d66a8593f236093526e5fc7d773a7c975e5413e918",
+      "engine/legacy_shrink.mbt": "dab8d9753d913ff8a3f16bc57a57a05c4546056edc0f53f1215a836f189c9730",
+      "engine/model.mbt": "94db4f05081e1e5aca564c55883e4dd35b4bcd8bc747ef1413c6ff82c434cac7",
+      "engine/moon.pkg": "6dd455b80b7d01e1c16bc3833eb5bf547135fb1eee4220ed9a29799a7d1e070c",
+      "engine/report.mbt": "cb878bfc90e581371765ccdf8eda96fe5fc4360602ad8256b79d61b065d518f7",
+      "engine/runner.mbt": "47144f5b33da517582aa3a9fbbd10fd733824821994cd91dae9fc752295c629a",
+      "engine/schema.mbt": "a79ce36c05e8374bf3d381e9c44ae4ee4f275b0aeb4e2b283ee39b8c6fbb2d7e",
+      "engine/sha256.mbt": "3023efa44b71b1c277341987fa8d43d301f8ae7d32a1d4f75b30e9c1d8585b5e",
+      "engine/shrink.mbt": "70b11f56cd9a2bc9435312b9391160edeefa1e4541756112486986977624c7a0",
+      "stream/check.mbt": "ee2c06ba0900619440d54c94cde81a4fee2526bb8039e2e3b6bf3edbc252e99b",
+      "stream/cuts.mbt": "35e27806e2af62f9e68f57d05dd827ca18780e0669fee580a3399f6720bcbb16",
+      "stream/exact.mbt": "07c216b63a225f1408a0752404e076337705251db03d137b5450b2d7cf7f7113",
+      "stream/json.mbt": "823413d1dc95fbf47858ce664a789735a4d1bb3713bf02fe6f974cbcbdf50772",
+      "stream/moon.pkg": "a7c5657699fc7df6a422d2acd12d33127e5b8e70d8069600c3849f0fc23a02e0",
+      "stream/prefix.mbt": "e489be1c62d25eea40afe31b646842f3e82cc2886f83ffe9fefcc086664ffcb1",
+      "stream/reduce.mbt": "8d933a85a191e7ee55051c855fe4d0d0e001ff0ad518b4d66fcd9041843ea376",
+      "stream/reference.mbt": "9097b019179ed6e774b2f69d0163deb7044a8c2b26bfc35a95187a52baeb65a1",
+      "stream/schedule.mbt": "ac9cb7aa86664e58b51665afa8948a43b9f63e073c5b012b5e1f4d85eb56991a",
+      "stream/step.mbt": "b6f00d35e0555041c57e83da591ada9470487e5d2cff899342fc89114d4c60ac",
+      "stream/text.mbt": "5207660b3d183dd81c50d1ebf789b1327de8f18110c30d948264ca0d1df6f7af",
+      "stream/witness.mbt": "0dea4049b0af2859811c30f5625e65dc243bfc09a32f1d6d4d639d9534708443",
+      "cmd/streambridge/async.mbt": "58664fe4c3b5b66385f17526abb949cf7f01693939f9afdcc05f35b3a929f715",
+      "cmd/streambridge/bridge.mbt": "09ba777815246476b25f6c90bfac32b3a3f0445e8a1eb38ff506ed78dce052cd",
+      "cmd/streambridge/moon.pkg": "fff473be124a4030136f9344ea5cc1c75618b606302cab36a72230c4de6ff230",
+      "cmd/streambridge/reference.mbt": "0581679eec6161fb5624c154b9f93fc12157181e693fcdf6c351b71bd7d70a95",
+      "scripts/stream-probe.mjs": "95413f6e5886abf946ff3a1a373389aca92129d2bc902d28b0c4f3c06abd7f62"
+    }
+  },
+  "artifacts": {
+    "r5": "f3e6e224992780591522809b6e8448ae79c685c7d4215b0ae43d2e7b8128f1f6",
+    "r6": "2ec30eb23a52f0303d321f06603989a5ba73a6c9775b541b331c4ee002df637c"
+  },
+  "difference": [
+    "stream/check.mbt",
+    "stream/exact.mbt",
+    "stream/reference.mbt"
+  ],
+  "build": [
+    "build",
+    "cmd/streambridge",
+    "--target",
+    "js",
+    "--release",
+    "--frozen"
+  ],
+  "moon": [
+    "moon 0.1.20261126 (ccd306a 2026-11-26)",
+    "moonc v1.0.0-rc1+3c0520448 (2026-11-26)"
+  ]
+}

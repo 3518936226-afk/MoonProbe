@@ -1,0 +1,300 @@
+[
+  {
+    "id": "original-only",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "by_input": {
+        "original": {
+          "code": "MIN_ITEMS",
+          "path": "/values",
+          "stage": "OUTPUT_SCHEMA"
+        },
+        "reduced": null
+      },
+      "input": {
+        "context": "",
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "reproduced"
+    }
+  },
+  {
+    "id": "reduced-only",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "by_input": {
+        "original": null,
+        "reduced": {
+          "code": "MIN_ITEMS",
+          "path": "/values",
+          "stage": "OUTPUT_SCHEMA"
+        }
+      },
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "reproduced"
+    }
+  },
+  {
+    "id": "original-changed",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "MAX_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "by_input": {
+        "original": {
+          "code": "MAX_ITEMS",
+          "path": "/values",
+          "stage": "OUTPUT_SCHEMA"
+        },
+        "reduced": {
+          "code": "MIN_ITEMS",
+          "path": "/values",
+          "stage": "OUTPUT_SCHEMA"
+        }
+      },
+      "input": {
+        "context": "",
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "different_failure"
+    }
+  },
+  {
+    "id": "reduced-changed",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "MAX_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "by_input": {
+        "original": {
+          "code": "MIN_ITEMS",
+          "path": "/values",
+          "stage": "OUTPUT_SCHEMA"
+        },
+        "reduced": {
+          "code": "MAX_ITEMS",
+          "path": "/values",
+          "stage": "OUTPUT_SCHEMA"
+        }
+      },
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "different_failure"
+    }
+  },
+  {
+    "id": "both-changed",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "PROCESS_EXIT",
+        "path": "",
+        "stage": "ADAPTER"
+      },
+      "by_input": {
+        "original": {
+          "code": "MAX_ITEMS",
+          "path": "/values",
+          "stage": "OUTPUT_SCHEMA"
+        },
+        "reduced": {
+          "code": "PROCESS_EXIT",
+          "path": "",
+          "stage": "ADAPTER"
+        }
+      },
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "different_failure"
+    }
+  },
+  {
+    "id": "original-changed-only",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "PROCESS_EXIT",
+        "path": "",
+        "stage": "ADAPTER"
+      },
+      "by_input": {
+        "original": {
+          "code": "PROCESS_EXIT",
+          "path": "",
+          "stage": "ADAPTER"
+        },
+        "reduced": null
+      },
+      "input": {
+        "context": "",
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "different_failure"
+    }
+  },
+  {
+    "id": "reduced-changed-only",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "PROCESS_EXIT",
+        "path": "",
+        "stage": "ADAPTER"
+      },
+      "by_input": {
+        "original": null,
+        "reduced": {
+          "code": "PROCESS_EXIT",
+          "path": "",
+          "stage": "ADAPTER"
+        }
+      },
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "different_failure"
+    }
+  },
+  {
+    "id": "same-new-signature",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "MAX_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "different_failure"
+    }
+  },
+  {
+    "id": "both-reproduced",
+    "exit": 1,
+    "calls": 2,
+    "result": {
+      "actual_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "reproduced"
+    }
+  },
+  {
+    "id": "both-fixed",
+    "exit": 0,
+    "calls": 2,
+    "result": {
+      "actual_signature": null,
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "fixed"
+    }
+  },
+  {
+    "id": "equal-inputs",
+    "exit": 1,
+    "calls": 1,
+    "result": {
+      "actual_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "input": {
+        "value": ""
+      },
+      "original_signature": {
+        "code": "MIN_ITEMS",
+        "path": "/values",
+        "stage": "OUTPUT_SCHEMA"
+      },
+      "status": "reproduced"
+    }
+  }
+]

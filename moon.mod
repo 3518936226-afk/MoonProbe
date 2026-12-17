@@ -1,14 +1,14 @@
 name = "3518936226-afk/moonprobe"
 
-version = "0.3.1"
+version = "0.4.0"
 
-readme = "README.md"
+readme = "README.mooncakes.md"
 
 repository = "https://github.com/3518936226-afk/MoonProbe"
 
-description = "Bounded JSON tool-contract testing, unique case generation, shrinking and regression replay."
+description = "Bounded JSON contract testing and chunk-invariance checks for streaming parsers."
 
-keywords = [ "testing", "json", "property-testing", "shrinking" ]
+keywords = [ "testing", "json", "property-testing", "shrinking", "streaming" ]
 
 license = "Apache-2.0"
 

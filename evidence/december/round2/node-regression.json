@@ -1,0 +1,1143 @@
+{
+  "status": "PASS",
+  "upstream": "https://github.com/nodejs/node/issues/67561",
+  "node": "v24.20.0",
+  "defaults": {
+    "encoding": "utf-8",
+    "fatal": false,
+    "ignoreBOM": false
+  },
+  "configured": {
+    "encoding": "utf-8",
+    "fatal": false,
+    "ignoreBOM": true
+  },
+  "issue": {
+    "cuts": [
+      2
+    ],
+    "default": [
+      "U+20AC"
+    ],
+    "preserve": [
+      "U+20AC",
+      "U+FEFF"
+    ]
+  },
+  "partitions": 32,
+  "defaultFailures": 3,
+  "preserveFailures": 0,
+  "witness": {
+    "format": 1,
+    "status": "FAIL",
+    "checked": 2,
+    "covered": 5,
+    "singles": 1,
+    "exhaustive": false,
+    "pairwise": false,
+    "pairwiseComplete": false,
+    "original": "4oKs77u/",
+    "originalCuts": [
+      1
+    ],
+    "bytes": "4oKs77u/",
+    "cuts": [
+      1
+    ],
+    "difference": {
+      "kind": "VALUE",
+      "event": -1,
+      "control": "OK",
+      "observed": "OK",
+      "expectedItem": "€﻿",
+      "actualItem": "€"
+    },
+    "attempts": 0,
+    "budgetHit": false,
+    "seed": 20261213
+  },
+  "defaultReplay": {
+    "status": "FAIL",
+    "difference": {
+      "kind": "VALUE",
+      "event": -1,
+      "control": "OK",
+      "observed": "OK",
+      "expectedItem": "€﻿",
+      "actualItem": "€"
+    }
+  },
+  "preserveReplay": {
+    "status": "PASS"
+  },
+  "comparison": {
+    "format": 1,
+    "status": "PASS",
+    "checked": 31,
+    "covered": 5,
+    "singles": 5,
+    "exhaustive": true,
+    "pairwise": false,
+    "pairwiseComplete": true,
+    "original": "4oKs77u/",
+    "originalCuts": [],
+    "bytes": "4oKs77u/",
+    "cuts": [],
+    "difference": null,
+    "attempts": 0,
+    "budgetHit": false,
+    "seed": 20261213
+  },
+  "embeddedBOM": {
+    "hex": "e282acefbbbf",
+    "partitions": 32,
+    "defaultTruth": [
+      "U+20AC",
+      "U+FEFF"
+    ],
+    "preserveTruth": [
+      "U+20AC",
+      "U+FEFF"
+    ],
+    "defaultFailureCuts": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "preserveFailureCuts": [],
+    "rows": [
+      {
+        "cuts": [],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1
+        ],
+        "default": [
+          "U+20AC"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2
+        ],
+        "default": [
+          "U+20AC"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2
+        ],
+        "default": [
+          "U+20AC"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3,
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3,
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3,
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+20AC",
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+20AC",
+          "U+FEFF"
+        ]
+      }
+    ]
+  },
+  "leadingBOM": {
+    "hex": "efbbbf41",
+    "partitions": 8,
+    "defaultTruth": [
+      "U+0041"
+    ],
+    "preserveTruth": [
+      "U+FEFF",
+      "U+0041"
+    ],
+    "defaultFailureCuts": [],
+    "preserveFailureCuts": [],
+    "rows": [
+      {
+        "cuts": [],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      },
+      {
+        "cuts": [
+          1
+        ],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      },
+      {
+        "cuts": [
+          2
+        ],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2
+        ],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      },
+      {
+        "cuts": [
+          3
+        ],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3
+        ],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3
+        ],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "default": [
+          "U+0041"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+0041"
+        ]
+      }
+    ]
+  },
+  "doubleBOM": {
+    "hex": "efbbbfefbbbf",
+    "partitions": 32,
+    "defaultTruth": [
+      "U+FEFF"
+    ],
+    "preserveTruth": [
+      "U+FEFF",
+      "U+FEFF"
+    ],
+    "defaultFailureCuts": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "preserveFailureCuts": [],
+    "rows": [
+      {
+        "cuts": [],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1
+        ],
+        "default": [],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2
+        ],
+        "default": [],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2
+        ],
+        "default": [],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3,
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3,
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3,
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      },
+      {
+        "cuts": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "default": [
+          "U+FEFF"
+        ],
+        "preserve": [
+          "U+FEFF",
+          "U+FEFF"
+        ]
+      }
+    ]
+  }
+}

@@ -20,3 +20,6 @@ Built-in fixture / repository stdlib configuration case / own real tool:
 
 ## Validation
 What checks did you run? Is the result deterministic?
+
+## Optional stream details
+Observer revision, normalized event semantics, cut offsets, seed, limit, shrink budget and exhaustive flag. Can a clean process replay it? Please use synthetic data. Never attach production payloads or credentials.

@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "archiveBytes": 657338,
+  "archiveSHA256": "663dd58e9c663fc6e44448586d27008862366bf86ee69720a6899b8eda61464f",
+  "corpus": {
+    "status": "PASS",
+    "runtime": "v24.20.0",
+    "scenarios": 13,
+    "files": 24,
+    "mixed": {
+      "PASS": 1,
+      "FAIL": 2,
+      "CHANGED": 1,
+      "ERROR": 1
+    }
+  },
+  "estimate": {
+    "status": "BUDGET",
+    "exactBudget": 108
+  },
+  "comparison": {
+    "format": 2,
+    "reference": "utf8/single-leading-bom/v1",
+    "status": "FAIL",
+    "original": "4oKs77u/",
+    "originalCuts": [
+      2
+    ],
+    "bytes": "4oKs77u/",
+    "cuts": [
+      2
+    ],
+    "difference": {
+      "kind": "CODE",
+      "event": -1,
+      "control": "OK",
+      "observed": "DECODE_MISMATCH",
+      "expectedItem": null,
+      "actualItem": null
+    },
+    "attempts": 108,
+    "budgetHit": false,
+    "minimal": true
+  },
+  "demo": {
+    "status": "PASS",
+    "files": 30,
+    "repair": {
+      "partition": "PASS",
+      "checked": 128,
+      "reference": "FAIL",
+      "originalBytes": 81,
+      "reducedBytes": 71,
+      "originalCuts": 80,
+      "cuts": [],
+      "attempts": 541,
+      "originalObject": "{\"answer\":\"'body\"}",
+      "reducedObject": "{\"\":\"'\"}",
+      "observed": "PENDING",
+      "expected": "STABLE",
+      "offsets": {
+        "before": [
+          0,
+          0
+        ],
+        "fixed": [
+          81,
+          71
+        ],
+        "current": [
+          81,
+          71
+        ]
+      },
+      "replay": {
+        "before": "FAIL",
+        "fixed": "PASS",
+        "current": "PASS"
+      },
+      "fixed": "PASS",
+      "current": "PASS"
+    },
+    "source": 9,
+    "completed": 256,
+    "checked": 53,
+    "hex": "22615c",
+    "cuts": [
+      2
+    ],
+    "original": "FAIL",
+    "localCandidate": "PASS",
+    "prefixPlans": 502,
+    "upstreamPatch": false,
+    "decoder": {
+      "runtime": "v24.20.0",
+      "detected": "FAIL",
+      "checked": 4,
+      "cuts": [
+        2
+      ],
+      "originalBytes": 12,
+      "reducedBytes": 6,
+      "fixed": "PASS",
+      "fixedPlansWithControl": 32
+    },
+    "webStreams": {
+      "detected": "FAIL",
+      "checked": 4,
+      "cuts": [
+        2
+      ],
+      "originalBytes": 12,
+      "reducedBytes": 6,
+      "fixed": "PASS",
+      "fixedPlansWithControl": 32,
+      "replay": "FAIL",
+      "restored": "PASS",
+      "asyncToSync": "FAIL",
+      "syncToAsync": "FAIL",
+      "observedPoints": [
+        "U+20AC"
+      ],
+      "restoredPoints": [
+        "U+20AC",
+        "U+FEFF"
+      ]
+    }
+  },
+  "cliScenarios": 30,
+  "decoderTests": "PASS",
+  "webTests": {
+    "status": "PASS",
+    "partitions": 2529,
+    "observedFailures": 229,
+    "fixedFailures": 0,
+    "disagreements": 0,
+    "aborted": true
+  }
+}

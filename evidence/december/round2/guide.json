@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "archiveSHA256": "3ad0d86074d41b9bdfde21e093c516f47cac05e8623dfb5965dd030b9d4b32e0",
+  "archiveBytes": 60058,
+  "archiveEntries": 43,
+  "readme": "README.mooncakes.md",
+  "links": [
+    "examples/stream/main.mbt",
+    "examples/library/main.mbt",
+    "stream/check.mbt",
+    "LICENSE"
+  ],
+  "examples": 4,
+  "targets": {
+    "js": "PASS",
+    "wasm-gc": "PASS",
+    "wasm": "PASS"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "archiveBytes": 283449,
+  "archiveSHA256": "2111ec68525e4f6f3731a9fce290d20536df1bfa61e14202cbdaa3d11de4a386",
+  "demo": {
+    "status": "PASS",
+    "files": 21,
+    "source": 9,
+    "completed": 256,
+    "checked": 53,
+    "hex": "22615c",
+    "cuts": [
+      2
+    ],
+    "original": "FAIL",
+    "localCandidate": "PASS",
+    "prefixPlans": 502,
+    "upstreamPatch": false,
+    "decoder": {
+      "runtime": "v24.20.0",
+      "detected": "FAIL",
+      "checked": 4,
+      "cuts": [
+        2
+      ],
+      "originalBytes": 12,
+      "reducedBytes": 6,
+      "fixed": "PASS",
+      "fixedPlansWithControl": 32
+    },
+    "webStreams": {
+      "detected": "FAIL",
+      "checked": 4,
+      "cuts": [
+        2
+      ],
+      "originalBytes": 12,
+      "reducedBytes": 6,
+      "fixed": "PASS",
+      "fixedPlansWithControl": 32,
+      "replay": "FAIL",
+      "restored": "PASS",
+      "asyncToSync": "FAIL",
+      "syncToAsync": "FAIL",
+      "observedPoints": [
+        "U+20AC"
+      ],
+      "restoredPoints": [
+        "U+20AC",
+        "U+FEFF"
+      ]
+    }
+  },
+  "cliScenarios": 19,
+  "decoderTests": "PASS",
+  "webTests": {
+    "status": "PASS",
+    "partitions": 2529,
+    "observedFailures": 229,
+    "fixedFailures": 0,
+    "disagreements": 0,
+    "aborted": true
+  }
+}

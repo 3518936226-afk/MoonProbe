@@ -1,0 +1,1 @@
+{"status":"PASS","node":"v24.20.0","cases":12,"partitions":2529,"observedFailures":229,"fixedFailures":0,"euroCuts":[[2],[1],[1,2]],"doubleCuts":[[2],[1],[1,2]],"validSubsequences":8}

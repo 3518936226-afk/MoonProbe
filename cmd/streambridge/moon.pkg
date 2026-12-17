@@ -1,0 +1,11 @@
+import {
+  "3518936226-afk/moonprobe/stream",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+supported_targets = "js"

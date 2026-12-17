@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "arch": "AMD64",
+  "units": {
+    "wasm-gc": 95,
+    "js": 95,
+    "wasm": 95
+  },
+  "nativeStream": {
+    "passed": 40,
+    "failed": 0
+  },
+  "upstreamCommit": "16926f17d9ca20920cde2ffbb94e3f97da7c00de",
+  "coreTree": "e69a1b54a88b6a8f56f8554f584ff06747ab2983",
+  "archiveSHA256": "97ea43aa3e7da9f64d5c823000313bb7fb8c7cfe92cf034f171cb9d8c5d0a96b",
+  "distinctCases": 2687,
+  "sseHistorical": 2,
+  "referenceAPI": 12,
+  "referenceCLI": 22,
+  "referenceCases": 7751,
+  "refCertified": 5712,
+  "ssePlans": 14335,
+  "semanticBefore": "FAIL",
+  "asyncAPI": 58,
+  "asyncCLI": 22,
+  "webPartitions": 2529,
+  "lines": 142,
+  "goalFixtures": 35,
+  "enumFixtures": 118,
+  "wideCases": 1467,
+  "repairChecks": 583,
+  "utf8Cases": 1269,
+  "nodeDefaultFailures": 3,
+  "replayAllowed": 12820,
+  "replayDenied": 15076,
+  "utf8CorePerTarget": 1276,
+  "pairwiseBudget": 16,
+  "pairsAtMaxSize": 8382465,
+  "cliAdapterErrors": 6,
+  "unicodeRoundtrips": 4000,
+  "pairwiseLengths": 4095,
+  "prefixTargets": 114,
+  "previewPlansPerBackend": 19898,
+  "repairHistory": {
+    "before": "FAIL",
+    "fixed": "PASS",
+    "current": "PASS"
+  },
+  "cliChecks": 24,
+  "mutantsKilled": 25,
+  "demo": {
+    "upstream": "vercel/ai#16230",
+    "originalBytes": 40,
+    "originalCuts": 39,
+    "reduced": "{\"a\":\"\\u1234\"}",
+    "cuts": [
+      11
+    ],
+    "attempts": 66,
+    "oldReplay": "FAIL",
+    "newReplay": "PASS",
+    "newPartitions": 8192,
+    "exhaustive": true
+  },
+  "seed": 20261213
+}

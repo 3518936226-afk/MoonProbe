@@ -55,6 +55,23 @@ pub(all) struct ShrinkResult {
 }
 
 ///|
+/// Preserve scalar spellings and member order while detaching all mutable
+/// containers at the two boundaries where inputs change owners.
+fn snapshot_json(value : Json) -> Json {
+  match value {
+    Array(items) => Json::array(items.map(snapshot_json))
+    Object(fields) => {
+      let copy : Map[String, Json] = Map([])
+      for k, v in fields {
+        copy[k] = snapshot_json(v)
+      }
+      Json::object(copy)
+    }
+    _ => value
+  }
+}
+
+///|
 pub fn obj(j : Json) -> Map[String, Json] {
   match j {
     Object(m) => m

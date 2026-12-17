@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "archiveBytes": 268282,
+  "archiveSHA256": "d57b341d827399090d2777d64d094ddf99d65ed00cfab57ad94b36329e3a9094",
+  "demo": {
+    "status": "PASS",
+    "files": 18,
+    "source": 9,
+    "completed": 256,
+    "checked": 53,
+    "hex": "22615c",
+    "cuts": [
+      2
+    ],
+    "original": "FAIL",
+    "localCandidate": "PASS",
+    "prefixPlans": 502,
+    "upstreamPatch": false,
+    "decoder": {
+      "runtime": "v24.20.0",
+      "detected": "FAIL",
+      "checked": 4,
+      "cuts": [
+        2
+      ],
+      "originalBytes": 12,
+      "reducedBytes": 6,
+      "fixed": "PASS",
+      "fixedPlansWithControl": 32
+    }
+  },
+  "cliScenarios": 6,
+  "decoderTests": "PASS"
+}

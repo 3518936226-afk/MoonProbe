@@ -1,0 +1,1259 @@
+[
+  {
+    "name": "repeat-12",
+    "bytes": 12,
+    "cuts": [],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      1,
+      0
+    ],
+    "base": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 52,
+        "observeBytes": 52,
+        "traceSHA256": "0daa298c432316217357c93792dd93b5872bb62659eb997053bdc60d3071ac7b"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    },
+    "demand": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 52,
+        "observeBytes": 52,
+        "traceSHA256": "0daa298c432316217357c93792dd93b5872bb62659eb997053bdc60d3071ac7b"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    }
+  },
+  {
+    "name": "repeat-12-full",
+    "bytes": 12,
+    "cuts": [],
+    "budget": 4096,
+    "policy": "any",
+    "optimum": [
+      12,
+      0
+    ],
+    "base": {
+      "solution": [
+        12,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 12,
+      "budgetHit": false,
+      "calls": {
+        "expected": 28,
+        "observe": 28,
+        "domain": 13,
+        "expectedBytes": 180,
+        "observeBytes": 180,
+        "traceSHA256": "58a6b7b4ce2477ee07ad7e6cec408f6f6156cd20c258a992382b4b713b92c6bd"
+      },
+      "sha256": "0592cedeabbf836d8d1c7456417c7653ac208f71e904d3d0ab37faf711021aff",
+      "hex": "414141414141414141414141"
+    },
+    "demand": {
+      "solution": [
+        12,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 12,
+      "budgetHit": false,
+      "calls": {
+        "expected": 28,
+        "observe": 28,
+        "domain": 13,
+        "expectedBytes": 180,
+        "observeBytes": 180,
+        "traceSHA256": "58a6b7b4ce2477ee07ad7e6cec408f6f6156cd20c258a992382b4b713b92c6bd"
+      },
+      "sha256": "0592cedeabbf836d8d1c7456417c7653ac208f71e904d3d0ab37faf711021aff",
+      "hex": "414141414141414141414141"
+    }
+  },
+  {
+    "name": "distinct-7-full",
+    "bytes": 7,
+    "cuts": [],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      7,
+      0
+    ],
+    "base": {
+      "solution": [
+        7,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 127,
+      "budgetHit": false,
+      "calls": {
+        "expected": 258,
+        "observe": 258,
+        "domain": 128,
+        "expectedBytes": 910,
+        "observeBytes": 910,
+        "traceSHA256": "5ef0e4d4ce1aa5e950ef7babd4975f4a562909e0050a247544882c4fff1a31d3"
+      },
+      "sha256": "57355ac3303c148f11aef7cb179456b9232cde33a818dfda2c2fcb9325749a6b",
+      "hex": "00010203040506"
+    },
+    "demand": {
+      "solution": [
+        7,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 127,
+      "budgetHit": false,
+      "calls": {
+        "expected": 258,
+        "observe": 258,
+        "domain": 128,
+        "expectedBytes": 910,
+        "observeBytes": 910,
+        "traceSHA256": "5ef0e4d4ce1aa5e950ef7babd4975f4a562909e0050a247544882c4fff1a31d3"
+      },
+      "sha256": "57355ac3303c148f11aef7cb179456b9232cde33a818dfda2c2fcb9325749a6b",
+      "hex": "00010203040506"
+    }
+  },
+  {
+    "name": "distinct-8-full",
+    "bytes": 8,
+    "cuts": [],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      8,
+      0
+    ],
+    "base": {
+      "solution": [
+        8,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": false,
+      "attempts": 15,
+      "budgetHit": false,
+      "calls": {
+        "expected": 34,
+        "observe": 34,
+        "domain": 16,
+        "expectedBytes": 208,
+        "observeBytes": 208,
+        "traceSHA256": "6c57295ee9ae1f20fac96aae62e2c07b6ad857b70169974dd85065c9a5fc9a6e"
+      },
+      "sha256": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "hex": "0001020304050607"
+    },
+    "demand": {
+      "solution": [
+        8,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": false,
+      "attempts": 15,
+      "budgetHit": false,
+      "calls": {
+        "expected": 34,
+        "observe": 34,
+        "domain": 16,
+        "expectedBytes": 208,
+        "observeBytes": 208,
+        "traceSHA256": "6c57295ee9ae1f20fac96aae62e2c07b6ad857b70169974dd85065c9a5fc9a6e"
+      },
+      "sha256": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "hex": "0001020304050607"
+    }
+  },
+  {
+    "name": "distinct-12-full",
+    "bytes": 12,
+    "cuts": [],
+    "budget": 4096,
+    "policy": "any",
+    "optimum": [
+      12,
+      0
+    ],
+    "base": {
+      "solution": [
+        12,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4095,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8194,
+        "observe": 8194,
+        "domain": 4096,
+        "expectedBytes": 49176,
+        "observeBytes": 49176,
+        "traceSHA256": "e8c276a1aff4df6ef4110e9eb4bd157557a77e3472c47cb3696acb30dcdef586"
+      },
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+      "hex": "000102030405060708090a0b"
+    },
+    "demand": {
+      "solution": [
+        12,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4095,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8194,
+        "observe": 8194,
+        "domain": 4096,
+        "expectedBytes": 49176,
+        "observeBytes": 49176,
+        "traceSHA256": "e8c276a1aff4df6ef4110e9eb4bd157557a77e3472c47cb3696acb30dcdef586"
+      },
+      "sha256": "fff3a9bcdd37363d703c1c4f9512533686157868f0d4f16a0f02d0f1da24f9a2",
+      "hex": "000102030405060708090a0b"
+    }
+  },
+  {
+    "name": "ab-11",
+    "bytes": 3,
+    "cuts": [
+      1,
+      2
+    ],
+    "budget": 11,
+    "policy": "any",
+    "optimum": [
+      2,
+      1
+    ],
+    "base": {
+      "solution": [
+        3,
+        1
+      ],
+      "cuts": [
+        2
+      ],
+      "optimal": false,
+      "certified": false,
+      "attempts": 9,
+      "budgetHit": false,
+      "calls": {
+        "expected": 24,
+        "observe": 24,
+        "domain": 10,
+        "expectedBytes": 54,
+        "observeBytes": 54,
+        "traceSHA256": "a852cc882458c2c8cab9b08b67d56f66b4b0c999331743707751d5203df8eb72"
+      },
+      "sha256": "3814c41d30b8d801812e0c0f7b6613d7e0a49aace2d9cdb5d2965bcc7249a324",
+      "hex": "414241"
+    },
+    "demand": {
+      "solution": [
+        3,
+        1
+      ],
+      "cuts": [
+        2
+      ],
+      "optimal": false,
+      "certified": false,
+      "attempts": 9,
+      "budgetHit": false,
+      "calls": {
+        "expected": 24,
+        "observe": 24,
+        "domain": 10,
+        "expectedBytes": 54,
+        "observeBytes": 54,
+        "traceSHA256": "a852cc882458c2c8cab9b08b67d56f66b4b0c999331743707751d5203df8eb72"
+      },
+      "sha256": "3814c41d30b8d801812e0c0f7b6613d7e0a49aace2d9cdb5d2965bcc7249a324",
+      "hex": "414241"
+    }
+  },
+  {
+    "name": "ab-12",
+    "bytes": 3,
+    "cuts": [
+      1,
+      2
+    ],
+    "budget": 12,
+    "policy": "any",
+    "optimum": [
+      2,
+      1
+    ],
+    "base": {
+      "solution": [
+        2,
+        1
+      ],
+      "cuts": [
+        1
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 7,
+      "budgetHit": false,
+      "calls": {
+        "expected": 20,
+        "observe": 20,
+        "domain": 8,
+        "expectedBytes": 36,
+        "observeBytes": 36,
+        "traceSHA256": "a9b3d1787f17a529fa6e2ef2e092484f156893f2f0b42cf673bf015430121bb2"
+      },
+      "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+      "hex": "4142"
+    },
+    "demand": {
+      "solution": [
+        2,
+        1
+      ],
+      "cuts": [
+        1
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 7,
+      "budgetHit": false,
+      "calls": {
+        "expected": 20,
+        "observe": 20,
+        "domain": 8,
+        "expectedBytes": 36,
+        "observeBytes": 36,
+        "traceSHA256": "a9b3d1787f17a529fa6e2ef2e092484f156893f2f0b42cf673bf015430121bb2"
+      },
+      "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+      "hex": "4142"
+    }
+  },
+  {
+    "name": "dense-7",
+    "bytes": 7,
+    "cuts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      3,
+      2
+    ],
+    "base": {
+      "solution": [
+        3,
+        2
+      ],
+      "cuts": [
+        1,
+        2
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 8,
+      "budgetHit": false,
+      "calls": {
+        "expected": 22,
+        "observe": 22,
+        "domain": 9,
+        "expectedBytes": 68,
+        "observeBytes": 68,
+        "traceSHA256": "aa4d56bbbaf4558291c224b22c232ca469f27836fa23a751dc28f3093141693e"
+      },
+      "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+      "hex": "414141"
+    },
+    "demand": {
+      "solution": [
+        3,
+        2
+      ],
+      "cuts": [
+        1,
+        2
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 8,
+      "budgetHit": false,
+      "calls": {
+        "expected": 22,
+        "observe": 22,
+        "domain": 9,
+        "expectedBytes": 68,
+        "observeBytes": 68,
+        "traceSHA256": "aa4d56bbbaf4558291c224b22c232ca469f27836fa23a751dc28f3093141693e"
+      },
+      "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+      "hex": "414141"
+    }
+  },
+  {
+    "name": "sparse-7",
+    "bytes": 7,
+    "cuts": [
+      2,
+      5
+    ],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      3,
+      2
+    ],
+    "base": {
+      "solution": [
+        3,
+        2
+      ],
+      "cuts": [
+        1,
+        2
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 8,
+      "budgetHit": false,
+      "calls": {
+        "expected": 22,
+        "observe": 22,
+        "domain": 9,
+        "expectedBytes": 68,
+        "observeBytes": 68,
+        "traceSHA256": "9c0ecc47815118e9dd735b63cbb0af2197b577491a3641f43ea6076815218a29"
+      },
+      "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+      "hex": "414141"
+    },
+    "demand": {
+      "solution": [
+        3,
+        2
+      ],
+      "cuts": [
+        1,
+        2
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 8,
+      "budgetHit": false,
+      "calls": {
+        "expected": 22,
+        "observe": 22,
+        "domain": 9,
+        "expectedBytes": 68,
+        "observeBytes": 68,
+        "traceSHA256": "9c0ecc47815118e9dd735b63cbb0af2197b577491a3641f43ea6076815218a29"
+      },
+      "sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+      "hex": "414141"
+    }
+  },
+  {
+    "name": "dense-7-full",
+    "bytes": 7,
+    "cuts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      7,
+      6
+    ],
+    "base": {
+      "solution": [
+        7,
+        6
+      ],
+      "cuts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 127,
+      "budgetHit": false,
+      "calls": {
+        "expected": 258,
+        "observe": 258,
+        "domain": 128,
+        "expectedBytes": 1552,
+        "observeBytes": 1552,
+        "traceSHA256": "eda036f9bf0e770d914614189ad108472d83f00dc193a2cbc0a373774fb7e2d1"
+      },
+      "sha256": "0f0cf9286f065a2f38e3c4e4886578e35af4050c108e507998a05888c98667ea",
+      "hex": "41414141414141"
+    },
+    "demand": {
+      "solution": [
+        7,
+        6
+      ],
+      "cuts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 127,
+      "budgetHit": false,
+      "calls": {
+        "expected": 258,
+        "observe": 258,
+        "domain": 128,
+        "expectedBytes": 1552,
+        "observeBytes": 1552,
+        "traceSHA256": "eda036f9bf0e770d914614189ad108472d83f00dc193a2cbc0a373774fb7e2d1"
+      },
+      "sha256": "0f0cf9286f065a2f38e3c4e4886578e35af4050c108e507998a05888c98667ea",
+      "hex": "41414141414141"
+    }
+  },
+  {
+    "name": "repeat-128-early",
+    "bytes": 128,
+    "cuts": [],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      1,
+      0
+    ],
+    "base": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 516,
+        "observeBytes": 516,
+        "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    },
+    "demand": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 516,
+        "observeBytes": 516,
+        "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    }
+  },
+  {
+    "name": "repeat-128-full",
+    "bytes": 128,
+    "cuts": [],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      128,
+      0
+    ],
+    "base": {
+      "solution": [
+        128,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 128,
+      "budgetHit": false,
+      "calls": {
+        "expected": 260,
+        "observe": 260,
+        "domain": 129,
+        "expectedBytes": 16768,
+        "observeBytes": 16768,
+        "traceSHA256": "44e7a41ad7038fd161ca81ca4c938b837e3d5c3540d8c185004d19eb785a2118"
+      },
+      "sha256": "b6ac3cc10386331c765f04f041c147d0f278f2aed8eaa021e2d0057fc6f6ff9e"
+    },
+    "demand": {
+      "solution": [
+        128,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 128,
+      "budgetHit": false,
+      "calls": {
+        "expected": 260,
+        "observe": 260,
+        "domain": 129,
+        "expectedBytes": 16768,
+        "observeBytes": 16768,
+        "traceSHA256": "44e7a41ad7038fd161ca81ca4c938b837e3d5c3540d8c185004d19eb785a2118"
+      },
+      "sha256": "b6ac3cc10386331c765f04f041c147d0f278f2aed8eaa021e2d0057fc6f6ff9e"
+    }
+  },
+  {
+    "name": "repeat-128-gap",
+    "bytes": 128,
+    "cuts": [],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      1,
+      0
+    ],
+    "base": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 516,
+        "observeBytes": 516,
+        "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    },
+    "demand": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 516,
+        "observeBytes": 516,
+        "traceSHA256": "3578334436a9f8e5bb1462e047a0ac2f353f5cf6d0ce86c8a113c03c3255a791"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    }
+  },
+  {
+    "name": "fixed-128-7",
+    "bytes": 128,
+    "cuts": [
+      16,
+      32,
+      48,
+      64,
+      80,
+      96,
+      112
+    ],
+    "budget": 128,
+    "policy": "fixed",
+    "optimum": [
+      128,
+      7
+    ],
+    "base": {
+      "solution": [
+        128,
+        7
+      ],
+      "cuts": [
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 127,
+      "budgetHit": false,
+      "calls": {
+        "expected": 258,
+        "observe": 258,
+        "domain": 0,
+        "expectedBytes": 33024,
+        "observeBytes": 33024,
+        "traceSHA256": "56bfe832432b77cae2aefef6321be9b0ed872fbf620f8bc06c93b3b3119a4471"
+      },
+      "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+    },
+    "demand": {
+      "solution": [
+        128,
+        7
+      ],
+      "cuts": [
+        16,
+        32,
+        48,
+        64,
+        80,
+        96,
+        112
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 127,
+      "budgetHit": false,
+      "calls": {
+        "expected": 258,
+        "observe": 258,
+        "domain": 0,
+        "expectedBytes": 33024,
+        "observeBytes": 33024,
+        "traceSHA256": "56bfe832432b77cae2aefef6321be9b0ed872fbf620f8bc06c93b3b3119a4471"
+      },
+      "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+    }
+  },
+  {
+    "name": "fixed-128-8",
+    "bytes": 128,
+    "cuts": [
+      14,
+      28,
+      42,
+      56,
+      71,
+      85,
+      99,
+      113
+    ],
+    "budget": 128,
+    "policy": "fixed",
+    "optimum": [
+      128,
+      8
+    ],
+    "base": {
+      "solution": [
+        128,
+        8
+      ],
+      "cuts": [
+        14,
+        28,
+        42,
+        56,
+        71,
+        85,
+        99,
+        113
+      ],
+      "optimal": true,
+      "certified": false,
+      "attempts": 15,
+      "budgetHit": false,
+      "calls": {
+        "expected": 34,
+        "observe": 34,
+        "domain": 0,
+        "expectedBytes": 4352,
+        "observeBytes": 4352,
+        "traceSHA256": "4fdaec2048a625fb0703f300b9aa729d86b6d87159b028d1574a64f0a70a4918"
+      },
+      "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+    },
+    "demand": {
+      "solution": [
+        128,
+        8
+      ],
+      "cuts": [
+        14,
+        28,
+        42,
+        56,
+        71,
+        85,
+        99,
+        113
+      ],
+      "optimal": true,
+      "certified": false,
+      "attempts": 15,
+      "budgetHit": false,
+      "calls": {
+        "expected": 34,
+        "observe": 34,
+        "domain": 0,
+        "expectedBytes": 4352,
+        "observeBytes": 4352,
+        "traceSHA256": "4fdaec2048a625fb0703f300b9aa729d86b6d87159b028d1574a64f0a70a4918"
+      },
+      "sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5"
+    }
+  },
+  {
+    "name": "mixed-4096-128",
+    "bytes": 4096,
+    "cuts": [],
+    "budget": 128,
+    "policy": "any",
+    "optimum": [
+      4096,
+      0
+    ],
+    "base": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": false,
+      "attempts": 128,
+      "budgetHit": true,
+      "calls": {
+        "expected": 260,
+        "observe": 260,
+        "domain": 129,
+        "expectedBytes": 1007552,
+        "observeBytes": 1007552,
+        "traceSHA256": "0afc53668b60c3724bddca1d8aaa6482839b6e3a3f78448a0687653f35dfff45"
+      },
+      "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+    },
+    "demand": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": false,
+      "attempts": 128,
+      "budgetHit": true,
+      "calls": {
+        "expected": 260,
+        "observe": 260,
+        "domain": 129,
+        "expectedBytes": 1007552,
+        "observeBytes": 1007552,
+        "traceSHA256": "0afc53668b60c3724bddca1d8aaa6482839b6e3a3f78448a0687653f35dfff45"
+      },
+      "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+    }
+  },
+  {
+    "name": "repeat-4096-early",
+    "bytes": 4096,
+    "cuts": [],
+    "budget": 4096,
+    "policy": "any",
+    "optimum": [
+      1,
+      0
+    ],
+    "base": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 16388,
+        "observeBytes": 16388,
+        "traceSHA256": "f064c6076cd8a3942a13731ed1ccde62288897c75d72ccc4d78e105e0f1f4627"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    },
+    "demand": {
+      "solution": [
+        1,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 2,
+      "budgetHit": false,
+      "calls": {
+        "expected": 10,
+        "observe": 10,
+        "domain": 3,
+        "expectedBytes": 16388,
+        "observeBytes": 16388,
+        "traceSHA256": "f064c6076cd8a3942a13731ed1ccde62288897c75d72ccc4d78e105e0f1f4627"
+      },
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "hex": "41"
+    }
+  },
+  {
+    "name": "repeat-4096-full",
+    "bytes": 4096,
+    "cuts": [],
+    "budget": 4096,
+    "policy": "any",
+    "optimum": [
+      4096,
+      0
+    ],
+    "base": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4096,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8196,
+        "observe": 8196,
+        "domain": 4097,
+        "expectedBytes": 16789504,
+        "observeBytes": 16789504,
+        "traceSHA256": "ff712255c80f20ca65c9a6a5f6eba83aa5539bbb68782fa50114bae4cb6af7f0"
+      },
+      "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+    },
+    "demand": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4096,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8196,
+        "observe": 8196,
+        "domain": 4097,
+        "expectedBytes": 16789504,
+        "observeBytes": 16789504,
+        "traceSHA256": "ff712255c80f20ca65c9a6a5f6eba83aa5539bbb68782fa50114bae4cb6af7f0"
+      },
+      "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+    }
+  },
+  {
+    "name": "domain-4096-full",
+    "bytes": 4096,
+    "cuts": [],
+    "budget": 4096,
+    "policy": "only-full",
+    "optimum": [
+      4096,
+      0
+    ],
+    "base": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4096,
+      "budgetHit": false,
+      "calls": {
+        "expected": 4,
+        "observe": 4,
+        "domain": 4097,
+        "expectedBytes": 16384,
+        "observeBytes": 16384,
+        "traceSHA256": "820c2ee6cf5e978d53af06c60344285c3a7628c633f12303339bfb69583af58c"
+      },
+      "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+    },
+    "demand": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4096,
+      "budgetHit": false,
+      "calls": {
+        "expected": 4,
+        "observe": 4,
+        "domain": 4097,
+        "expectedBytes": 16384,
+        "observeBytes": 16384,
+        "traceSHA256": "820c2ee6cf5e978d53af06c60344285c3a7628c633f12303339bfb69583af58c"
+      },
+      "sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1"
+    }
+  },
+  {
+    "name": "fixed-4096-early",
+    "bytes": 4096,
+    "cuts": [
+      315,
+      630,
+      945,
+      1260,
+      1575,
+      1890,
+      2205,
+      2520,
+      2835,
+      3150,
+      3465,
+      3780
+    ],
+    "budget": 4096,
+    "policy": "fixed",
+    "optimum": [
+      4096,
+      0
+    ],
+    "base": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 1,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8,
+        "observe": 8,
+        "domain": 0,
+        "expectedBytes": 32768,
+        "observeBytes": 32768,
+        "traceSHA256": "8a74a9628c07b8b24b56ccc91e70be2d988a0328faeedd3d4fc409dc8d1a8f4f"
+      },
+      "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+    },
+    "demand": {
+      "solution": [
+        4096,
+        0
+      ],
+      "cuts": [],
+      "optimal": true,
+      "certified": true,
+      "attempts": 1,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8,
+        "observe": 8,
+        "domain": 0,
+        "expectedBytes": 32768,
+        "observeBytes": 32768,
+        "traceSHA256": "8a74a9628c07b8b24b56ccc91e70be2d988a0328faeedd3d4fc409dc8d1a8f4f"
+      },
+      "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+    }
+  },
+  {
+    "name": "fixed-4096-full",
+    "bytes": 4096,
+    "cuts": [
+      315,
+      630,
+      945,
+      1260,
+      1575,
+      1890,
+      2205,
+      2520,
+      2835,
+      3150,
+      3465,
+      3780
+    ],
+    "budget": 4096,
+    "policy": "fixed",
+    "optimum": [
+      4096,
+      12
+    ],
+    "base": {
+      "solution": [
+        4096,
+        12
+      ],
+      "cuts": [
+        315,
+        630,
+        945,
+        1260,
+        1575,
+        1890,
+        2205,
+        2520,
+        2835,
+        3150,
+        3465,
+        3780
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4095,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8194,
+        "observe": 8194,
+        "domain": 0,
+        "expectedBytes": 33562624,
+        "observeBytes": 33562624,
+        "traceSHA256": "dfe4760cc22bc5b0924b1ad19622ba235a976e3103e794eab0224a0ca5358aa6"
+      },
+      "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+    },
+    "demand": {
+      "solution": [
+        4096,
+        12
+      ],
+      "cuts": [
+        315,
+        630,
+        945,
+        1260,
+        1575,
+        1890,
+        2205,
+        2520,
+        2835,
+        3150,
+        3465,
+        3780
+      ],
+      "optimal": true,
+      "certified": true,
+      "attempts": 4095,
+      "budgetHit": false,
+      "calls": {
+        "expected": 8194,
+        "observe": 8194,
+        "domain": 0,
+        "expectedBytes": 33562624,
+        "observeBytes": 33562624,
+        "traceSHA256": "dfe4760cc22bc5b0924b1ad19622ba235a976e3103e794eab0224a0ca5358aa6"
+      },
+      "sha256": "d67c656e01756650d77717b0839985a056ec28ffe174601d690fc407a2ceffca"
+    }
+  }
+]

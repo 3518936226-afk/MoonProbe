@@ -1,0 +1,18 @@
+{
+  "node": "v24.20.0",
+  "base64": "eyJhIjoiXHUxMjM0In0=",
+  "cuts": [
+    10
+  ],
+  "before": {
+    "code": "INVALID_PREVIEW",
+    "detail": "Invalid repaired JSON at byte 10"
+  },
+  "after": {
+    "code": "OK",
+    "detail": "Parsed all 2 repaired prefixes"
+  },
+  "partitions": 8192,
+  "invalidBefore": 7680,
+  "invalidAfter": 0
+}

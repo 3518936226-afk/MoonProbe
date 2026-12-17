@@ -1,0 +1,47 @@
+///|
+// A rejected schema is a fixture error, never evidence of an exhausted budget.
+fn check(raw : String, leaf : String, seed : Int32, count : Int32) -> Unit {
+  let spec = try {
+    @engine.load_spec(@engine.parse_bounded_json(raw))
+  } catch {
+    @engine.Invalid(msg) => abort(msg)
+  }
+  let actual : Json = try {
+    let c = @engine.generate_result(spec, seed, count).coverage
+    let targets = @engine.arr(@engine.field(c, "targets"))
+    let ids : Map[String, Bool] = Map([])
+    let paths : Map[String, Bool] = Map([])
+    let mut leaves = 0
+    let mut pairs = 0
+    for t in targets {
+      ids[@engine.text(@engine.field(t, "id"))] = true
+      if @engine.text(@engine.field(t, "rule")) == "PAIRWISE" {
+        pairs += 1
+      }
+      if @engine.text(@engine.field(t, "schema_path")) == leaf {
+        paths[@engine.text(@engine.field(t, "path"))] = true
+        leaves += 1
+      }
+    }
+    {
+      "targets": targets.length(),
+      "unique": ids.length(),
+      "total": @engine.field(c, "total"),
+      "eligible": @engine.field(c, "eligible"),
+      "not_applicable": @engine.field(c, "not_applicable"),
+      "excluded": @engine.arr(@engine.field(c, "excluded")).length(),
+      "leaf_paths": paths.length(),
+      "leaf_targets": leaves,
+      "pairwise": pairs,
+    }
+  } catch {
+    @engine.Invalid(msg) => { "error": msg }
+  }
+  let result : Json = { "name": spec.name, "actual": actual }
+  println(result.stringify())
+}
+
+///|
+fn main {
+__CALLS__
+}

@@ -1,0 +1,131 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "3518936226-afk/moonprobe/stream"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn assert_chunks(Bytes, (Array[BytesView]) -> Observation raise?, expected? : Observation, exhaustive? : Bool, seed? : Int32, limit? : Int32, shrink? : Int32, json_mode? : Bool, pairwise? : Bool, domain? : (Bytes) -> Bool) -> Unit raise
+
+pub fn check(Bytes, (Bytes, Array[Int32]) -> Observation, seed? : Int32, limit? : Int32, shrink? : Int32, json_mode? : Bool, pairwise? : Bool, domain? : (Bytes) -> Bool) -> Report raise StreamError
+
+pub fn check_prefixes(Bytes, (Bytes, Array[Int32]) -> Observation, seed? : Int32, limit? : Int32, shrink? : Int32, pairwise? : Bool, domain? : (Bytes) -> Bool) -> PrefixReport raise StreamError
+
+pub fn chunks(Bytes, Array[Int32]) -> Array[Bytes] raise StreamError
+
+pub fn pairwise_limit(Int32) -> Int32 raise StreamError
+
+pub fn replay(Bytes, Array[Int32], (Bytes, Array[Int32]) -> Observation) -> Difference? raise StreamError
+
+pub fn start_check(Bytes, seed? : Int32, limit? : Int32, shrink? : Int32, json_mode? : Bool, pairwise? : Bool, domain? : (Bytes) -> Bool) -> Step[Report] raise StreamError
+
+pub fn start_prefixes(Bytes, seed? : Int32, limit? : Int32, shrink? : Int32, pairwise? : Bool, domain? : (Bytes) -> Bool) -> Step[PrefixReport] raise StreamError
+
+pub fn start_replay(Bytes, Array[Int32]) -> Step[Difference?] raise StreamError
+
+pub fn start_verify(String, domain? : (Bytes) -> Bool) -> Step[Verification] raise StreamError
+
+pub fn text_chunks(Bytes, Array[Int32]) -> Array[String] raise StreamError
+
+pub fn verify_witness(String, (Bytes, Array[Int32]) -> Observation, domain? : (Bytes) -> Bool) -> Verification raise StreamError
+
+// Errors
+pub(all) suberror StreamError {
+  Invalid(String)
+  Unstable
+}
+
+// Types and methods
+pub enum Action[T] {
+  Done(T)
+  Observe(Bytes, Array[Int32], (Observation) -> Step[T] raise StreamError)
+}
+
+pub(all) struct Comparison {
+  reference : String
+  status : String
+  original : Bytes
+  original_cuts : Array[Int32]
+  data : Bytes
+  cuts : Array[Int32]
+  difference : Difference?
+  attempts : Int32
+  budget_hit : Bool
+  minimal : Bool
+}
+pub fn Comparison::to_json(Self) -> @json.Json
+
+#derive(Eq)
+pub(all) struct Difference {
+  kind : String
+  event : Int32
+  control : String
+  observed : String
+  expected_item : String?
+  actual_item : String?
+}
+pub fn Difference::to_json(Self) -> @json.Json
+
+#derive(Eq)
+pub(all) struct Observation {
+  code : String
+  value : String
+  events : Array[String]
+}
+
+pub(all) struct PrefixReport {
+  status : String
+  source_bytes : Int32
+  eligible : Int32
+  visited : Int32
+  checked : Int32
+  exhaustive : Bool
+  finding : Report?
+}
+pub fn PrefixReport::to_json(Self) -> @json.Json
+
+type Reference
+pub fn Reference::compare(Self, Bytes, (Bytes, Array[Int32]) -> Observation, cuts? : Array[Int32], shrink? : Int32) -> Comparison raise StreamError
+pub fn Reference::exact_budget(Self, Bytes, cuts? : Array[Int32]) -> Int32? raise StreamError
+pub fn Reference::new(String, (Bytes) -> Observation, domain? : (Bytes) -> Bool, json_mode? : Bool) -> Self raise StreamError
+pub fn Reference::start_compare(Self, Bytes, cuts? : Array[Int32], shrink? : Int32) -> Step[Comparison] raise StreamError
+pub fn Reference::start_verify(Self, String) -> Step[Verification] raise StreamError
+pub fn Reference::verify(Self, String, (Bytes, Array[Int32]) -> Observation) -> Verification raise StreamError
+
+pub(all) struct Report {
+  status : String
+  checked : Int32
+  covered : Int32
+  singles : Int32
+  exhaustive : Bool
+  pairwise : Bool
+  pairwise_complete : Bool
+  original : Bytes
+  original_cuts : Array[Int32]
+  data : Bytes
+  cuts : Array[Int32]
+  difference : Difference?
+  attempts : Int32
+  budget_hit : Bool
+  seed : Int32
+}
+pub fn Report::to_json(Self) -> @json.Json
+
+type Step[T]
+pub fn[T] Step::poll(Self[T]) -> Action[T] raise StreamError
+pub fn[T] Step::run(Self[T], (Bytes, Array[Int32]) -> Observation) -> T raise StreamError
+pub async fn[T] Step::run_async(Self[T], async (Bytes, Array[Int32]) -> Observation) -> T
+pub fn[T] Step::run_chunks(Self[T], (Array[BytesView]) -> Observation raise?) -> T raise
+
+pub(all) struct Verification {
+  status : String
+  expected : Difference
+  original : Difference?
+  reduced : Difference?
+}
+pub fn Verification::to_json(Self) -> @json.Json
+
+// Type aliases
+
+// Traits

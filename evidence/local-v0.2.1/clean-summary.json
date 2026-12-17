@@ -148,9 +148,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json"
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json"
       ],
       "expected_exit": 0,
       "id": "inspect",
@@ -159,9 +159,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--mock",
         "buggy",
         "--seed",
@@ -169,7 +169,7 @@
         "--cases",
         "32",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\buggy"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\buggy"
       ],
       "expected_exit": 1,
       "id": "buggy",
@@ -178,9 +178,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--mock",
         "buggy",
         "--seed",
@@ -188,7 +188,7 @@
         "--cases",
         "32",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\buggy-repeat"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\buggy-repeat"
       ],
       "expected_exit": 1,
       "id": "buggy-repeat",
@@ -197,9 +197,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--mock",
         "fixed",
         "--seed",
@@ -207,7 +207,7 @@
         "--cases",
         "32",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\fixed"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\fixed"
       ],
       "expected_exit": 0,
       "id": "fixed",
@@ -240,10 +240,10 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\buggy\\corpus",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\buggy\\corpus",
         "--mock",
         "buggy"
       ],
@@ -254,10 +254,10 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\buggy\\corpus",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\buggy\\corpus",
         "--mock",
         "fixed"
       ],
@@ -268,9 +268,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\not-found.json"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\not-found.json"
       ],
       "expected_exit": 3,
       "id": "missing-file",
@@ -279,13 +279,13 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--cases",
         "201",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\bad"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\bad"
       ],
       "expected_exit": 2,
       "id": "bad-args",
@@ -294,15 +294,15 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--cases",
         "1",
         "--cases",
         "2",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\bad"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\bad"
       ],
       "expected_exit": 2,
       "id": "duplicate-option",
@@ -311,9 +311,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\malformed.json"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\malformed.json"
       ],
       "expected_exit": 2,
       "id": "malformed-json",
@@ -322,9 +322,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\unsupported.json"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\unsupported.json"
       ],
       "expected_exit": 2,
       "id": "unsupported-schema",
@@ -333,9 +333,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\duplicate.json"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\duplicate.json"
       ],
       "expected_exit": 2,
       "id": "duplicate-key",
@@ -344,9 +344,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\invalid-utf8.json"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\invalid-utf8.json"
       ],
       "expected_exit": 2,
       "id": "invalid-utf8",
@@ -355,9 +355,9 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "inspect",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\too-large.json"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\too-large.json"
       ],
       "expected_exit": 2,
       "id": "file-budget",
@@ -366,10 +366,10 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\corrupt",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\corrupt",
         "--mock",
         "fixed"
       ],
@@ -392,15 +392,15 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--mock",
         "buggy",
         "--shrink-budget",
         "1",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\budget-one"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\budget-one"
       ],
       "expected_exit": 1,
       "id": "shrink-budget",
@@ -413,13 +413,13 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--shrink-budget",
         "1001",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\bad-budget"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\bad-budget"
       ],
       "expected_exit": 2,
       "id": "bad-shrink-budget",
@@ -428,10 +428,10 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\fixtures\\v1-corpus",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\fixtures\\v1-corpus",
         "--mock",
         "fixed"
       ],
@@ -442,10 +442,10 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "replay",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\fixtures\\v1-corpus",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\fixtures\\v1-corpus",
         "--mock",
         "buggy"
       ],
@@ -456,11 +456,11 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\fixed"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\fixed"
       ],
       "expected_exit": 2,
       "id": "no-overwrite",
@@ -469,11 +469,11 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\extract-deadline.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\extract-deadline.json",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\blocked-output"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\blocked-output"
       ],
       "expected_exit": 3,
       "id": "write-error",
@@ -482,11 +482,11 @@
     },
     {
       "command": [
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\bin\\moonprobe.exe",
+        "<PROJECT>\\work\\v021-clean\\work\\bin\\moonprobe.exe",
         "test",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\examples\\echo.json",
+        "<PROJECT>\\work\\v021-clean\\examples\\echo.json",
         "--out",
-        "D:\\Users\\LX\\VAPP\\moonprobe\\work\\v021-clean\\work\\acceptance\\中文目录"
+        "<PROJECT>\\work\\v021-clean\\work\\acceptance\\中文目录"
       ],
       "expected_exit": 0,
       "id": "unicode-path",

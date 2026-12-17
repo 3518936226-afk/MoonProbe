@@ -3,9 +3,9 @@
   "utc": "2026-11-24T14:52:50.8805011Z",
   "build_mode": "release -O2, synchronous runtime subset",
   "toolchain": [
-    "moon 0.1.20261119 (738607b 2026-11-19) D:\\Users\\LX\\VAPP\\moonprobe\\toolchain\\bin\\moon.exe",
-    "moonc v0.10.22+124d61d05 (2026-11-19) D:\\Users\\LX\\VAPP\\moonprobe\\toolchain\\bin\\moonc.exe",
-    "moonrun 0.1.20261119 (738607b 2026-11-19) D:\\Users\\LX\\VAPP\\moonprobe\\toolchain\\bin\\moonrun.exe"
+    "moon 0.1.20261119 (738607b 2026-11-19) <PROJECT>\\toolchain\\bin\\moon.exe",
+    "moonc v0.10.22+124d61d05 (2026-11-19) <PROJECT>\\toolchain\\bin\\moonc.exe",
+    "moonrun 0.1.20261119 (738607b 2026-11-19) <PROJECT>\\toolchain\\bin\\moonrun.exe"
   ],
   "architecture": "X64",
   "results": [

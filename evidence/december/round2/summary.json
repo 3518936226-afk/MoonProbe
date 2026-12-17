@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
+  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
+  "node": "v24.20.0",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "arch": "AMD64",
+  "units": {
+    "wasm-gc": 59,
+    "js": 59,
+    "wasm": 59
+  },
+  "nativeStream": {
+    "passed": 22,
+    "failed": 0
+  },
+  "upstreamCommit": "16926f17d9ca20920cde2ffbb94e3f97da7c00de",
+  "coreTree": "e69a1b54a88b6a8f56f8554f584ff06747ab2983",
+  "archiveSHA256": "3ad0d86074d41b9bdfde21e093c516f47cac05e8623dfb5965dd030b9d4b32e0",
+  "repairChecks": 583,
+  "utf8Cases": 1269,
+  "nodeDefaultFailures": 3,
+  "replayAllowed": 12820,
+  "replayDenied": 15076,
+  "utf8CorePerTarget": 1276,
+  "pairwiseBudget": 16,
+  "pairsAtMaxSize": 8382465,
+  "cliAdapterErrors": 6,
+  "unicodeRoundtrips": 4000,
+  "pairwiseLengths": 4095,
+  "prefixTargets": 114,
+  "previewPlansPerBackend": 19898,
+  "repairHistory": {
+    "before": "FAIL",
+    "fixed": "PASS",
+    "current": "PASS"
+  },
+  "cliChecks": 24,
+  "mutantsKilled": 13,
+  "demo": {
+    "upstream": "vercel/ai#16230",
+    "originalBytes": 40,
+    "originalCuts": 39,
+    "reduced": "{\"a\":\"\\u1234\"}",
+    "cuts": [
+      11
+    ],
+    "attempts": 66,
+    "oldReplay": "FAIL",
+    "newReplay": "PASS",
+    "newPartitions": 8192,
+    "exhaustive": true
+  },
+  "seed": 20261213
+}

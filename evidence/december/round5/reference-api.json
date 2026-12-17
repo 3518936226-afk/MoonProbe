@@ -1,0 +1,240 @@
+{
+  "status": "PASS",
+  "synthetic": {
+    "format": 2,
+    "reference": "marker/1",
+    "status": "FAIL",
+    "original": "YWJjWGRlZg==",
+    "originalCuts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "bytes": "WA==",
+    "cuts": [],
+    "difference": {
+      "kind": "EVENT_COUNT",
+      "event": 0,
+      "control": "OK",
+      "observed": "OK",
+      "expectedItem": "X",
+      "actualItem": null
+    },
+    "attempts": 8,
+    "budgetHit": false,
+    "minimal": false
+  },
+  "api": 10,
+  "tests": [
+    "shared semantic error",
+    "sync and async share a witness",
+    "no accidental witness conversion",
+    "precise tiny selection",
+    "empty input and budget",
+    "fresh operands on both sides",
+    "strict input and specification",
+    "observer and reference drift",
+    "observer cancellation before and during a request",
+    "JSON domain during reduction"
+  ],
+  "cli": 18,
+  "rows": [
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--cuts",
+        "2",
+        "--out",
+        "record.json"
+      ],
+      "exit": 1
+    },
+    {
+      "command": "compare",
+      "name": "web-reader",
+      "flags": [
+        "--cuts",
+        "2",
+        "--async"
+      ],
+      "exit": 1
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [],
+      "exit": 0
+    },
+    {
+      "command": "compare",
+      "name": "web-fixed",
+      "flags": [
+        "--async",
+        "--cuts",
+        "2"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "replay",
+      "name": "reader",
+      "flags": [
+        "--reference"
+      ],
+      "exit": 1
+    },
+    {
+      "command": "replay",
+      "name": "fixed",
+      "flags": [
+        "--reference"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "replay",
+      "name": "web-reader",
+      "flags": [
+        "--reference",
+        "--async"
+      ],
+      "exit": 1
+    },
+    {
+      "command": "replay",
+      "name": "web-fixed",
+      "flags": [
+        "--async",
+        "--reference"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "replay",
+      "name": "reader",
+      "flags": [],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--cuts",
+        "2",
+        "--out",
+        "record.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--cuts",
+        "0",
+        "--out",
+        "invalid.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--cuts",
+        "2,2",
+        "--out",
+        "invalid.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--cuts",
+        "1,",
+        "--out",
+        "invalid.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--pairwise",
+        "--out",
+        "invalid.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--json",
+        "--out",
+        "invalid.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--reference",
+        "--out",
+        "invalid.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "compare",
+      "name": "reader",
+      "flags": [
+        "--limit",
+        "2",
+        "--out",
+        "invalid.json"
+      ],
+      "exit": 2
+    },
+    {
+      "command": "check",
+      "name": "reader",
+      "flags": [
+        "--reference"
+      ],
+      "exit": 2
+    }
+  ],
+  "embedded": {
+    "format": 2,
+    "reference": "utf8/single-leading-bom/v1",
+    "status": "FAIL",
+    "original": "4oKs77u/",
+    "originalCuts": [
+      2
+    ],
+    "bytes": "4oKs77u/",
+    "cuts": [
+      2
+    ],
+    "difference": {
+      "kind": "CODE",
+      "event": -1,
+      "control": "OK",
+      "observed": "DECODE_MISMATCH",
+      "expectedItem": null,
+      "actualItem": null
+    },
+    "attempts": 108,
+    "budgetHit": false,
+    "minimal": true
+  }
+}

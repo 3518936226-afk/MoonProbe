@@ -1,0 +1,4 @@
+[3518936226-afk/moonprobe] test stream/reference_test.mbt:262 ("try removing a complete delivery plan and a whole multibyte character") failed: stream/reference_test.mbt:281:3-281:35@3518936226-afk/moonprobe FAILED: `2 != 0`
+diff:
+-2 +0
+Total tests: 36, passed: 35, failed: 1.

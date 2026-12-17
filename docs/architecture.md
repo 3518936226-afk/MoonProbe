@@ -14,3 +14,7 @@ The MinGW build uses the pinned official compiler plan and links four unmodified
 
 Windows x64 Native is the supported target. MCP transport, HTTP runtime, LLM semantic judgments and human sign-off are not implemented. cmd/oracle is a development-only independent validator driver. legacy modules are named v0.1 comparison baselines.
 The v0.2.2 argument bridge in cmd/native_args.h reads Windows UTF-16 arguments through CommandLineToArgvW and returns a FixedArray across the C ABI. It avoids the pinned runtime's ANSI MinGW fallback without modifying upstream sources. Harness checks exact Unicode paths, including a Chinese/emoji input filename.
+
+## Later development
+
+The December extension adds a separate [stream package](STREAM.md). It reuses the bounded JSON decoder and takes a per-schedule observer. Existing stateless ToolSpec generation remains available separately.
