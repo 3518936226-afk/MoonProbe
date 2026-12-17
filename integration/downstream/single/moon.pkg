@@ -1,0 +1,3 @@
+import {
+  "bingchen10086/jsonl-inspector" @jsonl,
+} for "test"

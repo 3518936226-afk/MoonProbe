@@ -120,6 +120,11 @@ def mutations():
         ("reuse-request", "step.mbt", "self.pending = None", "self.pending = Some(action)"),
         ("reuse-reply", "step.mbt", "    pending = None", "    pending = Some(accept)"),
         ("mutable-events", "step.mbt", "events: result.events.copy()", "events: result.events"),
+        ("drop-last-view", "assert_chunks.mbt", "parts.push(data[start:])",
+         "if start == 0 { parts.push(data[start:]) }"),
+        ("alias-expected", "assert_chunks.mbt", "events: o.events.copy()", "events: o.events"),
+        ("accept-unstable", "assert_chunks.mbt", 'report.status != "PASS"', 'report.status == "FAIL"'),
+        ("ignore-exhaustive-budget", "assert_chunks.mbt", "&& k < required", "&& k < 0"),
         ("discard-bom", "text.mbt", "ignore_bom=false", "ignore_bom=true"),
     ]
     results = []
@@ -149,7 +154,7 @@ def test():
         run("build-" + t, "moon", "build", "examples/stream", "--release", "--target", t)
         text = run("units-" + t, "moon", "test", "engine", "stream", "--target", t, "--deny-warn")
         tally = re.search(r"Total tests: (\d+), passed: (\d+), failed: 0", text)
-        require(tally and tally[1] == tally[2] and int(tally[1]) >= 95, t + " test count: " + text)
+        require(tally and tally[1] == tally[2] and int(tally[1]) >= 105, t + " test count: " + text)
         counts[t] = int(tally[1])
         reference_sample = run("quickstart-"+t,"moon","run","examples/reference","--target",t,
                                "--frozen","--deny-warn").splitlines()
@@ -171,7 +176,7 @@ def test():
     guide = json.loads(run("packaged-guide",sys.executable,"-B","scripts/verify-consumer.py",
                            "--archive",archive,"--out",out/"guide"))
     require(guide["status"] == "PASS" and guide["archiveSHA256"] == digest(archive.read_bytes())
-            and guide["examples"] == 5 and guide["asyncJS"] == "PASS"
+            and guide["examples"] == 7 and guide["quickstart"] == guide["targets"] and guide["asyncJS"] == "PASS"
             and set(guide["targets"]) == set(TARGETS), "packaged snippets")
     save("guide.json",guide)
     shutil.copytree(ROOT/"integration/moonstream", lab/"consumer")
@@ -379,7 +384,7 @@ def test():
     bench = json.loads(run("timing","node","scripts/bench-stream.mjs",variant,cache/"vercel"))
     save("benchmark.json",{**bench,"ablation":baseline})
     native = json.loads(run("native","pwsh","-NoProfile","-File","scripts/test-stream-native.ps1"))
-    require(native["passed"] >= 40 and native["failed"] == 0, "native stream")
+    require(native["passed"] >= 50 and native["failed"] == 0, "native stream")
     return {"status":"PASS","moon":pin["moon"],"moonc":pin["moonc"],"node":node,"python":platform.python_version(),
             "platform":platform.system(),"arch":platform.machine(),"units":counts,"nativeStream":native,
             "upstreamCommit":PIN,"coreTree":TREE,"archiveSHA256":digest(archive.read_bytes()),

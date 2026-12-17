@@ -51,12 +51,13 @@ def prepare(mode,out):
     first=PROOF/(mode+'-a')
     reference=read(first/'sources.json')['source']
     expected=read(first/'performance.json')['sourceSHA256']
+    originals = read(PROOF.parent/'preserved-inputs.json')['files']
     for label in (old,new):
         for name,digest in reference[label].items():
             source=(ROOT/name).resolve()
             dest=(out/label/name).resolve()
             need(source.is_relative_to(ROOT) and dest.is_relative_to(out/label),'invalid source path')
-            data=source.read_bytes().replace(b'\r\n',b'\n')
+            data = originals[name].encode() if name in originals else source.read_bytes().replace(b'\r\n',b'\n')
             # Both reducers use the original bridge for the round 5 contrast.
             if name in changes and (label==old or not name.startswith('stream/')):
                 data=restore(data,changes[name],name)

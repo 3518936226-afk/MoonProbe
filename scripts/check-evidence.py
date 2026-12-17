@@ -29,11 +29,11 @@ def read(file):
     return json.loads(file.read_bytes(), object_pairs_hook=no_duplicates)
 
 
-def check_files(entries, lf):
+def check_files(entries, lf, originals=None):
     for path, digest in entries.items():
         f = (ROOT/path).resolve()
         require(f.is_relative_to(ROOT), 'path outside snapshot')
-        data = f.read_bytes()
+        data = originals[path].encode() if originals and path in originals else f.read_bytes()
         if lf:
             data = data.replace(b'\r\n',b'\n')
         require(sha256(data).hexdigest() == digest, 'file changed: '+path)
@@ -270,7 +270,19 @@ def evidence():
     for path in ['stream/check.mbt', 'stream/prefix.mbt','scripts/stream-lab.py',
                  'integration/preview/main.mbt','integration/preview/reference/main.mbt']:
         require(path in pinned,'missing source '+path)
-    source_count = check_files(pinned, True)
+    # A package upgrade must not silently re-label old measurements. The
+    # JSON stores only changed text files from the archived experiment.
+    archived = read(PROOF/'preserved-inputs.json')
+    require(archived['commit'] == '60e1b283ab6a90477a65cbbca503918fda8248ed',
+            'unexpected December snapshot')
+    originals = archived['files']
+    require(set(originals) <= set(pinned), 'untracked historical input')
+    source_count = check_files(pinned, True, originals)
+    package = read(ROOT/'evidence/releases/0.4.0/sources.json')
+    require(set(originals) <= set(package['files']) and
+            {'stream/assert_chunks.mbt','stream/assert_chunks_test.mbt'} <= set(package['files']),
+            'missing current release inputs')
+    release_count = check_files(package['files'], True)
     proof_count = check_files(manifest['evidence'], True)
     source_index = ROOT/'SOURCE-SHA256.json'
     snapshot = check_files(read(source_index),False) if source_index.exists() else None
@@ -426,6 +438,7 @@ def evidence():
                 'standalone preview regression '+label)
     require(record('demo')==report['demo'] and report['demo']['newPartitions']==8192,'historical demo')
     return dict(status='PASS', baseline=manifest['baseline'], sources=source_count, evidence=proof_count,
+                restoredInputs=len(originals), releaseSources=release_count,
                 editableChecks=replay['editable']['total'],
                 demoBrowser=ui['browser'], demoArtifactChecked=len(sys.argv)==2,
                 distinctCases=report['distinctCases'], sseHistory=report['sseHistorical'],

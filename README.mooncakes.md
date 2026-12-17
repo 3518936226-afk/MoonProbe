@@ -1,10 +1,50 @@
-# MoonProbe 可移植库
+# MoonProbe · 流式回归测试与 JSON 契约测试
 
-这是本地源码构建的开发快照，尚未发布。工作区沿用模块号 0.3.1 以复验已有消费者。**注册表的 0.3.1 只有 engine，不含此处的 stream。** 复验这批改动请使用解压得到的源码。此包只含可移植库、测试、示例和许可证。Node 桥、外部集成、性能测试和完整证据位于开发源码目录。
+MoonProbe compares the same bytes under different feed schedules. A failing case can be reduced, saved and replayed in a MoonBit test. Version 0.4.0 includes [stream](stream/assert_chunks.mbt) and [engine](engine/pkg.generated.mbti). The library has no third-party runtime dependencies.
 
-## 第一次运行
+## 用现有项目跑第一条测试
 
-已核验的编译器为 MoonBit 1.0.0-rc1+3c0520448。已安装对应 SDK 时，在库根目录执行以下命令。核心库没有第三方运行依赖。
+在模块根目录执行 `moon add 3518936226-afk/moonprobe@0.4.0`。旧版 0.3.1 仅提供 engine。向待测包的 `moon.pkg` 添加下面的测试导入。若已有 `for "test"` 段，把导入条目放进去。模块依赖会记录在 `moon.mod` 中。
+
+~~~moonbit
+import {
+  "3518936226-afk/moonprobe/stream",
+} for "test"
+~~~
+
+把下面的代码放进同一个包的 `partition_test.mbt`，运行 `moon test --target wasm-gc`。这条测试检查换行符的绝对字节位置。故意把 `let mut offset = 0` 移到每个分块的循环体内，就能看到重置位置导致的失败。
+
+~~~moonbit
+///|
+test "LF positions are absolute across feeds" {
+  @stream.assert_chunks(
+    b"a\r\nbc\nd",
+    parts => {
+      let events = []
+      let mut offset = 0
+      for part in parts {
+        for byte in part {
+          if byte == b'\n' {
+            events.push(offset.to_string())
+          }
+          offset += 1
+        }
+      }
+      { code: "EOF", value: offset.to_string(), events, }
+    },
+    expected={ code: "EOF", value: "7", events: ["2", "5"], },
+    exhaustive=true,
+  )
+}
+~~~
+
+每次回调都新建解析器，按顺序传入 `BytesView` 并且仅结束一次。`expected` 单独核对原输入整段处理的结果，可发现所有切分方式都答错的情况。`exhaustive=true` 适用于 2 至 14 字节，上例会对照 63 种非空切分。更长的输入默认尝试最多 256 种，可用 `limit` 调整。差异和不稳定都会导致测试失败。断言诊断仅显示类型、位置和调度参数。用户回调抛出的错误会原样传出。
+
+需要保留完整报告时，用 `@stream.start_check(data).run_chunks(observe)`。默认只缩减切点。传入 `domain` 或开启 `json_mode` 后还可缩减原始字节。报告包含载荷，分享前请检查隐私。
+
+## 从库源码运行示例
+
+库包含可移植源码、测试、示例和许可证。完整仓库提供真实项目接入、Node 桥和独立验证工具。在库根目录运行
 
 ~~~sh
 moon test engine stream --target wasm-gc --deny-warn
@@ -27,7 +67,7 @@ members = ["./probe", "./consumer"]
 ~~~moonbit
 name = "example/review"
 version = "0.1.0"
-import { "3518936226-afk/moonprobe@0.3.1", }
+import { "3518936226-afk/moonprobe@0.4.0", }
 ~~~
 
 在 `consumer/moon.pkg` 中导入 stream，包类型选可执行程序。

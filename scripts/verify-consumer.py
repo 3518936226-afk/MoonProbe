@@ -44,30 +44,44 @@ def main():
         for href in links:
             require(href in names, 'broken package link '+href)
         blocks = re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',text)
-        require(len(blocks)==5, 'expected four portable snippets and a JS async entry')
+        require(len(blocks)==7, 'expected a test import, a partition test and five consumer snippets')
         z.extractall(out/'probe')
     (out/'consumer').mkdir()
     files = ['moon.work','consumer/moon.mod','consumer/moon.pkg','consumer/main.mbt']
-    for name, block in zip(files, blocks[:4], strict=True):
+    for name, block in zip(files, blocks[2:6], strict=True):
         (out/name).write_bytes(block.encode())
+    # Run the first quickstart in its own package so its test-only import
+    # cannot be satisfied accidentally by the executable's normal imports.
+    tests = out/'consumer'/'quickstart'
+    tests.mkdir()
+    (tests/'moon.pkg').write_bytes(blocks[0].encode())
+    (tests/'partition_test.mbt').write_bytes(blocks[1].encode())
     results = {}
+    quickstart = {}
     for target in ('js','wasm-gc','wasm'):
+        tested = subprocess.run(['moon','test','consumer/quickstart','--target',target,'--deny-warn'],
+                                cwd=out,capture_output=True,timeout=100)
+        detail = tested.stdout + tested.stderr
+        (out/('test-'+target+'.log')).write_bytes(detail)
+        require(tested.returncode == 0 and b'Total tests: 1, passed: 1, failed: 0.' in detail,
+                target+' partition test failed\n'+detail.decode('utf8','replace')[-1200:])
+        quickstart[target] = 'PASS'
         cmd = ['moon','run','consumer','--target',target,'--deny-warn']
         result = subprocess.run(cmd,cwd=out,capture_output=True,timeout=100)
         (out/(target+'.log')).write_bytes(result.stdout+result.stderr)
         require(result.returncode == 0 and result.stdout.strip() == b'PASS',
                 target+' consumer failed\n'+result.stderr.decode('utf8','replace')[-1000:])
         results[target] = 'PASS'
-    (out/'consumer/main.mbt').write_bytes(blocks[4].encode())
+    (out/'consumer/main.mbt').write_bytes(blocks[6].encode())
     async_js = subprocess.run(['moon','run','consumer','--target','js','--deny-warn'],
                               cwd=out,capture_output=True,timeout=100)
     (out/'async-js.log').write_bytes(async_js.stdout+async_js.stderr)
     require(async_js.returncode == 0 and async_js.stdout.strip() == b'PASS',
             'async JS consumer failed '+async_js.stderr.decode('utf8','replace')[-1000:])
-    (out/'consumer/main.mbt').write_bytes(blocks[3].encode())
+    (out/'consumer/main.mbt').write_bytes(blocks[5].encode())
     report = dict(asyncJS='PASS', status='PASS', archiveSHA256=hashlib.sha256(args.archive.read_bytes()).hexdigest(),
                   archiveBytes=args.archive.stat().st_size, archiveEntries=len(names), readme=readme,
-                  links=links, examples=len(blocks), targets=results)
+                  links=links, examples=len(blocks), targets=results, quickstart=quickstart)
     (out/'guide.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')
     print(json.dumps(report))
 

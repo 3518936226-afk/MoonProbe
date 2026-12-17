@@ -1,0 +1,5 @@
+import {
+  "3518936226-afk/moonprobe/stream",
+  "bingchen10086/jsonl-inspector" @jsonl,
+  "moonbitlang/core/encoding/utf8",
+} for "test"
