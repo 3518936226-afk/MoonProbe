@@ -1,5 +1,11 @@
 # 版本记录
 
+## 0.4.1 · 可见的包文档与可带走的回归测试
+
+- 修复 0.4.0 在 Mooncakes 缺少 README 的问题。补齐模块、两个库和三个示例的标准入口，打包后核对六份文档内容。与 0.4.0 相比，归档内的 MoonBit 源码及包接口保持不变。
+- 新增[离线 CSV 实验](integration/csv-lab/README.md)。比较真实读取器和修复提案，导出可放入测试流程的 MoonBit 模块。独立驱动复核每组读取计划和交付结果。
+- 直接验证 [mooncsv 修复](https://github.com/moonbitstack/mooncsv/pull/1)和 [jsonl-inspector 可选测试](https://github.com/bingchen10086/jsonl-inspector/pull/1)的提交，检查额外依赖是否进入原包。[复验清单](evidence/releases/0.4.1/README.md)
+
 ## 0.4.0 · 流式回归与真实消费者
 
 - 在 0.3.1 的 `engine` 之外发布 `stream`，支持字节分块、预览、反例缩减、语义参考和回放。保留旧版契约接口。更严格的校验与旧语料兼容边界见[引擎修复说明](docs/engine-fixes.md)。

@@ -58,6 +58,19 @@ jobs:
           test "${#packages[@]}" -eq 1
           python3 -B scripts/verify-consumer.py --archive "${packages[0]}" --out work/guide
           python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
+      - name: Check both submitted PR heads in isolated folders
+        shell: bash
+        run: |
+          set -euo pipefail
+          moon update
+          python3 -B scripts/verify-proposals.py --out work/proposal-check --target js wasm-gc wasm native
+      - name: Cross-check every CSV read plan without MoonProbe and test exported modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(_build/publish/*.zip)
+          test "${#packages[@]}" -eq 1
+          python3 -B integration/csv-lab/build.py --offline --archive "${packages[0]}" --out work/csv-lab
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,6 +78,11 @@ jobs:
           path: |
             work/guide/guide.json
             work/consumers/summary.json
+            work/proposal-check/summary.json
+            work/csv-lab/census.json
+            work/csv-lab/independent.json
+            work/csv-lab/regressions.json
+            work/csv-lab/MoonProbe-CSV.html
             work/consumers/csv/*.log
             work/consumers/candidate/*.log
             work/consumers/jsonl/*.log

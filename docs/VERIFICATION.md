@@ -1,10 +1,22 @@
 # 如何复验 MoonProbe
 
-## 0.4.0 的下游检查
+## 0.4.1 的复验入口
+
+| 想核实的结论 | 在仓库根目录运行 | 看什么 |
+| --- | --- | --- |
+| 六份文档可见 | `python -B scripts/verify-portal.py --live 0.4.1` | 发布后在线读取 README 容器，忽略页面预载的脚本数据 |
+| 两份上游提案可以复现 | `moon update` 后运行 `python -B scripts/verify-proposals.py --out work/verify-pr` | 核对原始提交、测试失败原因、修复后的结果和打包文件 |
+| 每种读取计划交付了什么 | `python -B integration/csv-lab/build.py --out work/lab --export-target js wasm-gc wasm` | `census.json`、独立运行摘要和导出文件摘要 |
+
+使用 Python 3.11+、Git、Node 24 与 MoonBit RC2。设置 `MOON_HOME` 到所用 SDK。首次复验需联网，会执行固定版本的第三方开源代码。每次选择全新输出目录。完整[复验清单](../evidence/releases/0.4.1/README.md)说明测试边界。
+
+注意两个计数口径。下游搜索在确认差异后提前停止。独立枚举则包括每个例子的整段读取，合计每个版本 13,530 个计划。原版仅看最终状态发现 0 条差异，加入事件后有 2,076 个计划未交付预期记录或表头，其中 2,048 个来自同一份 14 字节输入。不能据此估计真实业务故障率。
+
+## 0.4.0 引入的下游检查
 
 按照[下游指南](../integration/downstream/README.md)使用 Python 3.11+、Git 与 MoonBit RC2。在新目录中运行 `python -B scripts/verify-downstream.py --out work/downstream-check --target js`。脚本以打包后的库为输入，对比 CSV 读取器原版与候选修复，另对 JSON Lines 执行原始测试、所有单切点和组合检查。生成的 `summary.json` 分开列出真实实现与模拟回归。运行器不会接受编译失败、超时或错误类型变化作为检出。
 
-[本版清单](../evidence/releases/0.4.0/)和[便携 CI](../.github/workflows/ecosystem.yml)覆盖本轮改动。Windows 主流程继续使用锁定的 RC1。Linux 工作流按 SHA-256 固定 RC2 SDK 和 core。SDK 校验值来自官方文件，core 校验值为下载后独立记录。
+[首版清单](../evidence/releases/0.4.0/)和[便携 CI](../.github/workflows/ecosystem.yml)覆盖本轮改动。Windows 主流程继续使用锁定的 RC1。Linux 工作流按 SHA-256 固定 RC2 SDK 和 core。SDK 校验值来自官方文件，core 校验值为下载后独立记录。
 
 ## 只想先核对证据
 

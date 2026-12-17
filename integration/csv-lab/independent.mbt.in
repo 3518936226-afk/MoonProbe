@@ -1,0 +1,69 @@
+///|
+/// Direct pull-reader check. Bit k ends a short read after byte k+1.
+/// The executable has no dependency on either MoonProbe package.
+priv struct MaskedFile {
+  bytes : Bytes
+  ends : Int32
+}
+
+///|
+impl @slice.ByteSource for MaskedFile with fn length(self) {
+  self.bytes.length().to_int64()
+}
+
+///|
+impl @slice.ByteSource for MaskedFile with fn read_at(self, position, buffer) {
+  let pos = position.to_int()
+  let mut stop = pos
+  while stop < self.bytes.length() && stop - pos < buffer.length() {
+    stop += 1
+    if (self.ends & (1 << (stop - 1))) != 0 {
+      break
+    }
+  }
+  if stop != pos {
+    buffer.copy_from(self.bytes[pos:stop])
+  }
+  stop - pos
+}
+
+///|
+fn run_fixture(id : String, data : Bytes, header : Bool, cap : Int32) -> Unit {
+  let base = @csv.Dialect::csv()
+  let dialect = if cap == 0 {
+    { ..base, has_header: header, }
+  } else {
+    { ..base, has_header: header, max_field_bytes: cap, }
+  }
+  let size = data.length()
+  for bits in 0..<(1 << (size - 1)) {
+    let outputs : Array[String] = []
+    let status = try {
+      let file : MaskedFile = { bytes: data, ends: bits, }
+      let r = @csv.SourceReader::from_source(file, dialect~, chunk_size=size)
+      if header {
+        if r.headers() is Some(cols) {
+          let columns = cols.fields().to_owned()
+          outputs.push("header/" + ToJson::to_json(columns).stringify())
+        } else {
+          outputs.push("no-header")
+        }
+      }
+      for ;; {
+        guard r.next_byte_record() is Some(next) else { break }
+        let fields = []
+        for field in next.to_array() {
+          fields.push(@base64.encode(field))
+        }
+        outputs.push("row/\{next.line()}/" + ToJson::to_json(fields).stringify())
+      }
+      "EOF"
+    } catch {
+      error => Show::to_string(error)
+    }
+    let record : Json = {
+      "case": id, "mask": bits, "status": status, "events": outputs,
+    }
+    println(record.stringify())
+  }
+}

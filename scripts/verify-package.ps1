@@ -21,7 +21,7 @@ try {
     if ($names | Where-Object { $_ -match '(^|/)(toolchain|work|\.git|\.mooncakes|cmd|scripts|integration|fixtures|evidence)/|credentials\.json|\.(exe|zip|bundle)$' }) {
       throw 'Forbidden runtime, private or development-only files in package'
     }
-    foreach ($required in @('moon.mod','LICENSE','README.mooncakes.md','engine/moon.pkg','engine/json_input.mbt','stream/moon.pkg','examples/stream/main.mbt','examples/reference/main.mbt','examples/library/main.mbt')) {
+    foreach ($required in @('moon.mod','LICENSE','README.md','stream/README.md','engine/README.md','README.mooncakes.md','engine/moon.pkg','engine/json_input.mbt','stream/moon.pkg','examples/stream/main.mbt','examples/reference/main.mbt','examples/library/main.mbt')) {
       if ($required -notin $names) { throw "Missing package file: $required" }
     }
     $names | Set-Content "$OutDir\entries.txt" -Encoding utf8

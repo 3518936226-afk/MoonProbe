@@ -23,7 +23,6 @@
 *.log
 !/.moonignore
 /integration/
-/README.md
 /docs/
 /FINAL_REVIEW.md
 /CHANGELOG.md

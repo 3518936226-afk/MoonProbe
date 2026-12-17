@@ -1,0 +1,30 @@
+{
+  "candidate": {
+    "js": {
+      "sha256": "f484c023e11ef3aa595a228de61306eb782abc06191d571ea1c4b7d51e7cd9ce",
+      "wrong": 0
+    },
+    "wasm": {
+      "sha256": "f484c023e11ef3aa595a228de61306eb782abc06191d571ea1c4b7d51e7cd9ce",
+      "wrong": 0
+    },
+    "wasm-gc": {
+      "sha256": "f484c023e11ef3aa595a228de61306eb782abc06191d571ea1c4b7d51e7cd9ce",
+      "wrong": 0
+    }
+  },
+  "csv": {
+    "js": {
+      "sha256": "a5704b9b89291c809534485d3806f83ea308224535c63500a25a808bc590d4f7",
+      "wrong": 2076
+    },
+    "wasm": {
+      "sha256": "a5704b9b89291c809534485d3806f83ea308224535c63500a25a808bc590d4f7",
+      "wrong": 2076
+    },
+    "wasm-gc": {
+      "sha256": "a5704b9b89291c809534485d3806f83ea308224535c63500a25a808bc590d4f7",
+      "wrong": 2076
+    }
+  }
+}

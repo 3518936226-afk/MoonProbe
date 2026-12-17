@@ -1,0 +1,232 @@
+{
+  "counts": {
+    "candidate": {
+      "observationsSHA256": "f484c023e11ef3aa595a228de61306eb782abc06191d571ea1c4b7d51e7cd9ce",
+      "rows": [
+        {
+          "bytes": 14,
+          "case": "quote",
+          "differentFromWhole": 0,
+          "nonempty": 8191,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 4,
+          "case": "reduced",
+          "differentFromWhole": 0,
+          "nonempty": 7,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 6,
+          "case": "two",
+          "differentFromWhole": 0,
+          "nonempty": 31,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 4,
+          "case": "header",
+          "differentFromWhole": 0,
+          "nonempty": 7,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 8,
+          "case": "arity",
+          "differentFromWhole": 0,
+          "nonempty": 127,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 6,
+          "case": "limit",
+          "differentFromWhole": 0,
+          "nonempty": 31,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 13,
+          "case": "eof",
+          "differentFromWhole": 0,
+          "nonempty": 4095,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 11,
+          "case": "embedded",
+          "differentFromWhole": 0,
+          "nonempty": 1023,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 4,
+          "case": "bytes",
+          "differentFromWhole": 0,
+          "nonempty": 7,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 2,
+          "case": "no-rows",
+          "differentFromWhole": 0,
+          "nonempty": 1,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        }
+      ],
+      "sum": {
+        "differentFromWhole": 0,
+        "nonempty": 13520,
+        "readsMissingRecords": 0,
+        "terminalDrift": 0,
+        "wrongSplit": 0,
+        "wrongWhole": 0
+      }
+    },
+    "csv": {
+      "observationsSHA256": "a5704b9b89291c809534485d3806f83ea308224535c63500a25a808bc590d4f7",
+      "rows": [
+        {
+          "bytes": 14,
+          "case": "quote",
+          "differentFromWhole": 6144,
+          "nonempty": 8191,
+          "readsMissingRecords": 2048,
+          "terminalDrift": 0,
+          "wrongSplit": 2047,
+          "wrongWhole": 1
+        },
+        {
+          "bytes": 4,
+          "case": "reduced",
+          "differentFromWhole": 6,
+          "nonempty": 7,
+          "readsMissingRecords": 2,
+          "terminalDrift": 0,
+          "wrongSplit": 1,
+          "wrongWhole": 1
+        },
+        {
+          "bytes": 6,
+          "case": "two",
+          "differentFromWhole": 30,
+          "nonempty": 31,
+          "readsMissingRecords": 8,
+          "terminalDrift": 0,
+          "wrongSplit": 7,
+          "wrongWhole": 1
+        },
+        {
+          "bytes": 4,
+          "case": "header",
+          "differentFromWhole": 0,
+          "nonempty": 7,
+          "readsMissingRecords": 8,
+          "terminalDrift": 0,
+          "wrongSplit": 7,
+          "wrongWhole": 1
+        },
+        {
+          "bytes": 8,
+          "case": "arity",
+          "differentFromWhole": 120,
+          "nonempty": 127,
+          "readsMissingRecords": 8,
+          "terminalDrift": 0,
+          "wrongSplit": 7,
+          "wrongWhole": 1
+        },
+        {
+          "bytes": 6,
+          "case": "limit",
+          "differentFromWhole": 30,
+          "nonempty": 31,
+          "readsMissingRecords": 2,
+          "terminalDrift": 0,
+          "wrongSplit": 1,
+          "wrongWhole": 1
+        },
+        {
+          "bytes": 13,
+          "case": "eof",
+          "differentFromWhole": 0,
+          "nonempty": 4095,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 11,
+          "case": "embedded",
+          "differentFromWhole": 0,
+          "nonempty": 1023,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 4,
+          "case": "bytes",
+          "differentFromWhole": 0,
+          "nonempty": 7,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        },
+        {
+          "bytes": 2,
+          "case": "no-rows",
+          "differentFromWhole": 0,
+          "nonempty": 1,
+          "readsMissingRecords": 0,
+          "terminalDrift": 0,
+          "wrongSplit": 0,
+          "wrongWhole": 0
+        }
+      ],
+      "sum": {
+        "differentFromWhole": 6330,
+        "nonempty": 13520,
+        "readsMissingRecords": 2076,
+        "terminalDrift": 0,
+        "wrongSplit": 2070,
+        "wrongWhole": 6
+      }
+    }
+  },
+  "model": "All ordered non-empty chunks, including one whole read separately per fixture",
+  "status": "PASS"
+}

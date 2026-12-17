@@ -1,0 +1,54 @@
+{
+  "csv": {
+    "baseline": 5,
+    "candidate": 7,
+    "changed": [
+      "src/csv_test.mbt",
+      "src/source_reader.mbt",
+      "src/stream.mbt"
+    ],
+    "withNewTests": {
+      "fail": 2,
+      "pass": 5
+    }
+  },
+  "jsonl": {
+    "added": 7,
+    "cliTests": 7,
+    "moduleTests": 15,
+    "packageContentSHA256": "03ca66d57114e7c85b546d05bec7114ed99fd6cf1ac28c40ed8cad5a4d15dc70",
+    "partitionTest": "PASS",
+    "registryContentSHA256": "66aad659b42ffedb76c5d721d889f7c03eb661a353d25e85c49082bfede207b8",
+    "schedules": 4095,
+    "unchangedFiles": 24
+  },
+  "runBy": "MoonProbe",
+  "sourcePins": {
+    "candidate": [
+      "3518936226-afk/mooncsv",
+      "2cafd090b13d346ef9a7210f345a1f3898278970",
+      "fdb10cf42364fc12d89d77b09bddbf91b4970903"
+    ],
+    "csv": [
+      "moonbitstack/mooncsv",
+      "6035bc2da7fdb609e077669590309bc6e6918faf",
+      "3b7856fc8e57aa06d4a09da87c1ad3a498b55e20"
+    ],
+    "jsonl": [
+      "bingchen10086/jsonl-inspector",
+      "fd9724e07c16b0fdcbe85db0fbb6acff899aad26",
+      "7ee292631ca7e8d206e9cf783c66cc06a19c250e"
+    ],
+    "jsonl_test": [
+      "3518936226-afk/jsonl-inspector",
+      "43a23564f6e81fd5934b8aa843e839594947c7b5",
+      "daff9e9030cad68a0740c3de9720c777818852c6"
+    ]
+  },
+  "status": "PASS",
+  "targets": [
+    "js",
+    "wasm-gc",
+    "wasm"
+  ]
+}
