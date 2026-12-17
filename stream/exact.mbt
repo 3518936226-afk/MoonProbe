@@ -201,7 +201,7 @@ pub fn Reference::exact_budget(
   data : Bytes,
   cuts~ : Array[Int32] = [],
 ) -> Int32? raise StreamError {
-  validate_cuts(data.length(), cuts)
+  validate_cuts(data.length(), cuts, max_bytes=DEEP_BYTES)
   if self.domain is None && !self.json_mode {
     let m = cuts.length()
     return if m <= 12 { Some((1 << m) - 1) } else { None }

@@ -1,4 +1,12 @@
 ///|
+/// Strict samples every plan twice. Quick repeats only suspected failures.
+/// Use Quick for deterministic observers, never to diagnose intermittent output.
+pub(all) enum CheckMode {
+  Strict
+  Quick
+}
+
+///|
 /// Return only stable, comparable events. Raw callback timing and partial
 /// deltas are not usually independent of the feed schedule.
 #derive(Eq)
@@ -91,9 +99,11 @@ pub fn replay(
 ///|
 /// Compare partitions against the unsplit input, stopping at the first
 /// reproducible difference. The search budget excludes control and replay.
+/// Quick samples each success once and confirms both sides of a mismatch.
 pub fn check(
   data : Bytes,
   observe : (Bytes, Array[Int32]) -> Observation,
+  mode~ : CheckMode = Strict,
   seed~ : Int32 = 20261213,
   limit~ : Int32 = 256,
   shrink~ : Int32 = 128,
@@ -101,13 +111,21 @@ pub fn check(
   pairwise~ : Bool = false,
   domain? : (Bytes) -> Bool,
 ) -> Report raise StreamError {
-  start_check(data, seed~, limit~, shrink~, json_mode~, pairwise~, domain?).run(
-    observe,
-  )
+  start_check(
+    data,
+    mode~,
+    seed~,
+    limit~,
+    shrink~,
+    json_mode~,
+    pairwise~,
+    domain?,
+  ).run(observe)
 }
 
 ///|
 priv struct Search {
+  mode : CheckMode
   data : Bytes
   seed : Int32
   shrink : Int32
@@ -125,6 +143,7 @@ priv struct Search {
 /// if supplied, decides which payloads can be tested before each request.
 pub fn start_check(
   data : Bytes,
+  mode~ : CheckMode = Strict,
   seed~ : Int32 = 20261213,
   limit~ : Int32 = 256,
   shrink~ : Int32 = 128,
@@ -132,12 +151,37 @@ pub fn start_check(
   pairwise~ : Bool = false,
   domain? : (Bytes) -> Bool,
 ) -> Step[Report] raise StreamError {
-  validate_search(data.length(), limit, shrink)
+  validate_search(data.length(), limit, shrink, SEARCH_BYTES)
   if (json_mode && !valid_json(data)) || (domain is Some(ok) && !ok(data)) {
     raise Invalid("input outside shrink domain")
   }
+  begin_search(
+    data,
+    mode~,
+    seed~,
+    limit~,
+    shrink~,
+    json_mode~,
+    pairwise~,
+    domain?,
+  )
+}
+
+///|
+/// Only the search and prefix entry points supply eligible inputs and budgets.
+fn begin_search(
+  data : Bytes,
+  mode~ : CheckMode,
+  seed~ : Int32,
+  limit~ : Int32,
+  shrink~ : Int32,
+  json_mode~ : Bool,
+  pairwise~ : Bool,
+  domain? : (Bytes) -> Bool,
+) -> Step[Report] {
   ask(data, [], baseline => {
     let search : Search = {
+      mode,
       data,
       seed,
       shrink,
@@ -148,6 +192,9 @@ pub fn start_check(
       plans: plans(data.length() - 1, seed, limit, pairwise),
       checked: 0,
       singles: 0,
+    }
+    if mode is Quick {
+      return search.probe()
     }
     ask(data, [], repeated => {
       if repeated != baseline {
@@ -167,25 +214,27 @@ fn Search::probe(self : Search) -> Step[Report] raise StreamError {
     self.singles += 1
   }
   ask(self.data, cuts, actual => {
+    if self.mode is Quick {
+      return self.compare_plan(cuts, actual)
+    }
     ask(self.data, cuts, repeated => {
       if actual != repeated {
         return self.report(cuts, None, unstable=true)
       }
-      guard difference(self.baseline, actual) is Some(signature) else {
-        return self.probe()
-      }
-      self.confirm(cuts, signature, actual)
+      self.compare_plan(cuts, actual)
     })
   })
 }
 
 ///|
-fn Search::confirm(
+fn Search::compare_plan(
   self : Search,
   bad : Array[Int32],
-  signature : Difference,
   actual : Observation,
-) -> Step[Report] {
+) -> Step[Report] raise StreamError {
+  guard difference(self.baseline, actual) is Some(signature) else {
+    return self.probe()
+  }
   ask(self.data, [], control => {
     if self.baseline != control {
       return self.report(bad, None, unstable=true)
@@ -214,7 +263,7 @@ fn Search::reduce(
   signature : Difference,
   edits : Reduction,
   accepted : (Observation, Observation),
-) -> Step[Report] {
+) -> Step[Report] raise StreamError {
   while edits.propose() is Some(next) {
     if next.cuts.is_empty() {
       continue
@@ -223,7 +272,7 @@ fn Search::reduce(
     if self.json_mode && !same && !valid_json(next.data) {
       continue
     }
-    if self.domain is Some(ok) && !ok(next.data) {
+    if !same && self.domain is Some(ok) && !ok(next.data) {
       continue
     }
     let observe = fn(control : Observation) {
@@ -240,6 +289,10 @@ fn Search::reduce(
       return observe(self.baseline)
     }
     return ask(next.data, [], control => observe(control))
+  }
+  // Quick already confirmed this exact pair when no edit was tried.
+  if self.mode is Quick && edits.visits == 0 {
+    return self.report(bad, Some(signature), edits~)
   }
   let best = edits.best
   sample_pair(best.data, best.cuts, result => {
@@ -279,7 +332,7 @@ fn Search::report(
     exhaustive: !unstable && m <= 13 && checked == (1 << m) - 1,
     pairwise,
     pairwise_complete: !unstable &&
-    (singles == m || (pairwise && checked >= pairwise_limit(data.length()))),
+    (singles == m || (pairwise && checked >= pairwise_limit_for_cuts(m))),
     original: data,
     original_cuts: bad.copy(),
     data: best.data,
@@ -304,12 +357,12 @@ fn validate_failure_size(
 ) -> Unit raise StreamError {
   // Bound the actual serialized record, including escape expansion and one
   // trailing LF. Cheap ordinary failures cannot approach the 1 MiB limit:
-  // four fields at < 40000 UTF-16 units each take < 960000 bytes escaped,
-  // leaving room for two Base64 payloads, all offsets and fixed metadata.
+  // Two 32 KiB payloads and both dense cut lists take under 490 KiB.
+  // Four fields below 20000 UTF-16 units take under 480000 escaped bytes.
   if difference is Some(d) {
-    let large = fn(x : String?) { x is Some(s) && s.length() >= 40000 }
-    if d.control.length() >= 40000 ||
-      d.observed.length() >= 40000 ||
+    let large = fn(x : String?) { x is Some(s) && s.length() >= 20000 }
+    if d.control.length() >= 20000 ||
+      d.observed.length() >= 20000 ||
       large(d.expected_item) ||
       large(d.actual_item) {
       let raw = encode().stringify()
@@ -349,9 +402,10 @@ fn validate_search(
   n : Int32,
   limit : Int32,
   shrink : Int32,
+  max_bytes : Int32,
 ) -> Unit raise StreamError {
-  if n > 4096 {
-    raise Invalid("payload exceeds 4096 bytes")
+  if n > max_bytes {
+    raise Invalid("payload exceeds \{max_bytes} bytes")
   }
   if n < 2 {
     raise Invalid("check requires two or more bytes")

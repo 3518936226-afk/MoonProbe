@@ -1,5 +1,7 @@
 # Contributing
 
+Pull requests run the JS core tests. A push to main adds Wasm, Wasm-GC, Native and the CSV and JSON Lines consumers. Changes to Windows transport also trigger the Windows harness. Use **Run workflow** on both workflows for the full release review. Ordinary contributions do not need to rewrite a previous release's hashes. Before publishing, review the archive contents and bytes for the new version in `evidence/releases/<version>/archive-files.json` and run `scripts/verify-consumer.py`. Historical evidence belongs to its tagged source tree.
+
 For a portable library change, start with `moon test engine stream --target js --deny-warn`. For changes to stream observations run `python -B scripts/verify-downstream.py --out work/check-partitions` from a clean checkout. See the [downstream tests](integration/downstream/README.md) for the RC2 setup. A small synthetic fixture, its expected records and a failing schedule are especially helpful. Feedback does not have to include a new dependency.
 
 For the Windows process harness use a fresh D-drive checkout, PowerShell 7, MinGW GCC and the versions in toolchain.lock.json. Follow README.md for setup. Configure MOONPROBE_GCC_BIN when GCC is outside the default local installation.

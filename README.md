@@ -2,7 +2,7 @@
 
 Find byte boundaries that break a streaming parser. Save the counterexample and replay it in `moon test`. The library is written in MoonBit and has no third-party runtime dependencies.
 
-[English quickstart](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/QUICKSTART.md) · [中文使用指南](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/GUIDE.md) · [stream API](https://mooncakes.io/docs/3518936226-afk/moonprobe@0.4.1/stream) · [engine API](https://mooncakes.io/docs/3518936226-afk/moonprobe@0.4.1/engine)
+[English quickstart](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/QUICKSTART.md) · [中文使用指南](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/GUIDE.md) · [stream API](https://mooncakes.io/docs/3518936226-afk/moonprobe@0.5.0/stream) · [engine API](https://mooncakes.io/docs/3518936226-afk/moonprobe@0.5.0/engine)
 
 **同样的 CSV，只改一次读取的字节数，第一行还能读到吗？** 在 [mooncsv 0.1.0](https://github.com/moonbitstack/mooncsv/tree/6035bc2da7fdb609e077669590309bc6e6918faf) 关闭表头，输入 `61 0a 62 22`。按 1 至 3 字节读取时，第一行 `a` 先返回，随后报告第二行语法错误。一次读完，第一行却消失了。[修复提案与独立测试](https://github.com/moonbitstack/mooncsv/pull/1)
 
@@ -10,10 +10,12 @@ MoonProbe 对同一份输入尝试不同的字节切法，比较已交付的事�
 
 ## 第一条分块测试
 
+默认使用 `@stream.Strict` 重复观察。对确定性解析器，在下方断言里添加 `mode=@stream.Quick`，通过的切法只跑一次，遇到差异再复查整段和分块。快速模式可能漏掉偶发行为。普通 MoonBit 搜索和回放支持 32 KiB，前缀与参考检查仍为 4 KiB。
+
 在已有 MoonBit 模块里运行
 
 ```sh
-moon add 3518936226-afk/moonprobe@0.4.1
+moon add 3518936226-afk/moonprobe@0.5.0
 ```
 
 在待测包的 `moon.pkg` 中添加以下测试导入。已有 `for "test"` 段时只需合并导入项。

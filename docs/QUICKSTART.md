@@ -4,7 +4,7 @@ A short read, a partial UTF-8 scalar or a split CRLF can change which records a 
 
 ## First test
 
-In a MoonBit module, run `moon add 3518936226-afk/moonprobe@0.4.1`. This records a module dependency. Import the stream package in the test section of the relevant `moon.pkg`.
+In a MoonBit module, run `moon add 3518936226-afk/moonprobe@0.5.0`. This records a module dependency. Import the stream package in the test section of the relevant `moon.pkg`.
 
 ~~~moonbit
 import {
@@ -47,7 +47,7 @@ The seven-byte example has six interior boundaries and 63 nonempty cut sets. A t
 3. Map expected parser rejections to stable statuses in `code`. Let harness errors propagate. An exception stops the test. Keep input and observer secrets out of thrown error text.
 4. Use `expected` for one fixture or a [reference model](../REFERENCE-EN.md) for a family of inputs. A successful partition-only check says nothing about an error common to every schedule.
 
-For exhaustive coverage use 2–14 bytes. An explicit budget too small for exhaustive mode raises before any observations. Larger samples, up to 4,096 bytes, default to 256 candidate schedules. Pairwise mode covers interactions between positions within its documented budget. See [the protocol](STREAM.md) for bounds.
+For exhaustive coverage use 2–14 bytes. An explicit budget too small for exhaustive mode raises before any observations. Larger MoonBit samples up to 32 KiB default to 256 candidate schedules. Prefix and reference searches retain the 4 KiB limit. The default `@stream.Strict` repeats every observation. `mode=@stream.Quick` checks successes once and confirms suspected failures, so use it only for deterministic decoders. Pairwise mode covers interactions between positions within its documented budget. See [the protocol](STREAM.md) for bounds.
 
 ## Save a reproducer
 

@@ -41,30 +41,39 @@ jobs:
           echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
           moon version --all
           moon -C "$MOON_HOME/lib/core" bundle --warn-list -a --all
-      - name: Run core tests and verify archived inputs
+      - name: Run core tests
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B scripts/check-evidence.py
-          for target in js wasm-gc wasm native; do
+          targets=(js)
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            targets+=(wasm-gc wasm native)
+          fi
+          for target in "${targets[@]}"; do
             moon test engine stream --target "$target" --deny-warn --frozen
           done
-      - name: Test the packaged README and the actual downstream code
+      - name: Test current CSV and JSON Lines consumers
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
           moon package --list
           packages=(_build/publish/*.zip)
           test "${#packages[@]}" -eq 1
-          python3 -B scripts/verify-consumer.py --archive "${packages[0]}" --out work/guide
           python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
+      - name: Audit release manifest and documentation
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: python3 -B scripts/verify-consumer.py --archive _build/publish/*.zip --out work/guide
       - name: Check both submitted PR heads in isolated folders
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
           moon update
           python3 -B scripts/verify-proposals.py --out work/proposal-check --target js wasm-gc wasm native
       - name: Cross-check every CSV read plan without MoonProbe and test exported modules
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
@@ -72,7 +81,7 @@ jobs:
           test "${#packages[@]}" -eq 1
           python3 -B integration/csv-lab/build.py --offline --archive "${packages[0]}" --out work/csv-lab
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         with:
           name: downstream-regressions
           path: |

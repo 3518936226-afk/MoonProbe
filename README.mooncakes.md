@@ -4,7 +4,7 @@ MoonProbe compares the same bytes under different feed schedules. A failing case
 
 ## 用现有项目跑第一条测试
 
-在模块根目录执行 `moon add 3518936226-afk/moonprobe@0.4.1`。旧版 0.3.1 仅提供 engine。向待测包的 `moon.pkg` 添加下面的测试导入。若已有 `for "test"` 段，把导入条目放进去。模块依赖会记录在 `moon.mod` 中。
+在模块根目录执行 `moon add 3518936226-afk/moonprobe@0.5.0`。旧版 0.3.1 仅提供 engine。向待测包的 `moon.pkg` 添加下面的测试导入。若已有 `for "test"` 段，把导入条目放进去。模块依赖会记录在 `moon.mod` 中。
 
 ~~~moonbit
 import {
@@ -67,7 +67,7 @@ members = ["./probe", "./consumer"]
 ~~~moonbit
 name = "example/review"
 version = "0.1.0"
-import { "3518936226-afk/moonprobe@0.4.1", }
+import { "3518936226-afk/moonprobe@0.5.0", }
 ~~~
 
 在 `consumer/moon.pkg` 中导入 stream，包类型选可执行程序。
@@ -132,7 +132,7 @@ async fn main {
 
 ## 能力和限制
 
-- [stream](stream/check.mbt) 接受 2 至 4,096 字节的输入。`check` 默认先查逐字节和单切点。`pairwise=true` 优先覆盖切点之间的组合，可能增加分块开销。`check_prefixes` 同时检查不同提前结束位置。`text_chunks` 将字节切分转换为 UTF-8 字符串片段。
+- [stream](stream/check.mbt) 普通分块检查接受 2 至 32,768 字节。前缀和参考检查上限为 4,096 字节。默认严格复查。对确定性解析器可用 `mode=@stream.Quick`，通过时只观察一次，发现差异时复查双方。`check` 默认先查逐字节和单切点。`pairwise=true` 优先覆盖切点之间的组合，可能增加分块开销。`check_prefixes` 同时检查不同提前结束位置。`text_chunks` 将字节切分转换为 UTF-8 字符串片段。
 - 报告中的 PASS 只表示已尝试的方案与整段对照一致。请另行验证整段语义。仅对稳定 FAIL 记录使用 `verify_witness`。重放使用当前调用者提供的输入域。记录含原始字节和观察值，公开前须脱敏并复验。
 - engine 提供有界 JSON Schema 子集。对重复调用先编译再验证，未知或不支持的模式应按错误处理。输入解析拒绝重复键和超过 32 层的嵌套。
 - 检查整段也可能出错的实现时，使用 [Reference](stream/reference.mbt)。例如 `let spec = @stream.Reference::new("marker/v1", expected, domain=allowed)`，其中 `expected` 从完整字节计算期望观察，`allowed` 返回该输入能否使用。用 `spec.compare(data, observe, cuts=[2])` 检查一次交付方式。把失败报告保存为 JSON 后调用 `spec.verify(saved, observe)`。格式 2 与分片记录格式 1 各自回放，不能互换。运行前可用 `spec.exact_budget(data, cuts=[2])` 预查精确缩减所需的预算。超过 4,096 个候选时返回 `None`，不会运行观察器。[完整示例](examples/reference/main.mbt)展示一个切分检查通过却漏掉末尾记录的日志读取器。

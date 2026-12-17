@@ -1,8 +1,14 @@
 name: Native core and independent verification
 on:
+  # The release harness exercises the Windows process transport and mutation suite.
   push:
     branches: [main]
-  pull_request:
+    paths:
+      - 'cmd/moonprobe/**'
+      - 'cmd/oracle/**'
+      - 'scripts/verify-process.py'
+      - 'scripts/verify-all.ps1'
+      - 'toolchain.lock.json'
   workflow_dispatch:
 permissions:
   contents: read

@@ -71,15 +71,14 @@ fn read_partition(
   allow_whole~ : Bool = false,
 ) -> Partition raise StreamError {
   let encoded = read_string(obj, data_key)
-  if encoded.length() > 5464 {
+  let max_bytes = if allow_whole { DEEP_BYTES } else { SEARCH_BYTES }
+  if encoded.length() > (max_bytes + 2) / 3 * 4 {
     raise Invalid("witness: oversized payload")
   }
   let data = @base64.decode(encoded) catch {
     _ => raise Invalid("witness: base64")
   }
-  if (!allow_whole && data.length() < 2) ||
-    data.length() > 4096 ||
-    @base64.encode(data) != encoded {
+  if (!allow_whole && data.length() < 2) || @base64.encode(data) != encoded {
     raise Invalid("witness: non-canonical or out-of-range payload")
   }
   guard @probe.field(obj, cuts_key) is Array(items) &&
@@ -90,7 +89,7 @@ fn read_partition(
     raise Invalid("invalid cut count")
   }
   let cuts = items.map(x => exact_int(x, "invalid cut"))
-  validate_cuts(data.length(), cuts)
+  validate_cuts(data.length(), cuts, max_bytes~)
   { data, cuts, }
 }
 
@@ -151,13 +150,13 @@ pub fn start_verify(
   if !reachable(a, b) {
     raise Invalid("witness: unreachable reduction")
   }
-  if domain is Some(ok) && (!ok(a.data) || !ok(b.data)) {
+  let same_bytes = a.data == b.data
+  if domain is Some(ok) && (!ok(a.data) || (!same_bytes && !ok(b.data))) {
     raise Invalid("input outside replay domain")
   }
   sample_pair(a.data, a.cuts, first => {
     guard first is Some((control, actual)) else { raise Unstable }
     let original = difference(control, actual)
-    let same_bytes = a.data == b.data
     if same_bytes && a.cuts == b.cuts {
       return finish(verdict(expected, original, original))
     }

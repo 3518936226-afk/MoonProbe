@@ -40,7 +40,7 @@ function makeRegression(spec, cuts) {
     '',
     '    moon test --target js --deny-warn',
     '',
-    'The first run needs network access to Mooncakes. The module requests MoonProbe 0.4.1 and mooncsv 0.1.0. Verify resolved versions with moon tree.',
+    'The first run needs network access to Mooncakes. The module requests MoonProbe 0.5.0 and mooncsv 0.1.0. Verify resolved versions with moon tree.',
     'This test runs the installed reader. To compare with a local fix, put this module and a compatible mooncsv checkout in the same MoonBit workspace.',
     '',
     'Input length is '+data.length+' bytes. Split offsets are ['+cuts.join(', ')+']. A whole-read comparison is also included.',
@@ -53,7 +53,7 @@ function makeRegression(spec, cuts) {
     '如需复验候选修复，请将本模块和本地 mooncsv 源码加入同一个 moon.work。失败表示安装的读取器未满足这个测试的约定。',
     '文件包含完整输入。公开前请确认数据可分享。',
     '',
-    'https://github.com/3518936226-afk/MoonProbe/tree/v0.4.1/integration/downstream',
+    'https://github.com/3518936226-afk/MoonProbe/tree/v0.5.0/integration/downstream',
     'https://github.com/moonbitstack/mooncsv/pull/1',
     'Adapter source is distributed under Apache-2.0. Input rights remain with the input owner.',
     ''

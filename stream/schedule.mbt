@@ -1,6 +1,6 @@
 ///|
 /// Minimum width for our constant-weight construction, with its population.
-/// C(15,7) covers every allowed input. All intermediate products fit Int32.
+/// C(18,9) covers every allowed input. All intermediate products fit Int32.
 fn layer(m : Int32) -> (Int32, Int32) {
   let mut width = 1
   let mut size = 1
@@ -15,10 +15,14 @@ fn layer(m : Int32) -> (Int32, Int32) {
 /// Number of nonempty plans sufficient for all two-position assignments in
 /// pairwise mode. Does not include control runs, stability repeats or shrink.
 pub fn pairwise_limit(byte_count : Int32) -> Int32 raise StreamError {
-  if byte_count < 2 || byte_count > 4096 {
-    raise Invalid("pairwise_limit requires 2..4096 bytes")
+  if byte_count < 2 || byte_count > SEARCH_BYTES {
+    raise Invalid("pairwise_limit requires 2..\{SEARCH_BYTES} bytes")
   }
-  let m = byte_count - 1
+  pairwise_limit_for_cuts(byte_count - 1)
+}
+
+///|
+fn pairwise_limit_for_cuts(m : Int32) -> Int32 {
   if m == 1 {
     1
   } else if m <= 4 {
@@ -108,9 +112,6 @@ fn plans(
   limit : Int32,
   pairwise : Bool,
 ) -> Iter[Array[Int32]] {
-  if m <= 0 || limit <= 0 {
-    return Iter::empty()
-  }
   let mut left = limit
   let mut order : Array[Int32] = []
   let mut words : Array[Int32] = []
