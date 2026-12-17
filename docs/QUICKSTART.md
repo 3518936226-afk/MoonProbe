@@ -45,9 +45,9 @@ The seven-byte example has six interior boundaries and 63 nonempty cut sets. A t
 1. Create an empty decoder for each callback. Feed each immutable `BytesView` in order and finish once. A cut can be inside a scalar.
 2. Normalize only what the decoder promises. For an event stream, include complete records and their offsets in `events`. Preserve events emitted before errors. Ignore arbitrary callback counts and clock readings.
 3. Map expected parser rejections to stable statuses in `code`. Let harness errors propagate. An exception stops the test. Keep input and observer secrets out of thrown error text.
-4. Use `expected` for one fixture or a [reference model](REFERENCE-EN.md) for a family of inputs. A successful partition-only check says nothing about an error common to every schedule.
+4. Use `expected` for one fixture or a [reference model](../REFERENCE-EN.md) for a family of inputs. A successful partition-only check says nothing about an error common to every schedule.
 
-For exhaustive coverage use 2–14 bytes. An explicit budget too small for exhaustive mode raises before any observations. Larger samples, up to 4,096 bytes, default to 256 candidate schedules. Pairwise mode covers interactions between positions within its documented budget. See [the protocol](docs/STREAM.md) for bounds.
+For exhaustive coverage use 2–14 bytes. An explicit budget too small for exhaustive mode raises before any observations. Larger samples, up to 4,096 bytes, default to 256 candidate schedules. Pairwise mode covers interactions between positions within its documented budget. See [the protocol](STREAM.md) for bounds.
 
 ## Save a reproducer
 
@@ -57,6 +57,6 @@ For a trusted local corpus save `report.to_json().stringify()`. Use `@stream.sta
 
 ## Try actual downstream code
 
-Run `python -B scripts/verify-downstream.py --out work/first-run --target js` from the MoonProbe checkout with Git, Python 3.11+ and MoonBit RC2. The [CSV adapter](integration/downstream/csv/main.mbt) compares short reads before a syntax error. The [JSON Lines test](integration/downstream/jsonl/partition_test.mbt) checks 4,095 multi- and single-cut schedules.
+Run `python -B scripts/verify-downstream.py --out work/first-run --target js` from the MoonProbe checkout with Git, Python 3.11+ and MoonBit RC2. The [CSV adapter](../integration/downstream/csv/main.mbt) compares short reads before a syntax error. The [JSON Lines test](../integration/downstream/jsonl/partition_test.mbt) checks 4,095 multi- and single-cut schedules.
 
-The [downstream guide](integration/downstream/README.md) explains isolated modules, negative controls and offline replays. Reports from this repository distinguish local runs, upstream proposals and independent adoption. To share a case, start with [a small public fixture](CONTRIBUTING.md).
+The [downstream guide](../integration/downstream/README.md) explains isolated modules, negative controls and offline replays. Reports from this repository distinguish local runs, upstream proposals and independent adoption. To share a case, start with [a small public fixture](../CONTRIBUTING.md).

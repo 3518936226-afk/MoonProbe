@@ -3,6 +3,7 @@
   "archiveEntries": 59,
   "archiveSHA256": "7e53ff84bb98bcf7edb8d7926dbc20c2e393c7404080eb0aea641034b01f5d7c",
   "asyncJS": "PASS",
+  "contentSHA256": "df39689f8a284e400029f4259b2c646577be7605459474559f880aba53aaa06d",
   "examples": 7,
   "links": [
     "stream/assert_chunks.mbt",

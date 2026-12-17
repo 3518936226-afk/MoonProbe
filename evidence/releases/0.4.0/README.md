@@ -11,7 +11,7 @@
 | JSON Lines 对照 | 原始扫描器 15 条测试通过。新增 13 字节用例覆盖所有 4,095 种非空切分。只在临时副本中模拟单独 CR 误判，多切点测试能检出，见 `simulated`。 |
 | [预览用例](https://github.com/trail-it/moonstream/issues/1) | Windows 下 RC1、RC2 分别在三后端运行。原有 116 项通过，加入问题中的测试后只有新增测试失败，本地候选通过 117 项。维护者尚需确定行为契约。 |
 
-重放方法见[下游指南](../../../integration/downstream/README.md)。记录中的 `archiveSHA256` 标识用于本次试验的具体 ZIP，`semanticSHA256` 是对按键排序的案例结果重新编码后求得的摘要。GitHub 工作流会重新打包，归档元数据可能不同。发布时应逐文件核验。所有输入为合成数据或公开源代码。
+重放方法见[下游指南](../../../integration/downstream/README.md)。记录中的 `archiveSHA256` 标识用于本次试验的具体 ZIP，`semanticSHA256` 是对按键排序的案例结果重新编码后求得的摘要。GitHub 工作流会重新打包，归档元数据可能不同。每次运行都会核对[发布路径和各文件 SHA-256](archive-files.json)。按文件名排序，将摘要表编码为无空格的 JSON 再计算 SHA-256，得到 `contentSHA256`，便于跨系统检查。所有输入为合成数据或公开源代码。
 
 ## 证据边界
 

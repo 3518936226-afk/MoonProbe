@@ -19,6 +19,24 @@ def require(ok, error):
         raise RuntimeError(error)
 
 
+def verify_release_tree(z, config):
+    match = re.search(r'(?m)^version\s*=\s*"(\d+\.\d+\.\d+)"', config)
+    require(match, 'expected a release version in moon.mod')
+    version = match[1]
+    manifest = ROOT/'evidence'/'releases'/version/'archive-files.json'
+    # A new file may be harmless, but the package needs an explicit review
+    # before a repository-only guide, test data or a local secret can ship.
+    expected = json.loads(manifest.read_bytes())
+    names = set(z.namelist())
+    require(names == set(expected), 'package paths differ from reviewed list: ' +
+            str(sorted(names.symmetric_difference(expected))))
+    for name, digest in expected.items():
+        require(hashlib.sha256(z.read(name)).hexdigest() == digest,
+                'package contents differ from reviewed source: '+name)
+    canonical = json.dumps(expected,sort_keys=True,separators=(',',':')).encode()
+    return hashlib.sha256(canonical).hexdigest()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--archive',type=Path,required=True)
@@ -38,6 +56,7 @@ def main():
             require(not path.is_absolute() and '..' not in path.parts and ':' not in name
                     and '\\' not in name, 'invalid path in archive')
         config = z.read('moon.mod').decode()
+        content_hash = verify_release_tree(z, config)
         readme = re.search(r'(?m)^readme\s*=\s*"([^"]+)"',config)[1]
         text = z.read(readme).decode().replace('\r\n','\n')
         links = re.findall(r'\]\(([^)]+)\)',text)
@@ -80,7 +99,7 @@ def main():
             'async JS consumer failed '+async_js.stderr.decode('utf8','replace')[-1000:])
     (out/'consumer/main.mbt').write_bytes(blocks[5].encode())
     report = dict(asyncJS='PASS', status='PASS', archiveSHA256=hashlib.sha256(args.archive.read_bytes()).hexdigest(),
-                  archiveBytes=args.archive.stat().st_size, archiveEntries=len(names), readme=readme,
+                  contentSHA256=content_hash, archiveBytes=args.archive.stat().st_size, archiveEntries=len(names), readme=readme,
                   links=links, examples=len(blocks), targets=results, quickstart=quickstart)
     (out/'guide.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')
     print(json.dumps(report))

@@ -4,7 +4,7 @@ This example uses a synthetic regression. The reader counts a line only when it 
 
 ## Run the example
 
-Use the unpacked MoonProbe 0.4.0 library or [add a test to an existing module](QUICKSTART.md). The registry release numbered `0.3.1` lacks the `stream` package. From the library root, run the [example](examples/reference/main.mbt) with the MoonBit SDK.
+Use the unpacked MoonProbe 0.4.0 library or [add a test to an existing module](docs/QUICKSTART.md). The registry release numbered `0.3.1` lacks the `stream` package. From the library root, run the [example](examples/reference/main.mbt) with the MoonBit SDK.
 
 ```sh
 moon run examples/reference --target wasm-gc --frozen --deny-warn

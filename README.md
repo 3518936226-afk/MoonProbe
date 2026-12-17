@@ -2,7 +2,7 @@
 
 [![Downstream checks](https://github.com/3518936226-afk/MoonProbe/actions/workflows/ecosystem.yml/badge.svg)](https://github.com/3518936226-afk/MoonProbe/actions/workflows/ecosystem.yml)
 [![Windows checks](https://github.com/3518936226-afk/MoonProbe/actions/workflows/native.yml/badge.svg)](https://github.com/3518936226-afk/MoonProbe/actions/workflows/native.yml)
-[Mooncakes](https://mooncakes.io/docs/3518936226-afk/moonprobe) · [English quickstart](QUICKSTART.md) · [真实项目复验](integration/downstream/)
+[Mooncakes](https://mooncakes.io/docs/3518936226-afk/moonprobe) · [English quickstart](docs/QUICKSTART.md) · [真实项目复验](integration/downstream/)
 
 **同样的 CSV，只改读取块大小，第一行还能读到吗？** 在 [mooncsv 0.1.0](https://github.com/moonbitstack/mooncsv/tree/6035bc2da7fdb609e077669590309bc6e6918faf) 上，四个字节 `61 0a 62 22` 就能看出差别。读取 1 至 3 字节时能先取到第一行 `a`，一次读完却直接报第二行语法错误。[修复提案与独立测试](https://github.com/moonbitstack/mooncsv/pull/1)
 

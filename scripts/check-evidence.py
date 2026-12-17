@@ -264,6 +264,41 @@ def check_benchmarks(record, pinned):
                         folder+row['name']+' ratio')
 
 
+def check_current_release():
+    folder = ROOT/'evidence/releases/0.4.0'
+    contents = read(folder/'archive-files.json')
+    guide = read(folder/'guide.json')
+    downstream = read(folder/'downstream.json')
+    canonical = json.dumps(contents, sort_keys=True, separators=(',',':')).encode()
+    require(guide['status'] == downstream['status'] == 'PASS'
+            and guide['archiveSHA256'] == downstream['archiveSHA256']
+            and guide['contentSHA256'] == sha256(canonical).hexdigest()
+            and guide['archiveEntries'] == check_files(contents, True) == 59
+            and guide['examples'] == 7 and guide['asyncJS'] == 'PASS'
+            and guide['quickstart'] == guide['targets']
+            and set(guide['targets']) == set(downstream['targets']) == {'wasm-gc','js','wasm'}
+            and set(guide['targets'].values()) == {'PASS'}, 'release package or examples')
+    run = downstream['targets']['js']
+    require(all(r == run for r in downstream['targets'].values()), 'downstream disagreement')
+    base, fixed = run['csv'], run['candidate']
+    require(base['cases'] == fixed['cases'] == 10
+            and base['fixedSizes'] == fixed['fixedSizes'] == 72
+            and base['splitFailures'] == ['quote','reduced','two','arity','limit']
+            and base['oracleFailures'] == ['quote','reduced','two','header','arity','limit']
+            and fixed['oracleFailures'] == fixed['splitFailures'] == []
+            and fixed['nonemptySchedules'] == 13520, 'CSV control or candidate results')
+    original, negative = run['jsonl'], run['simulated']
+    require(not original['simulated'] and negative['simulated']
+            and original['upstream'] == negative['upstream'] == 15
+            and original['singleCuts'] == negative['singleCuts'] == 12
+            and original['partitionResult'] == 'PASS' and original['nonemptySchedules'] == 4095
+            and negative['partitionResult'] == 'EXPECTED_DIFFERENCE'
+            and negative['reducedCuts'] == [4,5], 'JSON Lines controls')
+    return dict(contentSHA256=guide['contentSHA256'], entries=len(contents), snippets=guide['examples'],
+                targets=sorted(guide['targets']), csvSchedules=fixed['nonemptySchedules'],
+                jsonlSchedules=original['nonemptySchedules'])
+
+
 def evidence():
     manifest = read(PROOF/'sources.json')
     pinned = manifest['files']
@@ -439,6 +474,7 @@ def evidence():
     require(record('demo')==report['demo'] and report['demo']['newPartitions']==8192,'historical demo')
     return dict(status='PASS', baseline=manifest['baseline'], sources=source_count, evidence=proof_count,
                 restoredInputs=len(originals), releaseSources=release_count,
+                currentRelease=check_current_release(),
                 editableChecks=replay['editable']['total'],
                 demoBrowser=ui['browser'], demoArtifactChecked=len(sys.argv)==2,
                 distinctCases=report['distinctCases'], sseHistory=report['sseHistorical'],
