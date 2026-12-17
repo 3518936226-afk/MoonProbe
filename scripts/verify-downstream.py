@@ -234,7 +234,138 @@ def check_jsonl(work, target, simulated):
                 nonemptySchedules=1 if simulated else 4095)
 
 
-def run(args):
+def native_delivery(root, sources, reader):
+    # No project dependency in this workspace, even as a local override.
+    mods = {k: sources/k for k in ("moonknob", "moonvar")}
+    mods["mooncsv"] = sources/reader
+    workspace(root, mods, [])
+    test = EXAMPLES / "native/delivery_test.mbt"
+    shutil.copyfile(test, root/"mooncsv/src"/test.name)
+    result = subprocess.run(["moon", "test", "mooncsv/src", "--target", "js",
+                             "--frozen", "--deny-warn"], cwd=root, timeout=240,
+                            capture_output=True)
+    log = (result.stdout + result.stderr).decode("utf8")
+    (root/"native.log").write_bytes(log.encode())
+    bad = reader == "csv"
+    failures = 2 if bad else 0
+    need(result.returncode == (2 if bad else 0) and
+         f"Total tests: 4, passed: {4-failures}, failed: {failures}." in log,
+         f"{reader}: unexpected native test outcome\n{log[-1000:]}")
+    if bad:
+        for clause, field in (("first row", "a"), ("header", "h")):
+            need(any(f'whole read keeps the {clause}' in line and
+                     f"FAILED: missing {field} before BareQuote(2,2)" in line
+                     for line in log.splitlines()), f"wrong failure for {clause}")
+    return {"exit": result.returncode, "passed": 4-failures, "failed": failures}
+
+
+DELIVERY_CASES = {
+    "normal": (b"a\nb\n", "EOF", [A, row(2, b"b")]),
+    **{k: EXPECTED[k] for k in ("quote", "reduced", "header", "no-rows")},
+}
+
+
+def compare_delivery(cases, original):
+    # Score status and delivery on the exact same calls. Compilation, the
+    # separate strict reduction and replay are excluded from these timings.
+    summary = {}
+    for strategy in ("whole", "single", "bounded"):
+        calls = missed = 0
+        failures, signatures, disagreement, elapsed = [], set(), [], 0
+        for i, ((name, (data, status, events)), case) in enumerate(
+                zip(DELIVERY_CASES.items(), cases, strict=True), 1):
+            need(base64.b64decode(case["bytes"]) == data and case["header"] == (name == "header"),
+                 "unexpected fixture or dialect "+name)
+            group = case[strategy]
+            groups = group["groups"]
+            n = sum(g["n"] for g in groups)
+            budget = {"whole": 1, "single": len(data)-1, "bounded": min(8, 2**(len(data)-1))}
+            need(n == budget[strategy], strategy+" read budget "+name)
+            calls += n
+            elapsed += group["ms"]
+            if len(groups) > 1:
+                disagreement.append(i)
+            for g in groups:
+                need(g["status"] == status, name+" terminal result changed")
+                if g["events"] != events:
+                    need(not g["events"] and events, name+" unexpected delivered records")
+                    missed += g["n"]
+                    failures.append(i)
+                    signatures.add(events[0].split("/")[0]+" missing before "+status)
+            if name == "header":
+                need(len(groups) == 1, "header outcomes must agree on every plan")
+        need(failures == ([2, 3, 4] if original else []), strategy+" cases changed")
+        need(disagreement == ([2, 3] if original and strategy != "whole" else []),
+             strategy+" inconsistent chunk behavior")
+        expected_misses = {"whole": 3, "single": 15, "bounded": 13}
+        need(missed == (expected_misses[strategy] if original else 0),
+             strategy+" changed missing-read count")
+        summary[strategy] = dict(cases=len(cases), calls=calls, terminalMismatches=0, disagreement=disagreement,
+                                 affected=failures, missedReads=missed,
+                                 signatures=sorted(signatures), ms=round(elapsed, 4))
+    return summary
+
+
+def first_column(events):
+    return [base64.b64decode(json.loads(e.split("/", 2)[2])[0]).decode() for e in events]
+
+
+def delivery(out, sources):
+    original = None
+    results = {}
+    for name in ("csv", "candidate"):
+        native = native_delivery(out/("native-"+name), sources, name)
+        work = out/name
+        # Same split point as integration/csv-lab/build.py. Keep the real ByteSource.
+        main = work/"csv/main.mbt"
+        adapter, _ = main.read_text(encoding="utf8").split("///|\nfn probe(", 1)
+        template = (EXAMPLES/"delivery.mbt.in").read_text(encoding="utf8")
+        witness = ("report.to_json().stringify()" if original is None else
+                   json.dumps(json.dumps(original, separators=(",", ":"))))
+        main.write_bytes((adapter+template.replace("SAVED_WITNESS", witness)).encode())
+        observed = json.loads(moon(work, "delivery", [
+            "run", "csv", "--target", "js", "--release", "--frozen", "--deny-warn"]))
+        report, replay = observed["report"], observed["replay"]
+        expected = "FAIL" if name == "csv" else "PASS"
+        need(report["status"] == replay["status"] == expected, name+" search or replay")
+        if name == "csv":
+            original = report
+            need(base64.b64decode(report["original"]) == EXPECTED["quote"][0]
+                 and report["originalCuts"] == list(range(1, 14))
+                 and base64.b64decode(report["bytes"]) == EXPECTED["reduced"][0]
+                 and report["cuts"] == [3], "unexpected CSV reduction")
+            need(report["difference"] == dict(kind="EVENT_COUNT", event=0, control=BARE,
+                 observed=BARE, expectedItem=None, actualItem=A), "wrong missing row")
+            write_json(out/"witness.json", original)
+            print(f"quote: {len(EXPECTED['quote'][0])} bytes cuts={report['originalCuts']} -> "
+                  f"{len(EXPECTED['reduced'][0])} bytes {base64.b64decode(report['bytes']).hex(' ')} "
+                  f"cuts={report['cuts']} {report['difference']['kind']} event={report['difference']['event']}")
+        for field in ("original", "reduced"):
+            need(replay[field] == (original["difference"] if name == "csv" else None),
+                 name+" changed replay "+field)
+        cases = observed["cases"]
+        table = compare_delivery(cases, name == "csv")
+        full = cases[2]["whole"]["groups"][0]["events"]
+        need(observed["at3"] == [A] and full == ([] if name == "csv" else [A]),
+             name+" reduced read disagrees with native test")
+        print(f"{name} expected={first_column(EXPECTED['reduced'][2])} whole={first_column(full)} "
+              f"cut[3]={first_column(observed['at3'])} terminal={cases[2]['whole']['groups'][0]['status']}")
+        for method, row in table.items():
+            print(f"  {method}: calls={row['calls']} status-only=0 "
+                  f"missing={row['missedReads']} cases={row['affected']} "
+                  f"signatures={len(row['signatures'])} ms={row['ms']}")
+        results[name] = dict(native=native, replay=replay["status"], comparison=table,
+                             searchCalls=observed["searchCalls"], searchMs=observed["searchMs"],
+                             checked=report["checked"], attempts=report["attempts"],
+                             cuts=[len(report["originalCuts"]), len(report["cuts"])])
+        print(f"{name} native exit={native['exit']} passed={native['passed']}/4 "
+              f"replay={replay['status']}", flush=True)
+    pins = {key: pin for key, pin in PINS.items() if key != "jsonl"}
+    write_json(out/"delivery.json", dict(readers=results, sourcePins=pins, status="PASS",
+                                        cases=list(DELIVERY_CASES), seed=20261213))
+
+
+def run(args, *, focused=False):
     out = args.out.resolve()
     cache = args.cache.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -257,12 +388,17 @@ def run(args):
     sources.mkdir()
     install_probe(sources / "probe", archive)
     for name in PINS:
+        if focused and name == "jsonl":
+            continue
         checkout(name, sources / name, cache, args.offline)
 
     for name in ("csv", "candidate"):
         mods = {key: sources / key for key in ("probe", "moonknob", "moonvar")}
         mods["mooncsv"] = sources / name
         workspace(out / name, mods, ["csv"])
+    if focused:
+        delivery(out, sources)
+        return
     for name in ("jsonl", "simulated"):
         workspace(out / name, {"probe": sources / "probe", "scanner": sources / "jsonl"},
                   ["single", "jsonl"])
@@ -299,9 +435,14 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True, help="fresh directory for logs and workspaces")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/downstream-cache")
     parser.add_argument("--archive", type=Path, help="use an existing MoonProbe package ZIP")
+    parser.add_argument("--delivery", action="store_true",
+                        help="small CSV delivery regression and native replay (JS)")
     parser.add_argument("--offline", action="store_true", help="only read pinned Git objects from cache")
     parser.add_argument("--target", nargs="+", choices=["js", "wasm", "wasm-gc", "native"], default=["js"])
     try:
-        run(parser.parse_args())
+        args = parser.parse_args()
+        if args.delivery and args.target != ["js"]:
+            parser.error("--delivery uses the JS reader")
+        run(args, focused=args.delivery)
     except (OSError, subprocess.SubprocessError, ValueError, zipfile.BadZipFile) as exc:
         sys.exit("Downstream verification failed: " + str(exc))

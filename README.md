@@ -8,6 +8,18 @@ Find byte boundaries that break a streaming parser. Save the counterexample and 
 
 MoonProbe 对同一份输入尝试不同的字节切法，比较已交付的事件、最终值和错误。发现差异后会缩减切点。提供有效输入域后，还可以缩减字节。适用于解析器、流式 SDK、文件导入工具和协议库。
 
+## 三分钟复现一次丢行
+
+在**本轮源码根目录**运行，需 MoonBit 1.0.0 RC2、Node 24、Python 3.11+ 和 Git。首次会下载并执行四个固定提交中的 MoonBit 代码。选择新的输出目录。
+
+~~~sh
+python -B scripts/verify-downstream.py --delivery --out work/row-check
+~~~
+
+观察 `61 0a 62 22`。末行的引号错误都报在第 2 行第 2 列，整读少了已完成的行 `a`，在偏移 3 处分开读取则先收到它。命令将 14 字节缩到 4 字节，依次核对原版两项预期失败和候选版四项通过，最终退出码应为 0。可将 [delivery_test.mbt](integration/downstream/native/delivery_test.mbt) 单独复制进 mooncsv 的 `src/`，无需引入 MoonProbe。把测试里的合法首行和预期值同时从 `a` 改为 `q`，就能换一条记录验证。[结果、预期依据与接入方式](integration/downstream/README.md)
+
+已发布的 **0.5.0** 含库与下方断言示例。上述复验脚本和原生测试随本轮源码提供。
+
 ## 第一条分块测试
 
 默认使用 `@stream.Strict` 重复观察。对确定性解析器，在下方断言里添加 `mode=@stream.Quick`，通过的切法只跑一次，遇到差异再复查整段和分块。快速模式可能漏掉偶发行为。普通 MoonBit 搜索和回放支持 32 KiB，前缀与参考检查仍为 4 KiB。

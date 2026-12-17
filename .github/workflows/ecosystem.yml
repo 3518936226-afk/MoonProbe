@@ -52,14 +52,20 @@ jobs:
           for target in "${targets[@]}"; do
             moon test engine stream --target "$target" --deny-warn --frozen
           done
-      - name: Test current CSV and JSON Lines consumers
-        if: github.event_name != 'pull_request'
+      - name: Replay CSV delivery with the original and proposed readers
         shell: bash
         run: |
           set -euo pipefail
           moon package --list
           packages=(_build/publish/*.zip)
           test "${#packages[@]}" -eq 1
+          python3 -B scripts/verify-downstream.py --delivery --out work/delivery --archive "${packages[0]}"
+      - name: Test current CSV and JSON Lines consumers
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(_build/publish/*.zip)
           python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
       - name: Audit release manifest and documentation
         if: github.event_name == 'workflow_dispatch'
@@ -81,10 +87,13 @@ jobs:
           test "${#packages[@]}" -eq 1
           python3 -B integration/csv-lab/build.py --offline --archive "${packages[0]}" --out work/csv-lab
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name != 'pull_request'
+        if: always()
         with:
           name: downstream-regressions
           path: |
+            work/delivery/delivery.json
+            work/delivery/witness.json
+            work/delivery/native-*/native.log
             work/guide/guide.json
             work/consumers/summary.json
             work/proposal-check/summary.json
