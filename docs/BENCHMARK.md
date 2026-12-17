@@ -1,5 +1,18 @@
 # 性能与反例质量
 
+## 0.5.0 确定性解析器的快速检查
+
+在 Windows、MoonBit RC2、Node 24 的 JS release 构建里，每批 40 次分块断言，每次使用 2,048 个相同字节、64 个非空计划。回调遍历所有字节并返回总和。按严格、快速、快速、严格交替四轮，每种模式保留 8 个批次，包含首次运行。
+
+| 模式 | 每批回调 | 每批耗时中位数 |
+| --- | ---: | ---: |
+| 默认 Strict | 5,200 | 7.76 ms |
+| 显式 Quick | 2,600 | 4.38 ms |
+
+该成功路径的耗时中位数下降约 43.6%。两种模式都使用 0.5.0，这个对照不衡量版本间的性能变化。耗时受模型、切分和运行环境影响。对可能失稳的观察器应保留 Strict。
+
+复验时按[离线消费者说明](../README.mooncakes.md)建好模块，将 [batch.mbt.in](../evidence/releases/0.5.0/batch.mbt.in) 保存为消费者的 `main.mbt`，在消费者目录执行 `moon run . --target js --release --deny-warn`。[逐批计时与调用数](../evidence/releases/0.5.0/quick.json)
+
 ## 同一个 Unicode 预览缺陷
 
 输入取自 [stream-demo.mjs](../scripts/stream-demo.mjs)。固定 40 字节、同一旧版 fixJson 函数、领域约束、512 次编辑预算和双采样。两边都执行 MoonBit 的 JSON 合法性检查及字节删除。对照构建只关闭 [reduce.mbt](../stream/reduce.mbt) 中删除完整 JSON 成员的步骤。它是本轮消融实验，旧版 0.3.1 没有流式接口。

@@ -8,7 +8,7 @@ pub fn[T] Step::run_chunks(
   observe : (Array[BytesView]) -> Observation raise?,
 ) -> T raise {
   for step = self {
-    match step.poll() {
+    match step.take() {
       Done(value) => break value
       Observe(data, cuts, send) => {
         let parts = []
@@ -29,6 +29,7 @@ pub fn[T] Step::run_chunks(
 /// An optional expected result checks the original unsplit input, including
 /// all stable events. It is never applied to a reduced input.
 ///
+/// Quick checks deterministic successes once and confirms a difference before shrinking.
 /// The default budget is 256 split schedules. With exhaustive=true, require
 /// 2..14 bytes and test all nonempty cut sets unless a failure stops the run.
 /// An explicit insufficient budget raises Invalid before invoking the caller.
@@ -40,6 +41,7 @@ pub fn assert_chunks(
   data : Bytes,
   observe : (Array[BytesView]) -> Observation raise?,
   expected? : Observation,
+  mode~ : CheckMode = Strict,
   exhaustive~ : Bool = false,
   seed~ : Int32 = 20261213,
   limit? : Int32,
@@ -65,6 +67,7 @@ pub fn assert_chunks(
   let mut oracle = expected.map(o => { ..o, events: o.events.copy(), })
   let search = start_check(
     data,
+    mode~,
     seed~,
     limit=budget,
     shrink~,

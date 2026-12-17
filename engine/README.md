@@ -1,6 +1,6 @@
 # Check JSON contracts in MoonBit
 
-Run `moon add 3518936226-afk/moonprobe@0.4.1` and add this test-only import to `moon.pkg`.
+Run `moon add 3518936226-afk/moonprobe@0.5.0` and add this test-only import to `moon.pkg`.
 
 ```moonbit
 import {

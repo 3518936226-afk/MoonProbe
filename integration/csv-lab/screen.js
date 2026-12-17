@@ -5,7 +5,7 @@ const labels={
   split:['切点偏移','Split offsets'],none:['整段','Unsplit'],each:['逐字节','Byte by byte'],reset:['重置切点','Reset cuts'],
   lengths:['每次读取的字节数','Bytes per read'],instruction:['点数字添加或移除切点。黄色表示已选。','Toggle numbered cuts. Selected cuts are gold.'],
   search:['自动搜索与缩减','Search and reduction'],details:['查看运行记录','Inspect runs'],apply:['载入缩减反例','Load reduced case'],
-  foot:['MoonProbe 0.4.1　·　MoonBit 编译至 JavaScript','MoonProbe 0.4.1　·　MoonBit compiled to JavaScript'],
+  foot:['MoonProbe 0.5.0　·　MoonBit 编译至 JavaScript','MoonProbe 0.5.0　·　MoonBit compiled to JavaScript'],
   about:['读法与版本','Method & versions'],license:['开源许可','Licences'],bounds:['输入 2 到 64 个字节。需要保留 CRLF 或无效 UTF-8 时请用十六进制。','Enter 2–64 bytes. Use hex to preserve CRLF or invalid UTF-8.'],
   hex:['十六进制','Hex'],text:['UTF-8 文本','UTF-8 text'],header:['第一行为表头','First row is a header'],cap:['每个字段最多 3 字节','3-byte field limit'],
   private:['此文件离线计算。导出内容包含完整输入，请勿分享敏感样例。','This file runs offline. Exports contain the exact bytes. Keep private samples private.'],
@@ -359,7 +359,7 @@ $('run').onclick=()=>{
 };
 $('license').onclick=()=>showInfo(tr('license'),tr('notes'),config.notices);
 $('about').onclick=()=>showInfo(tr('about'),tr('aboutInfo'),[
-  'MoonProbe 0.4.1 · MoonBit v1.0.0-rc2+ca74ebe6d',
+  'MoonProbe 0.5.0 · MoonBit v1.0.0-rc2+ca74ebe6d',
   'mooncsv 0.1.0 · 6035bc2da7fdb609e077669590309bc6e6918faf',
   'PR #1 · 2cafd090b13d346ef9a7210f345a1f3898278970',
   'https://github.com/moonbitstack/mooncsv/pull/1',

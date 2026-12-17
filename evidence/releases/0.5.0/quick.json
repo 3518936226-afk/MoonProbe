@@ -1,0 +1,57 @@
+{
+  "target": "js",
+  "profile": "release",
+  "moon": "0.1.20261207 (454d7df 2026-12-07)",
+  "node": "v24.20.0",
+  "order": [
+    "strict",
+    "quick",
+    "quick",
+    "strict",
+    "strict",
+    "quick",
+    "quick",
+    "strict",
+    "strict",
+    "quick",
+    "quick",
+    "strict",
+    "strict",
+    "quick",
+    "quick",
+    "strict"
+  ],
+  "bytes": 2048,
+  "limit": 64,
+  "checksPerBatch": 40,
+  "callbackCounts": {
+    "strict": 5200,
+    "quick": 2600
+  },
+  "medianMs": {
+    "strict": 7.7627,
+    "quick": 4.3791
+  },
+  "samplesMs": {
+    "strict": [
+      20.4271,
+      7.8166,
+      8.5031,
+      7.4922,
+      7.4295,
+      7.3791,
+      7.7088,
+      7.8319
+    ],
+    "quick": [
+      4.8903,
+      4.7862,
+      4.4728,
+      4.2854,
+      3.9818,
+      4.9692,
+      3.9166,
+      4.0372
+    ]
+  }
+}

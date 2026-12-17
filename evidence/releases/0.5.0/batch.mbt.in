@@ -1,0 +1,33 @@
+///|
+extern "js" fn now() -> Double =
+  #| () => performance.now()
+
+///|
+fn batch(mode : @stream.CheckMode, label : String) -> Unit raise {
+  let input = Bytes::make(2048, b'x')
+  let mut calls = 0
+  let start = now()
+  for _ in 0..<40 {
+    @stream.assert_chunks(input, parts => {
+      calls += 1
+      let mut total = 0
+      for part in parts {
+        for byte in part {
+          total += byte.to_int()
+        }
+      }
+      {code: "ok", value:total.to_string(), events: []}
+    }, limit=64, mode~)
+  }
+  println("\{label} \{calls} \{now() - start}")
+}
+
+///|
+fn main {
+  for _ in 0..<4 {
+    batch(@stream.Strict, "strict")
+    batch(@stream.Quick, "quick")
+    batch(@stream.Quick, "quick")
+    batch(@stream.Strict, "strict")
+  }
+}

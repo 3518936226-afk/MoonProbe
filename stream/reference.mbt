@@ -104,7 +104,7 @@ pub fn Reference::start_compare(
   cuts~ : Array[Int32] = [],
   shrink~ : Int32 = 128,
 ) -> Step[Comparison] raise StreamError {
-  validate_cuts(data.length(), cuts)
+  validate_cuts(data.length(), cuts, max_bytes=DEEP_BYTES)
   let plan = { data, cuts: cuts.copy(), }
   if shrink < 0 || shrink > 4096 {
     raise Invalid("shrink must be 0..4096")

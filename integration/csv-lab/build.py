@@ -1,4 +1,4 @@
-"""Build the standalone dual-reader CSV lab from a MoonProbe 0.4.1 checkout."""
+"""Build the standalone dual-reader CSV lab from a MoonProbe 0.5.0 checkout."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -104,9 +104,9 @@ def configuration(project, records, driver):
                            cap=3 if name=='limit' else 0,expected=dict(status=status,events=events)))
     sdk = Path(os.environ['MOON_HOME'])
     notices = [
-        'MoonProbe CSV lab 0.4.1 · Apache-2.0',
+        'MoonProbe CSV lab 0.5.0 · Apache-2.0',
         'Offline comparison of two independently compiled CSV readers. The proposal modifies the source reader, not the upstream release. See the source links for exact revisions.',
-        'https://github.com/3518936226-afk/MoonProbe/tree/v0.4.1',
+        'https://github.com/3518936226-afk/MoonProbe/tree/v0.5.0',
         get(project/'LICENSE'),
     ]
     for name in ('csv','candidate','moonvar','moonknob'):

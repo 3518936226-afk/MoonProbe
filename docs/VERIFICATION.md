@@ -1,5 +1,13 @@
 # 如何复验 MoonProbe
 
+## 0.5.0 日常检查与发布核对
+
+日常运行 `moon test stream --target js --deny-warn`。`stream/quick_test.mbt` 覆盖快速检查、失稳、32 KiB 的缩减和回放、前缀筛选与越界拒绝。严格观察和回调隔离沿用已有回归。
+
+普通 PR 在 Linux 执行 JS 核心测试。主分支增加 Wasm-GC、Wasm、Native 和真实 CSV、JSON Lines 消费者。Windows 进程相关改动仍触发专门检查。发布时可手动运行两套完整工作流。运行 `moon package --list` 后，用 `python -B scripts/verify-consumer.py --archive _build/publish/3518936226-afk-moonprobe-0.5.0.zip --out work/guide-050` 核对当前归档清单与教程。输出目录需为新目录。
+
+以下记录属于 [v0.4.1 源码](https://github.com/3518936226-afk/MoonProbe/tree/v0.4.1) 和更早版本。请在相应标签的源码中运行 `check-evidence.py`。历史文件摘要不随新代码更新。
+
 ## 0.4.1 的复验入口
 
 | 想核实的结论 | 在仓库根目录运行 | 看什么 |

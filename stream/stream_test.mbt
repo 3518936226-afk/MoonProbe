@@ -178,7 +178,7 @@ test "reject vacuous passes, invalid budgets and excessively large inputs" {
   let clean = fn(_ : Bytes, _ : Array[Int32]) -> @stream.Observation {
     { code: "ok", value: "", events: [], }
   }
-  for bytes in [b"", b"x", Bytes::make(4097, b'x')] {
+  for bytes in [b"", b"x", Bytes::make(32769, b'x')] {
     let rejected = try {
       ignore(@stream.check(bytes, clean))
       false

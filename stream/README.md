@@ -1,6 +1,6 @@
 # Test a streaming parser
 
-Run `moon add 3518936226-afk/moonprobe@0.4.1`. Add a test-only import to your `moon.pkg`.
+Run `moon add 3518936226-afk/moonprobe@0.5.0`. Add a test-only import to your `moon.pkg`.
 
 ```moonbit
 import {
@@ -36,9 +36,10 @@ test "LF positions are absolute across feeds" {
 
 Create a new parser on each callback. Feed its borrowed byte views in order and finish once. Include records delivered before a parse error in `events`. Map an expected parser rejection to a stable `code`. Let unexpected harness exceptions propagate.
 
+- Keep the default `@stream.Strict` for repeatability checks. Set `mode=@stream.Quick` for deterministic parsers. It samples passing plans once and rechecks both sides before reporting a mismatch. A passing plan can hide intermittent behavior.
 - `expected` checks the original unsplit observation. An `ORACLE` failure can expose a result that is wrong for every schedule.
 - `FAIL` means a repeated observation changed with the split. `UNSTABLE` means a second observation under the same conditions differed.
-- `exhaustive=true` accepts 2–14 bytes. A successful seven-byte example checks 63 nonempty cut sets. Larger fixtures up to 4,096 bytes can use the default bounded search.
+- `exhaustive=true` accepts 2–14 bytes. A successful seven-byte example checks 63 nonempty cut sets. Ordinary bounded search and replay accept up to 32 KiB. Prefix and reference checks remain capped at 4 KiB.
 - For a report, use `@stream.start_check(data).run_chunks(observe)`. Saving its JSON also saves the input and observed values. Share only public fixtures.
 - The default assertion reduces cuts while retaining the original bytes. Set an admissible input domain when reducing data. A reduced witness need not be globally minimal.
 

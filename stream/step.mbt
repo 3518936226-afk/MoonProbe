@@ -34,12 +34,21 @@ fn[T] ask(
     pending = None
     accept({ ..result, events: result.events.copy(), })
   }
-  { pending: Some(Observe(data, cuts.copy(), send)), }
+  { pending: Some(Observe(data, cuts, send)), }
 }
 
 ///|
-/// Consume a step exactly once. A reused step cannot start another callback.
+/// Copy a mutable schedule only when handing it to external code.
 pub fn[T] Step::poll(self : Step[T]) -> Action[T] raise StreamError {
+  match self.take() {
+    Done(value) => Done(value)
+    Observe(data, cuts, send) => Observe(data, cuts.copy(), send)
+  }
+}
+
+///|
+/// Internal consumers only read the plan or pass it to another step.
+fn[T] Step::take(self : Step[T]) -> Action[T] raise StreamError {
   guard self.pending is Some(action) else {
     raise Invalid("step already consumed")
   }

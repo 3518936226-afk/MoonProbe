@@ -15,6 +15,12 @@
 - `FAIL` 表示稳定差异，`UNSTABLE` 表示重复结果不一致。诊断中的 `cuts` 是原始偏移，`reducedCuts` 对应缩减结果。超过 16 个偏移时只显示数目。默认仅缩减切点。若启用字节缩减，需要结合缩减后的字节重放。断言不会显示原文或事件正文，调用者抛出的错误除外。
 - 需要完整报告时用 `@stream.start_check(data).run_chunks(observe)`，回放用 `@stream.start_verify(saved).run_chunks(observe)`。对有读取位置和短读语义的源仍可使用 [原始偏移接口](../integration/downstream/csv/main.mbt)。
 
+## 如何选择检查方式
+
+`assert_chunks`、`check`、`start_check` 和前缀搜索均可设置 `mode=@stream.Quick`。默认 `@stream.Strict` 重复每次观察，适合排查不稳定状态。快速模式针对确定性解析器，通过 k 个计划时只需 k+1 次回调。发现差异后会再次观察整段与分块，结果漂移时报告 `UNSTABLE`。若尝试缩减则仍复查最终反例。已通过的切法不复查，可能漏掉间歇性变化。观察器抛出的异常继续交给调用者。
+
+普通 MoonBit 分块、搜索和格式 1 回放上限为 32 KiB，计划预算独立设置。前缀扫描会遍历每个结束位置，参考模型会探索删除候选，二者保留 4 KiB 上限。已有 Node 工具的输入限制保持不变。穷举仍限 2 至 14 字节。首次计划逐字节切分，大样本会分配更多视图。
+
 ## 给解析器维护者的约定
 
 在同一段数据上，每种切分都要新建解析器。先按切点依次 feed，最后恰好一次 finish。返回的 `Observation` 有三个字段。参见[公开类型](../stream/pkg.generated.mbti)、[最小示例](../examples/stream/main.mbt)和[实际适配](../integration/moonstream/main.mbt)。
@@ -30,7 +36,7 @@
 ## 从输入到重放
 
 - `chunks(data, cuts)` 接受严格递增的内部字节偏移，切点 k 表示前一段止于第 k 个字节。空切点代表一次整段 feed。可跨 Unicode 字符。分段物化复制只发生在调用这个辅助方法时。
-- `check(data, observe, seed~, limit~, shrink~, json_mode~, pairwise~, domain?)` 搜索首个差异并缩减。输入 2 至 4,096 字节，limit 为 1 至 8,192，默认 256。shrink 为 0 至 4,096，默认 128。空输入和单字节没有可测试的切分，拒绝计为通过。默认仅缩减切点。提供纯函数 domain 或开启 json_mode 后才允许删除原始字节。domain 为真表示样本仍在应用定义的范围内。
+- `check(data, observe, seed~, limit~, shrink~, json_mode~, pairwise~, domain?)` 搜索首个差异并缩减。输入 2 至 32,768 字节，limit 为 1 至 8,192，默认 256。shrink 为 0 至 4,096，默认 128。空输入和单字节没有可测试的切分，拒绝计为通过。默认仅缩减切点。提供纯函数 domain 或开启 json_mode 后才允许删除原始字节。domain 为真表示样本仍在应用定义的范围内。
 - `text_chunks(data,cuts)` 把分块字节按 UTF-8 解码为一一对应的文本片段，完整码点在最后一个字节到达时才出现。片段允许为空，开头和中间的 U+FEFF 均保留。遇到非法编码或截断尾部会拒绝整个输入。分析部分 UTF-8 的协议应直接用 `chunks`。
 - `check_prefixes(data,observe,seed~,limit~,shrink~,pairwise~,domain?)` 以不同字节位置作为流的结束点。每个位置独立新建实例，包含原文。按业务决定是否筛选结束点。遇到首个失败或不稳定观察就停止。`finding` 保存普通报告，不会带上后续原文字节。
 - `verify_witness(raw,observe,domain?)` 用保存的完整报告验证原始和缩小后的两组输入，适合换版本回归。
@@ -85,4 +91,4 @@ node scripts/stream-cli.mjs replay integration/decoder/buffered.mjs first.json
 | 异步宿主 | [分步核心](ASYNC.md)由宿主驱动，测试包含并发搜索、取消、队列背压和 CLI 截止时间。未测真实网络、空 feed、重复 finish 和同一流的并行写入。 |
 | 异步消费者 | [JSON Lines](../integration/jsonl/) 运行于 Wasm，[队列](../integration/frames/) 运行于 Wasm 与 JS，Web Streams 运行于 Node 24.20.0。 |
 | JSON | 不重写原始数值和转义。未宣称全 RFC、任意精度、全 JSON Schema 兼容。原有约束见[支持表](support-matrix.md)。 |
-| 发布状态 | 0.4.0 含 stream 和 engine。0.3.1 仅含 engine。实际覆盖见[发布验证](../evidence/releases/0.4.0/)。 |
+| 发布状态 | 0.5.0 含 stream 和 engine，增加快速模式。0.3.1 仅含 engine。实际覆盖见[发布验证](../evidence/releases/0.4.0/)。 |

@@ -5,9 +5,21 @@ pub(all) suberror StreamError {
 }
 
 ///|
-fn validate_cuts(n : Int32, cuts : Array[Int32]) -> Unit raise StreamError {
-  if n > 4096 {
-    raise Invalid("payload exceeds 4096 bytes")
+/// At 32767 cut positions the pairwise rank product still fits Int32.
+const SEARCH_BYTES : Int32 = 32768
+
+///|
+/// Prefix enumeration and reference deletion search can visit every subinput.
+const DEEP_BYTES : Int32 = 4096
+
+///|
+fn validate_cuts(
+  n : Int32,
+  cuts : Array[Int32],
+  max_bytes~ : Int32 = SEARCH_BYTES,
+) -> Unit raise StreamError {
+  if n > max_bytes {
+    raise Invalid("payload exceeds \{max_bytes} bytes")
   }
   let mut last = 0
   for k in cuts {

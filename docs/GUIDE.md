@@ -11,7 +11,7 @@ MoonProbe 是一个纯 MoonBit 测试库。它把同一段输入分成不同的�
 ## 把第一个分块测试放进现有项目
 
 ~~~sh
-moon add 3518936226-afk/moonprobe@0.4.1
+moon add 3518936226-afk/moonprobe@0.5.0
 ~~~
 
 在待测包的 `moon.pkg` 中导入 `"3518936226-afk/moonprobe/stream"`，放进 `for "test"` 段。把[可运行的测试](../README.mooncakes.md)放入 `partition_test.mbt` 并执行 `moon test`。回调每次获得一组借用的字节视图，应新建解析器并且仅结束一次。已有可信预期时，用 `expected` 核对原文整段处理的结果。0.3.1 仅提供 `engine`。

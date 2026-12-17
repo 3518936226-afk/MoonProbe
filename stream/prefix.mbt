@@ -50,26 +50,30 @@ fn prefix_budgets(lengths : Array[Int32], limit : Int32) -> Array[Int32] {
 pub fn check_prefixes(
   data : Bytes,
   observe : (Bytes, Array[Int32]) -> Observation,
+  mode~ : CheckMode = Strict,
   seed~ : Int32 = 20261213,
   limit~ : Int32 = 256,
   shrink~ : Int32 = 128,
   pairwise~ : Bool = false,
   domain? : (Bytes) -> Bool,
 ) -> PrefixReport raise StreamError {
-  start_prefixes(data, seed~, limit~, shrink~, pairwise~, domain?).run(observe)
+  start_prefixes(data, mode~, seed~, limit~, shrink~, pairwise~, domain?).run(
+    observe,
+  )
 }
 
 ///|
 /// Start a prefix search under one shared budget.
 pub fn start_prefixes(
   data : Bytes,
+  mode~ : CheckMode = Strict,
   seed~ : Int32 = 20261213,
   limit~ : Int32 = 256,
   shrink~ : Int32 = 128,
   pairwise~ : Bool = false,
   domain? : (Bytes) -> Bool,
 ) -> Step[PrefixReport] raise StreamError {
-  validate_search(data.length(), limit, shrink)
+  validate_search(data.length(), limit, shrink, DEEP_BYTES)
   let lengths = []
   for n = data.length(); n >= 2; n = n - 1 {
     if domain is Some(ok) && !ok(data[0:n].to_owned()) {
@@ -102,11 +106,13 @@ pub fn start_prefixes(
         finding: None,
       })
     }
-    let task = start_check(
+    let task = begin_search(
       data[0:lengths[i]].to_owned(),
+      mode~,
       seed~,
       limit=budgets[i],
       shrink~,
+      json_mode=false,
       pairwise~,
       domain?,
     )
@@ -139,7 +145,7 @@ fn[A, B] Step::chain(
   self : Step[A],
   next : (A) -> Step[B] raise StreamError,
 ) -> Step[B] raise StreamError {
-  match self.poll() {
+  match self.take() {
     Done(value) => next(value)
     Observe(data, cuts, send) => {
       let forward = fn(o : Observation) -> Step[B] raise StreamError {
