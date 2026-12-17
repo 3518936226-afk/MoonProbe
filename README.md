@@ -1,14 +1,39 @@
 # MoonProbe
 
-在同一段 JSON 上，整段调用成功，分块之后也可能悄悄丢掉事件。MoonProbe 帮助流式解析器、工具调用 SDK 和协议库维护者复现这类故障。它把原文和字节切点一起保存，比较状态码、已提交事件和最终值，再将失败缩减为可放进回归测试的输入。
+[![Downstream checks](https://github.com/3518936226-afk/MoonProbe/actions/workflows/ecosystem.yml/badge.svg)](https://github.com/3518936226-afk/MoonProbe/actions/workflows/ecosystem.yml)
+[![Windows checks](https://github.com/3518936226-afk/MoonProbe/actions/workflows/native.yml/badge.svg)](https://github.com/3518936226-afk/MoonProbe/actions/workflows/native.yml)
+[Mooncakes](https://mooncakes.io/docs/3518936226-afk/moonprobe) · [English quickstart](QUICKSTART.md) · [真实项目复验](integration/downstream/)
 
-**本地开发版**基于 [0.3.1 的公开源码](https://github.com/3518936226-afk/MoonProbe/tree/95a6278db6f183f161b6f74abe176eb7f0c18650)。本轮新增的 `stream` 包和旧引擎修复尚未发布。线上 `moon add 3518936226-afk/moonprobe@0.3.1` 仅能获得原有引擎。以下命令在本地开发源码根目录执行。
+**同样的 CSV，只改读取块大小，第一行还能读到吗？** 在 [mooncsv 0.1.0](https://github.com/moonbitstack/mooncsv/tree/6035bc2da7fdb609e077669590309bc6e6918faf) 上，四个字节 `61 0a 62 22` 就能看出差别。读取 1 至 3 字节时能先取到第一行 `a`，一次读完却直接报第二行语法错误。[修复提案与独立测试](https://github.com/moonbitstack/mooncsv/pull/1)
 
-**一分钟复现**　双击配套文件 `MoonProbe-Demo.html`，在 `a` 后取消切分，再点击「还原反例」和「在候选版回放」。页面会在本地执行五份 MoonBit 编译程序，按页加载案例，无需安装 Node、启动服务器或连接网络。[演示步骤和边界](docs/DEFENSE.md)
+MoonProbe 是一个纯 MoonBit 测试库。它把同一段输入分成不同的字节块，比较已交付事件、最终值和错误，再缩减触发差异的输入及切点。适用于解析器、流式 SDK、数据导入工具和协议库。另有有界 JSON 契约测试引擎。两个包均无第三方运行时依赖。
 
-想在终端复现时，解压配套的 MoonProbe-Node.zip，直接运行 `node demo.mjs` 或双击 Try.cmd。只需 Node.js 24.20.0。[独立命令行使用说明](scripts/capsule/README.md)可帮助接入自己的数据。
+## 把第一个分块测试放进现有项目
 
-只有库归档时请阅读 [离线消费者接入示例](README.mooncakes.md)。它不要求下载同号注册表版本。拿到完整源码后，可先用 `python -B scripts/check-evidence.py` 核对本轮证据。两种包都没有内置编译器。
+~~~sh
+moon add 3518936226-afk/moonprobe@0.4.0
+~~~
+
+在待测包的 `moon.pkg` 中导入 `"3518936226-afk/moonprobe/stream"`，放进 `for "test"` 段。把[可运行的测试](README.mooncakes.md)放入 `partition_test.mbt` 并执行 `moon test`。回调每次获得一组借用的字节视图，应新建解析器并且仅结束一次。已有可信预期时，用 `expected` 核对原文整段处理的结果。0.3.1 仅提供 `engine`。
+
+| 维护者的任务 | 从这里开始 |
+| --- | --- |
+| 在 `moon test` 中阻断差异或不稳定结果 | [JSON Lines 分块断言](integration/downstream/jsonl/partition_test.mbt) |
+| 检查文件读取、短读和语法错误前已返回的记录 | [CSV 驱动器](integration/downstream/csv/main.mbt) |
+| 测试临时预览或被截断的转义 | [MoonStream 的三字节复现](https://github.com/trail-it/moonstream/issues/1) |
+| 隔离模块依赖，保持现有库的发布文件不变 | [独立测试模块](integration/downstream/#in-your-own-repository) |
+
+在本仓库根目录运行以下命令，可用 Git、Python 3.11+ 和 MoonBit RC2 下载固定提交、核对源码并在独立工作区验证 CSV 与 JSON Lines。预期故障和模拟故障有独立判据。每次请用新的输出目录。
+
+~~~sh
+python -B scripts/verify-downstream.py --out work/first-run --target js
+~~~
+
+[首份证据](evidence/releases/0.4.0/)记录具体版本和覆盖范围。这些下游复验由本项目运行。公开问题和提案的处理进度以对应维护者的仓库为准。
+
+## 离线体验
+
+从[发行页面](https://github.com/3518936226-afk/MoonProbe/releases)获取配套文件。`MoonProbe-Demo.html` 可在浏览器中切换切点、对比候选实现和导出反例。[操作与边界](docs/DEFENSE.md)包含离线说明。终端用户可解压 `MoonProbe-Node.zip` 并用 Node.js 24.20.0 执行 `node demo.mjs`。[命令行指南](scripts/capsule/README.md)介绍如何接入自己的解码器。
 
 ## 三十秒了解一个失败
 
@@ -53,6 +78,7 @@ import {
 
 | 你的问题 | 调用 |
 |---|---|
+| 希望测试自动报错且不把输入打印到日志 | `@stream.assert_chunks(data, observe, expected~)` |
 | 只改变分片，最终事件或结果会变吗？ | `@stream.check(data, observe)` |
 | 读取提前结束，预览还一致吗？ | `@stream.check_prefixes(data, observe)` |
 | 想在较小预算内覆盖任意两个切点的组合 | `@stream.check(data, observe, pairwise=true, limit=16)` |

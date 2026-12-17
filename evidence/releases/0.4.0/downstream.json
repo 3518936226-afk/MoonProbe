@@ -1,0 +1,193 @@
+{
+  "archiveSHA256": "7e53ff84bb98bcf7edb8d7926dbc20c2e393c7404080eb0aea641034b01f5d7c",
+  "mutatedScanner": {
+    "original": "41bc3f7bb5102b03d7bb8be2f064144e322bb7656866048ea5b8f826d886744a",
+    "simulated": "c51caa66dee817a4bf2dfd2b8da2d9840a20337ce70a2184cef143919f5650b1"
+  },
+  "sourcePins": {
+    "candidate": [
+      "3518936226-afk/mooncsv",
+      "2cafd090b13d346ef9a7210f345a1f3898278970",
+      "fdb10cf42364fc12d89d77b09bddbf91b4970903"
+    ],
+    "csv": [
+      "moonbitstack/mooncsv",
+      "6035bc2da7fdb609e077669590309bc6e6918faf",
+      "3b7856fc8e57aa06d4a09da87c1ad3a498b55e20"
+    ],
+    "jsonl": [
+      "bingchen10086/jsonl-inspector",
+      "fd9724e07c16b0fdcbe85db0fbb6acff899aad26",
+      "7ee292631ca7e8d206e9cf783c66cc06a19c250e"
+    ],
+    "moonknob": [
+      "moonbitstack/moonknob",
+      "851c96a4a251e87c277efd53d4ff37109e68503b",
+      "d8b8f6c20b73202b828288a37a39820ee7d9d92d"
+    ],
+    "moonvar": [
+      "moonbitstack/moonvar",
+      "3c225648557c5281ad2982bf7d2a3c21bab86b19",
+      "8cb1a256fd8588e3e59d5f078ddb99d08dcd9b66"
+    ]
+  },
+  "status": "PASS",
+  "targets": {
+    "js": {
+      "candidate": {
+        "cases": 10,
+        "fixedSizes": 72,
+        "nonemptySchedules": 13520,
+        "oracleFailures": [],
+        "semanticSHA256": "318e712969de8e670d7d8ede5118be13bfb35273a4c072f5e4479e86c5306a5a",
+        "splitFailures": []
+      },
+      "csv": {
+        "cases": 10,
+        "fixedSizes": 72,
+        "nonemptySchedules": 5138,
+        "oracleFailures": [
+          "quote",
+          "reduced",
+          "two",
+          "header",
+          "arity",
+          "limit"
+        ],
+        "semanticSHA256": "a3e18783fc5f03e1110e7d31226b44cc8681d0043029cdb882baa0b86263996b",
+        "splitFailures": [
+          "quote",
+          "reduced",
+          "two",
+          "arity",
+          "limit"
+        ]
+      },
+      "jsonl": {
+        "nonemptySchedules": 4095,
+        "partitionResult": "PASS",
+        "reducedCuts": [],
+        "simulated": false,
+        "singleCuts": 12,
+        "unsplit": true,
+        "upstream": 15
+      },
+      "simulated": {
+        "nonemptySchedules": 1,
+        "partitionResult": "EXPECTED_DIFFERENCE",
+        "reducedCuts": [
+          4,
+          5
+        ],
+        "simulated": true,
+        "singleCuts": 12,
+        "unsplit": true,
+        "upstream": 15
+      }
+    },
+    "wasm": {
+      "candidate": {
+        "cases": 10,
+        "fixedSizes": 72,
+        "nonemptySchedules": 13520,
+        "oracleFailures": [],
+        "semanticSHA256": "318e712969de8e670d7d8ede5118be13bfb35273a4c072f5e4479e86c5306a5a",
+        "splitFailures": []
+      },
+      "csv": {
+        "cases": 10,
+        "fixedSizes": 72,
+        "nonemptySchedules": 5138,
+        "oracleFailures": [
+          "quote",
+          "reduced",
+          "two",
+          "header",
+          "arity",
+          "limit"
+        ],
+        "semanticSHA256": "a3e18783fc5f03e1110e7d31226b44cc8681d0043029cdb882baa0b86263996b",
+        "splitFailures": [
+          "quote",
+          "reduced",
+          "two",
+          "arity",
+          "limit"
+        ]
+      },
+      "jsonl": {
+        "nonemptySchedules": 4095,
+        "partitionResult": "PASS",
+        "reducedCuts": [],
+        "simulated": false,
+        "singleCuts": 12,
+        "unsplit": true,
+        "upstream": 15
+      },
+      "simulated": {
+        "nonemptySchedules": 1,
+        "partitionResult": "EXPECTED_DIFFERENCE",
+        "reducedCuts": [
+          4,
+          5
+        ],
+        "simulated": true,
+        "singleCuts": 12,
+        "unsplit": true,
+        "upstream": 15
+      }
+    },
+    "wasm-gc": {
+      "candidate": {
+        "cases": 10,
+        "fixedSizes": 72,
+        "nonemptySchedules": 13520,
+        "oracleFailures": [],
+        "semanticSHA256": "318e712969de8e670d7d8ede5118be13bfb35273a4c072f5e4479e86c5306a5a",
+        "splitFailures": []
+      },
+      "csv": {
+        "cases": 10,
+        "fixedSizes": 72,
+        "nonemptySchedules": 5138,
+        "oracleFailures": [
+          "quote",
+          "reduced",
+          "two",
+          "header",
+          "arity",
+          "limit"
+        ],
+        "semanticSHA256": "a3e18783fc5f03e1110e7d31226b44cc8681d0043029cdb882baa0b86263996b",
+        "splitFailures": [
+          "quote",
+          "reduced",
+          "two",
+          "arity",
+          "limit"
+        ]
+      },
+      "jsonl": {
+        "nonemptySchedules": 4095,
+        "partitionResult": "PASS",
+        "reducedCuts": [],
+        "simulated": false,
+        "singleCuts": 12,
+        "unsplit": true,
+        "upstream": 15
+      },
+      "simulated": {
+        "nonemptySchedules": 1,
+        "partitionResult": "EXPECTED_DIFFERENCE",
+        "reducedCuts": [
+          4,
+          5
+        ],
+        "simulated": true,
+        "singleCuts": 12,
+        "unsplit": true,
+        "upstream": 15
+      }
+    }
+  }
+}

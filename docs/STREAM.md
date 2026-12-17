@@ -2,6 +2,15 @@
 
 比较不同切分时使用本文的检查器。如果整块处理也可能出错，使用[独立参考与格式 2 的回放](REFERENCE.md)。需要等待异步输入时见[异步接口](ASYNC.md)。
 
+## 在测试中直接检查字节分块
+
+`@stream.assert_chunks(data, observe, expected~, exhaustive=true)` 可以直接写在 `test` 内。`observe` 接收 `Array[BytesView]`，每次使用一组新视图。业务拒绝应转换为稳定的 `Observation`，处理器本身的意外错误可以直接抛出。详见[JSON Lines 用例](../integration/downstream/jsonl/partition_test.mbt)。
+
+- `expected` 只核对原始输入的第一次整段观察，事件数组会在调用用户代码前复制。若不同，抛出 `ORACLE`。缩减时不复用固定的业务预期。
+- 默认最多尝试 256 次分块。`exhaustive=true` 时自动为 2 至 14 字节输入选择完整预算。显式预算不足或输入超过上限时，在观察前返回错误。整段对照、重试和缩减不计入分块数。
+- `FAIL` 表示稳定差异，`UNSTABLE` 表示重复结果不一致。诊断中的 `cuts` 是原始偏移，`reducedCuts` 对应缩减结果。超过 16 个偏移时只显示数目。默认仅缩减切点。若启用字节缩减，需要结合缩减后的字节重放。断言不会显示原文或事件正文，调用者抛出的错误除外。
+- 需要完整报告时用 `@stream.start_check(data).run_chunks(observe)`，回放用 `@stream.start_verify(saved).run_chunks(observe)`。对有读取位置和短读语义的源仍可使用 [原始偏移接口](../integration/downstream/csv/main.mbt)。
+
 ## 给解析器维护者的约定
 
 在同一段数据上，每种切分都要新建解析器。先按切点依次 feed，最后恰好一次 finish。返回的 `Observation` 有三个字段。参见[公开类型](../stream/pkg.generated.mbti)、[最小示例](../examples/stream/main.mbt)和[实际适配](../integration/moonstream/main.mbt)。
@@ -72,4 +81,4 @@ node scripts/stream-cli.mjs replay integration/decoder/buffered.mjs first.json
 | 异步宿主 | [分步核心](ASYNC.md)由宿主驱动，测试包含并发搜索、取消、队列背压和 CLI 截止时间。未测真实网络、空 feed、重复 finish 和同一流的并行写入。 |
 | 异步消费者 | [JSON Lines](../integration/jsonl/) 运行于 Wasm，[队列](../integration/frames/) 运行于 Wasm 与 JS，Web Streams 运行于 Node 24.20.0。 |
 | JSON | 不重写原始数值和转义。未宣称全 RFC、任意精度、全 JSON Schema 兼容。原有约束见[支持表](support-matrix.md)。 |
-| 发布状态 | 本地开发增量。注册表 0.3.1 不含 stream。未验证其他操作系统。 |
+| 发布状态 | 0.4.0 含 stream 和 engine。0.3.1 仅含 engine。实际覆盖见[发布验证](../evidence/releases/0.4.0/)。 |

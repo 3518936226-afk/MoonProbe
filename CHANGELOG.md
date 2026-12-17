@@ -1,6 +1,13 @@
 # 版本记录
 
-## 本地开发版 · 2026-12-13
+## 0.4.0 · 流式回归与真实消费者
+
+- 在 0.3.1 的 `engine` 之外发布 `stream`，支持字节分块、预览、反例缩减、语义参考和回放。保留旧版契约接口。更严格的校验与旧语料兼容边界见[引擎修复说明](docs/engine-fixes.md)。
+- 新增 `assert_chunks` 和 `Step::run_chunks`。可在 `moon test` 中直接使用借用的字节视图，声明独立预期，要求短输入完整覆盖。失败提示显示缩减后的偏移，省略载荷和事件正文。
+- 新增 [CSV 短读与 JSON Lines 消费者](integration/downstream/README.md)、单切点对照、模拟回归和 Linux CI。为 [mooncsv](https://github.com/moonbitstack/mooncsv/pull/1) 提交独立修复，为 [MoonStream](https://github.com/trail-it/moonstream/issues/1) 提交可运行的最小复现。
+- 发布归档仅含纯 MoonBit 库、示例、测试与说明。旧的 Windows 命令行发行版单独维护。
+
+## 2026-12-13 · 开发快照
 
 新增离线单文件演示和可选的断网浏览器复验。手动切换切点、比较历史修复和修改缩减预算均在本地完成。支持导出失败见证，并可从源码独立校验演示文件。
 

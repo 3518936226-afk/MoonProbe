@@ -1,6 +1,8 @@
 # Contributing
 
-Use a fresh D-drive checkout, PowerShell 7, MinGW GCC and the versions in toolchain.lock.json. Follow README.md for setup. Configure MOONPROBE_GCC_BIN when GCC is outside the default local installation.
+For a portable library change, start with `moon test engine stream --target js --deny-warn`. For changes to stream observations run `python -B scripts/verify-downstream.py --out work/check-partitions` from a clean checkout. See the [downstream tests](integration/downstream/README.md) for the RC2 setup. A small synthetic fixture, its expected records and a failing schedule are especially helpful. Feedback does not have to include a new dependency.
+
+For the Windows process harness use a fresh D-drive checkout, PowerShell 7, MinGW GCC and the versions in toolchain.lock.json. Follow README.md for setup. Configure MOONPROBE_GCC_BIN when GCC is outside the default local installation.
 
 Report reproducible issues using the supplied template. Include the source commit, ToolSpec (remove private data), exact command, expected/actual behavior, exit code and smallest relevant report. Do not upload credentials, access tokens or customer data. State whether the tool is a built-in fixture, this repository's real stdlib integration, or your own adapter.
 

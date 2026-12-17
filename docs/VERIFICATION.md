@@ -1,10 +1,16 @@
 # 如何复验 MoonProbe
 
+## 0.4.0 的下游检查
+
+按照[下游指南](../integration/downstream/README.md)使用 Python 3.11+、Git 与 MoonBit RC2。在新目录中运行 `python -B scripts/verify-downstream.py --out work/downstream-check --target js`。脚本以打包后的库为输入，对比 CSV 读取器原版与候选修复，另对 JSON Lines 执行原始测试、所有单切点和组合检查。生成的 `summary.json` 分开列出真实实现与模拟回归。运行器不会接受编译失败、超时或错误类型变化作为检出。
+
+[本版清单](../evidence/releases/0.4.0/)和[便携 CI](../.github/workflows/ecosystem.yml)覆盖本轮改动。Windows 主流程继续使用锁定的 RC1。Linux 工作流按 SHA-256 固定 RC2 SDK 和 core。SDK 校验值来自官方文件，core 校验值为下载后独立记录。
+
 ## 只想先核对证据
 
 在完整源码根目录执行 `python -B scripts/check-evidence.py`。不需要 Git、网络或 MoonBit。它按 LF 规范化后核对本轮源码和证据编号，验证双重重放与差分结果之间的关系。在另行导出的源码 ZIP 中还会核对 `SOURCE-SHA256.json` 中各文件的原始字节。清单只能识别意外变更和内部不一致，不能证明作者身份，不能替代重新执行。
 
-纯库归档的入口是 [README.mooncakes.md](../README.mooncakes.md)。它与完整源码 ZIP 分开，内含两个库、测试及示例。统一脚本会从已生成的库包中直接提取 README 的四段通用代码，建立单独的消费者，在三个便携目标上逐一运行，再切换到第五段 JS 专用异步入口，并查验包内相对链接。[上手验证](../evidence/december/round6/guide.json)
+纯库归档的入口是 [README.mooncakes.md](../README.mooncakes.md)。它与完整源码 ZIP 分开，内含两个库、测试及示例。统一脚本从实际包内提取两段测试接入代码、四段消费者代码和一个 JS 异步入口，逐个运行并检查包内相对链接。[旧快照](../evidence/december/round6/guide.json)有五段，新增的测试导入和测试文件由[新版脚本](../scripts/verify-consumer.py)单独验证。
 
 ## 离线交互演示
 
@@ -52,7 +58,7 @@ $python=(Get-Command python.exe).Source
 
 首次完整验证需 GitHub 上游源文件，之后使用 `-Offline` 读取 `work/stream-cache`。脚本保留每次原始日志，新结果目录不可与旧记录重名。若系统只有 MinGW，标准 `moon test --target native` 可能受异步运行时 MSVC 要求阻挡。这里借用 Moon 生成的 C 和黑盒测试驱动，只链接未修改的同步运行时子集，核对每条测试事件、清单和进程退出值。不把该结果推广到异步应用或 MSVC。
 
-[工作流](../.github/workflows/native.yml)在 main 推送、PR 或手动触发时运行上述检查并比较历史基线。恢复测试使用本地替身，不要求安装第二套 SDK。新工作流尚无远端运行记录。只有额外的旧版性能比较需要基线来源。源码 ZIP 不含 .git，保留清单时可以运行 verify-all.ps1。要跑历史对照，请检出固定提交或向 compare-engine.py 提供其独立导出目录。
+[工作流](../.github/workflows/native.yml)在 main 推送、PR 或手动触发时运行上述检查并比较历史基线。恢复测试使用本地替身，不要求安装第二套 SDK。远程状态和产物以该工作流的具体运行记录为准。只有额外的旧版性能比较需要基线来源。源码 ZIP 不含 .git，保留清单时可以运行 verify-all.ps1。要跑历史对照，请检出固定提交或向 compare-engine.py 提供其独立导出目录。
 
 ## 首次安装中断后的恢复
 
