@@ -276,6 +276,7 @@ def check_current_release():
             and guide['archiveEntries'] == check_files(contents, True) == 59
             and guide['examples'] == 7 and guide['asyncJS'] == 'PASS'
             and guide['quickstart'] == guide['targets']
+            and guide['resetOffset'] == {t: 'EXPECTED_DIFFERENCE' for t in guide['targets']}
             and set(guide['targets']) == set(downstream['targets']) == {'wasm-gc','js','wasm'}
             and set(guide['targets'].values()) == {'PASS'}, 'release package or examples')
     run = downstream['targets']['js']
@@ -458,8 +459,14 @@ def evidence():
         data = (ROOT/'scripts/defense/downloads'/(row['name']+'-witness.json')).read_bytes()
         data = data.replace(b'\r\n', b'\n')
         require(len(data)==row['bytes'] and sha256(data).hexdigest()==row['sha256'], 'download drift')
+    release_ui = read(ROOT/'evidence/releases/0.4.0/defense.json')
+    require({**release_ui, 'htmlSHA256': ui['htmlSHA256'], 'browser': ui['browser']} == ui,
+            'release demo observations, exports or layouts changed')
+    demo_version = None
     if len(sys.argv)==2:
-        require(sha256(Path(sys.argv[1]).read_bytes()).hexdigest()==ui['htmlSHA256'], 'different demo HTML')
+        versions = {ui['htmlSHA256']: 'December snapshot', release_ui['htmlSHA256']: '0.4.0'}
+        demo_version = versions.get(sha256(Path(sys.argv[1]).read_bytes()).hexdigest())
+        require(demo_version is not None, 'different demo HTML')
     else:
         require(len(sys.argv)==1, 'expected optional path to MoonProbe-Demo.html')
     kit = record('review')
@@ -477,6 +484,7 @@ def evidence():
                 currentRelease=check_current_release(),
                 editableChecks=replay['editable']['total'],
                 demoBrowser=ui['browser'], demoArtifactChecked=len(sys.argv)==2,
+                releaseBrowser=release_ui['browser'], matchedDemo=demo_version,
                 distinctCases=report['distinctCases'], sseHistory=report['sseHistorical'],
                 referenceCases=report['referenceCases'],exactFailures=report['refCertified'],
                 repairReplay=record('semantic')['replay'], ssePlans=report['ssePlans'],

@@ -12,7 +12,7 @@ import {
 } for "test"
 ~~~
 
-Save the following as `partition_test.mbt` in that package. Run `moon test --target wasm-gc`. Move the offset initialization inside the outer loop to try a real failure. Moving it back should restore the test.
+Save the following as `partition_test.mbt` in that package. Run `moon test --target wasm-gc`. To see a failure, keep the declaration in place and insert `offset = 0` immediately after `for part in parts {`. Run it again. Expect `MoonProbe FAIL EVENT` and `reducedCuts=[2]`. Remove that extra line to restore the passing test.
 
 ~~~moonbit
 ///|

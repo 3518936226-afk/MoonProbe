@@ -1,7 +1,7 @@
 {
   ".moonignore": "ab2ac0561d466e6afe4fdf33f1adc10234e8bce83b3350753e6bd0c6516f9b17",
   "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-  "README.mooncakes.md": "713426e22d2c9dcb1ade0cef4d0640d822590f92ae90c740554ed0e4e0c59159",
+  "README.mooncakes.md": "fd613ed8c3a9e1860909b6882a111a066506124fd0f24ddce279aa7c896e00e3",
   "engine/adapter_isolation_wbtest.mbt": "f0ac1eabf4f1439f3e1991d144c44d743c4944392ed77ac17714ed9cc0fb9ec5",
   "engine/adapters.mbt": "584e0698269facd1ec971a32ae9831e941fd3b55d8c1d56de77554607b4f23c5",
   "engine/contract_safety_wbtest.mbt": "262ef2426ddd2ab5a526a199cfb112d2adc31c08951c4bea1d48eda85bd9b339",

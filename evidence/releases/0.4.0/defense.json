@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "browser": "159.0.4402.55",
+  "htmlSHA256": "e70a1f99d7379f2b61a23d7d44f326842a5ba41c462a9300105857d7a37fa132",
+  "offline": true,
+  "httpRequests": 0,
+  "errors": 0,
+  "layouts": [
+    {
+      "name": "original",
+      "width": 1320,
+      "height": 854,
+      "actual": 1320
+    },
+    {
+      "name": "phone",
+      "width": 375,
+      "height": 812,
+      "actual": 375
+    },
+    {
+      "name": "candidate",
+      "width": 768,
+      "height": 960,
+      "actual": 768
+    },
+    {
+      "name": "history",
+      "width": 375,
+      "height": 812,
+      "actual": 375
+    },
+    {
+      "name": "lab-320",
+      "width": 320,
+      "height": 812,
+      "actual": 320
+    },
+    {
+      "name": "lab-375",
+      "width": 375,
+      "height": 812,
+      "actual": 375
+    },
+    {
+      "name": "lab-768",
+      "width": 768,
+      "height": 812,
+      "actual": 768
+    },
+    {
+      "name": "lab-1024",
+      "width": 1024,
+      "height": 812,
+      "actual": 1024
+    },
+    {
+      "name": "lab-1320",
+      "width": 1320,
+      "height": 812,
+      "actual": 1320
+    }
+  ],
+  "exports": [
+    {
+      "name": "moonstream",
+      "bytes": 422,
+      "sha256": "b268170213850adba2ebe1d5ac51de47f0df0031b1e30e9f1f3122baf6f31f50"
+    },
+    {
+      "name": "repair",
+      "bytes": 718,
+      "sha256": "8d61c1359a22f717fb25a9bc20c3ee3cc91d6107cce85344e2cffc36c3e47b76"
+    },
+    {
+      "name": "ab",
+      "bytes": 270,
+      "sha256": "091986ab0dbc95c0743ea8308974dded3228bd20c19707959b2b54cce8c58ad5"
+    }
+  ],
+  "cases": [
+    [
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1
+    ],
+    []
+  ],
+  "exact": [
+    "已证明最小",
+    "A | B"
+  ],
+  "limited": [
+    "未证明最小",
+    "AB | A"
+  ]
+}

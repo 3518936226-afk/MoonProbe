@@ -14,7 +14,7 @@
 
 ## 离线交互演示
 
-收到配套 HTML 后可执行 `python -B scripts/check-evidence.py 路径/MoonProbe-Demo.html`，同时校验[本轮浏览器复验记录](../evidence/december/round6/defense.json)与 HTML 原始字节。这里只检查摘要。要亲自验证，可参考[一分钟演示](DEFENSE.md)，或在已解压的 Node 试用包旁重建页面。使用新的输出路径以免覆盖已有文件。
+收到配套 HTML 后可执行 `python -B scripts/check-evidence.py 路径/MoonProbe-Demo.html`，`matchedDemo` 会显示是否匹配 [0.4.0](../evidence/releases/0.4.0/defense.json) 或[早期快照](../evidence/december/round6/defense.json)。命令会核对两次测试的切点、布局和导出记录，并对给出的 HTML 校验摘要。它不会重新启动浏览器。要亲自验证，可参考[一分钟演示](DEFENSE.md)，或在已解压的 Node 试用包旁重建页面。使用新的输出路径以免覆盖已有文件。
 
 ~~~powershell
 python -B scripts/build-defense.py --capsule work/MoonProbe-Node --out work/new-demo.html

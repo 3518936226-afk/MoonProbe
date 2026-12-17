@@ -1,9 +1,9 @@
 {
-  "archiveBytes": 88741,
+  "archiveBytes": 88790,
   "archiveEntries": 59,
-  "archiveSHA256": "7e53ff84bb98bcf7edb8d7926dbc20c2e393c7404080eb0aea641034b01f5d7c",
+  "archiveSHA256": "4d77cfab1d60e774c5d44f6d83557d932f00d1e6b59841039c70c08d16e4dd3d",
   "asyncJS": "PASS",
-  "contentSHA256": "df39689f8a284e400029f4259b2c646577be7605459474559f880aba53aaa06d",
+  "contentSHA256": "66aad659b42ffedb76c5d721d889f7c03eb661a353d25e85c49082bfede207b8",
   "examples": 7,
   "links": [
     "stream/assert_chunks.mbt",
@@ -22,6 +22,11 @@
     "wasm-gc": "PASS"
   },
   "readme": "README.mooncakes.md",
+  "resetOffset": {
+    "js": "EXPECTED_DIFFERENCE",
+    "wasm": "EXPECTED_DIFFERENCE",
+    "wasm-gc": "EXPECTED_DIFFERENCE"
+  },
   "status": "PASS",
   "targets": {
     "js": "PASS",

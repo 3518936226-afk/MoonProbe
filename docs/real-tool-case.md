@@ -42,4 +42,4 @@ CreateProcessW 直接运行可执行文件，不使用 shell 或 PATH 搜索。�
 
 这是可信本地工具的进程管理，不是沙箱；子工具继承运行用户权限和环境，仍可能访问网络、凭据或自行写文件。本案例使用 -I -B 运行纯标准库脚本，无网络、无账户，也不生成 Python 字节码；验证脚本的可配置临时路径均在 D 盘。
 
-传输故障测试位于 fixtures/process_fixture.py，明确属于人工夹具，与上述真实解析器案例分开记录。公开仓库、远端 CI、独立开发者试用、真人录屏及真实用户缺陷仍未完成。
+传输故障测试位于 fixtures/process_fixture.py，明确属于人工夹具，与上述真实解析器案例分开记录。[Windows CI](https://github.com/3518936226-afk/MoonProbe/actions/workflows/native.yml)运行此检查。这里证明的是标准库配置与承诺之间的差异，不代表独立用户报告。

@@ -5,7 +5,7 @@
 ## 看懂结果
 
 1. [MoonStream 固定版本](https://github.com/trail-it/moonstream/tree/16926f17d9ca20920cde2ffbb94e3f97da7c00de/core)读取完整字符串的 256 种方式都通过。允许提前结束后，工具找到了相同前缀的预览差异。原始消费者输出 FAIL 表示成功复现。
-2. 候选副本在解出完整字符后记录其字节结束位置，在块末、闭引号时使用同一刷新逻辑。它实际回放旧记录并检查所有前缀。这个修改仅在本地试验，未获上游确认。两份消费者均由 MoonBit 编译，位于 compiled。复验方法见配套源码中的 integration/preview/README.md。[公开仓库](https://github.com/3518936226-afk/MoonProbe)上的旧版不含本次增量。
+2. 候选副本在解出完整字符后记录其字节结束位置，在块末、闭引号时使用同一刷新逻辑。它实际回放旧记录并检查所有前缀。候选修改尚未获上游确认。[上游讨论](https://github.com/trail-it/moonstream/issues/1)说明了需要明确的行为。两份消费者均由 MoonBit 编译，位于 compiled。[复验方法](https://github.com/3518936226-afk/MoonProbe/tree/v0.4.0/integration/preview)对应本次发行版。
 3. [Node.js #67561](https://github.com/nodejs/node/issues/67561) 使用本机的 TextDecoder 运行。其他版本可能已经不再复现，程序会报告实际结果。对照解码器仅移除整个流最开头的一个 BOM，保留后续同码点。
 4. 同一笔金额还会经过 Node.js 的 Web Streams API。`web-reader.mjs` 按计划向 `ReadableStream` 逐块交付字节，通过 `TextDecoderStream` 异步取回文本，再与整段解码对照。受影响版本中，前两个字节 `E2 82` 单独到达，随后交付 `AC EF BB BF` 时，解码器可能把欧元符号后的 U+FEFF 当作开头签名丢弃。同步和异步示例展示的是同一种解码问题。
 

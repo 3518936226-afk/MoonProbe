@@ -75,6 +75,19 @@ def main():
     tests.mkdir()
     (tests/'moon.pkg').write_bytes(blocks[0].encode())
     (tests/'partition_test.mbt').write_bytes(blocks[1].encode())
+    english = (ROOT/'docs/QUICKSTART.md').read_text(encoding='utf8')
+    require(re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',english) == blocks[:2],
+            'English quickstart must use the tested examples')
+    # Exercise the intentional regression in the instructions as well. Moving
+    # the declaration would put offset out of scope, making this a compile error.
+    anchor = '      for part in parts {\n'
+    require(blocks[1].count(anchor) == 1, 'expected one chunk loop in quickstart')
+    broken_test = blocks[1].replace(anchor,anchor+'        offset = 0\n')
+    negative = out/'consumer'/'reset_offset'
+    negative.mkdir()
+    (negative/'moon.pkg').write_bytes(blocks[0].encode())
+    (negative/'partition_test.mbt').write_bytes(broken_test.encode())
+    reset = {}
     results = {}
     quickstart = {}
     for target in ('js','wasm-gc','wasm'):
@@ -85,6 +98,16 @@ def main():
         require(tested.returncode == 0 and b'Total tests: 1, passed: 1, failed: 0.' in detail,
                 target+' partition test failed\n'+detail.decode('utf8','replace')[-1200:])
         quickstart[target] = 'PASS'
+        broken = subprocess.run(['moon','test','consumer/reset_offset','--target',target,'--deny-warn'],
+                                cwd=out,capture_output=True,timeout=100)
+        detail = broken.stdout + broken.stderr
+        (out/('reset-'+target+'.log')).write_bytes(detail)
+        require(broken.returncode != 0 and b'Total tests: 1, passed: 0, failed: 1.' in detail
+                and b'MoonProbe FAIL EVENT event=0 bytes=7' in detail
+                and b'reducedBytes=7 reducedCuts=[2]' in detail,
+                target+' offset reset must reproduce a specific event mismatch, not a compiler error\n'
+                +detail.decode('utf8','replace')[-1200:])
+        reset[target] = 'EXPECTED_DIFFERENCE'
         cmd = ['moon','run','consumer','--target',target,'--deny-warn']
         result = subprocess.run(cmd,cwd=out,capture_output=True,timeout=100)
         (out/(target+'.log')).write_bytes(result.stdout+result.stderr)
@@ -100,7 +123,7 @@ def main():
     (out/'consumer/main.mbt').write_bytes(blocks[5].encode())
     report = dict(asyncJS='PASS', status='PASS', archiveSHA256=hashlib.sha256(args.archive.read_bytes()).hexdigest(),
                   contentSHA256=content_hash, archiveBytes=args.archive.stat().st_size, archiveEntries=len(names), readme=readme,
-                  links=links, examples=len(blocks), targets=results, quickstart=quickstart)
+                  links=links, examples=len(blocks), targets=results, quickstart=quickstart, resetOffset=reset)
     (out/'guide.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')
     print(json.dumps(report))
 

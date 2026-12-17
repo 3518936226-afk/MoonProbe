@@ -12,7 +12,7 @@ import {
 } for "test"
 ~~~
 
-把下面的代码放进同一个包的 `partition_test.mbt`，运行 `moon test --target wasm-gc`。这条测试检查换行符的绝对字节位置。故意把 `let mut offset = 0` 移到每个分块的循环体内，就能看到重置位置导致的失败。
+把下面的代码放进同一个包的 `partition_test.mbt`，运行 `moon test --target wasm-gc`。这条测试检查换行符的绝对字节位置。想试一次失败，请保留 `let mut offset = 0` 声明，在 `for part in parts {` 下一行插入 `offset = 0`。再次运行时，预期看到 `MoonProbe FAIL EVENT` 和 `reducedCuts=[2]`。去掉插入的那一行，测试应恢复通过。
 
 ~~~moonbit
 ///|
