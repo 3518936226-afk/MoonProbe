@@ -4,7 +4,7 @@ A short read, a partial UTF-8 scalar or a split CRLF can change which records a 
 
 ## First test
 
-In a MoonBit module, run `moon add 3518936226-afk/moonprobe@0.4.0`. This records a module dependency. Import the stream package in the test section of the relevant `moon.pkg`.
+In a MoonBit module, run `moon add 3518936226-afk/moonprobe@0.4.1`. This records a module dependency. Import the stream package in the test section of the relevant `moon.pkg`.
 
 ~~~moonbit
 import {
@@ -58,5 +58,7 @@ For a trusted local corpus save `report.to_json().stringify()`. Use `@stream.sta
 ## Try actual downstream code
 
 Run `python -B scripts/verify-downstream.py --out work/first-run --target js` from the MoonProbe checkout with Git, Python 3.11+ and MoonBit RC2. The [CSV adapter](../integration/downstream/csv/main.mbt) compares short reads before a syntax error. The [JSON Lines test](../integration/downstream/jsonl/partition_test.mbt) checks 4,095 multi- and single-cut schedules.
+
+For a ready-to-run regression, open the [offline CSV lab](../integration/csv-lab/README.md), choose a byte boundary and export the test module. The ZIP includes the bytes. Use public examples when reporting a problem.
 
 The [downstream guide](../integration/downstream/README.md) explains isolated modules, negative controls and offline replays. Reports from this repository distinguish local runs, upstream proposals and independent adoption. To share a case, start with [a small public fixture](../CONTRIBUTING.md).

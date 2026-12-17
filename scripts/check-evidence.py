@@ -264,16 +264,90 @@ def check_benchmarks(record, pinned):
                         folder+row['name']+' ratio')
 
 
+def check_040(folder, contents):
+    previous = folder.parent/'0.4.0'
+    earlier = read(previous/'archive-files.json')
+    added = {'README.md', 'engine/README.md', 'stream/README.md',
+             'examples/stream/README.md', 'examples/reference/README.md', 'examples/library/README.md'}
+    require(set(contents) == set(earlier) | added and
+            {k for k in earlier if contents[k] != earlier[k]} ==
+            {'.moonignore','moon.mod','README.mooncakes.md'}, 'unexpected library change in doc patch')
+    old_inputs = read(previous/'sources.json')['files']
+    preserved = read(folder/'previous-inputs.json')
+    require(preserved['commit']=='7fc8cac68ceccacd92c1dbdfd8470342a4eebf0e'
+            and set(preserved['files']) <= set(old_inputs) | set(earlier), 'previous source mapping')
+    check_files(old_inputs,True,preserved['files'])
+    check_files(earlier,True,preserved['files'])
+    public = read(folder/'registry-0.4.0.json')
+    guide = read(previous/'guide.json')
+    require(public['sameArchive'] and public['coldCache'] and not public['workspaceOverrides']
+            and public['checksum']==guide['archiveSHA256']
+            and public['contentSHA256']==guide['contentSHA256'] and public['files']==59
+            and set(public['tutorial'])=={'js','wasm','wasm-gc'}
+            and all(item['green'] and item['recovered'] and item['detected']=='FAIL EVENT'
+                    and item['reducedCuts']==[2] for item in public['tutorial'].values()),
+            'public 0.4.0 consumer')
+
+
+def check_lab(folder):
+    proposal = read(folder/'proposals.json')
+    csv, reader = proposal['csv'], proposal['jsonl']
+    require(proposal['runBy']=='MoonProbe' and proposal['status']=='PASS'
+            and csv['baseline']==5 and csv['withNewTests']=={'pass':5,'fail':2} and csv['candidate']==7
+            and reader['moduleTests']==15 and reader['cliTests']==7 and reader['schedules']==4095
+            and reader['partitionTest']=='PASS' and reader['unchangedFiles']==24
+            and reader['registryContentSHA256']==read(folder/'registry-0.4.0.json')['contentSHA256'],
+            'isolated PR validation')
+    census = read(folder/'census.json')
+    direct = read(folder/'independent.json')
+    require(census['status']=='PASS' and set(census['counts'])==set(direct)=={'csv','candidate'},
+            'reader pair')
+    for name, result in census['counts'].items():
+        totals, cases = result['sum'], result['rows']
+        require(len({r['case'] for r in cases})==len(cases)==10 and
+                all(r['nonempty']==(1<<(r['bytes']-1))-1 and
+                    r['readsMissingRecords']==r['wrongWhole']+r['wrongSplit'] and
+                    r['terminalDrift']==0 for r in cases) and
+                all(v==sum(r[k] for r in cases) for k,v in totals.items()),'enumeration totals')
+        require(totals['nonempty']==13520 and totals['terminalDrift']==0
+                and totals['readsMissingRecords']==(2076 if name=='csv' else 0)
+                and set(direct[name])=={'js','wasm-gc','wasm'}
+                and all(run['sha256']==result['observationsSHA256']
+                        and run['wrong']==totals['readsMissingRecords'] for run in direct[name].values()),
+                'independent enumeration '+name)
+    ui, exports = read(folder/'lab-browser.json'), read(folder/'regressions.json')
+    files = {f['name']:f['sha256'] for f in ui['exports']}
+    cases = exports['versions']
+    require(ui['status']==exports['status']=='PASS' and ui['offline']
+            and ui['errors']==ui['httpRequests']==0 and len(ui['stats'])==10
+            and len(ui['layouts'])==17 and all(l['w']==l['actual'] and not l['elements'] for l in ui['layouts'])
+            and exports['archives']['reduced']==files['reduced.zip']
+            and exports['archives']['custom']==files['custom-input.zip']
+            and set(cases['csv'])==set(cases['candidate'])==set(exports['archives'])
+            and len(exports['archives'])==11 and set(cases['candidate'].values())=={'PASS'}
+            and set(exports['targets'])=={'js','wasm','wasm-gc'}
+            and sum(v=='EXPECTED_DIFFERENCE' for v in cases['csv'].values())==6,
+            'browser or regression modules')
+    return dict(plansPerReader=13530, missingBefore=2076, missingAfter=0,
+                standaloneZips=len(exports['archives']),layouts=len(ui['layouts']))
+
+
 def check_current_release():
-    folder = ROOT/'evidence/releases/0.4.0'
+    folder = ROOT/'evidence/releases/0.4.1'
     contents = read(folder/'archive-files.json')
+    check_040(folder,contents)
     guide = read(folder/'guide.json')
     downstream = read(folder/'downstream.json')
     canonical = json.dumps(contents, sort_keys=True, separators=(',',':')).encode()
     require(guide['status'] == downstream['status'] == 'PASS'
             and guide['archiveSHA256'] == downstream['archiveSHA256']
             and guide['contentSHA256'] == sha256(canonical).hexdigest()
-            and guide['archiveEntries'] == check_files(contents, True) == 59
+            and guide['archiveEntries'] == check_files(contents, True) == 65
+            and guide['readme'] == 'README.md'
+            and {('README.md' if f=='module' else f+'/README.md'):d['contentSHA256']
+                 for f,d in guide['documentation'].items()} ==
+                {k:v for k,v in contents.items() if k.endswith('README.md')}
+            and guide['contract'] == guide['targets']
             and guide['examples'] == 7 and guide['asyncJS'] == 'PASS'
             and guide['quickstart'] == guide['targets']
             and guide['resetOffset'] == {t: 'EXPECTED_DIFFERENCE' for t in guide['targets']}
@@ -295,7 +369,8 @@ def check_current_release():
             and original['partitionResult'] == 'PASS' and original['nonemptySchedules'] == 4095
             and negative['partitionResult'] == 'EXPECTED_DIFFERENCE'
             and negative['reducedCuts'] == [4,5], 'JSON Lines controls')
-    return dict(contentSHA256=guide['contentSHA256'], entries=len(contents), snippets=guide['examples'],
+    return dict(contentSHA256=guide['contentSHA256'], entries=len(contents), portableDocs=len(guide['documentation']),
+                guideSnippets=guide['examples'], engineSnippets=2, csvLab=check_lab(folder),
                 targets=sorted(guide['targets']), csvSchedules=fixed['nonemptySchedules'],
                 jsonlSchedules=original['nonemptySchedules'])
 
@@ -314,7 +389,7 @@ def evidence():
     originals = archived['files']
     require(set(originals) <= set(pinned), 'untracked historical input')
     source_count = check_files(pinned, True, originals)
-    package = read(ROOT/'evidence/releases/0.4.0/sources.json')
+    package = read(ROOT/'evidence/releases/0.4.1/sources.json')
     require(set(originals) <= set(package['files']) and
             {'stream/assert_chunks.mbt','stream/assert_chunks_test.mbt'} <= set(package['files']),
             'missing current release inputs')
@@ -464,7 +539,7 @@ def evidence():
             'release demo observations, exports or layouts changed')
     demo_version = None
     if len(sys.argv)==2:
-        versions = {ui['htmlSHA256']: 'December snapshot', release_ui['htmlSHA256']: '0.4.0'}
+        versions = {ui['htmlSHA256']: 'December snapshot', release_ui['htmlSHA256']: '0.4.0 / 0.4.1'}
         demo_version = versions.get(sha256(Path(sys.argv[1]).read_bytes()).hexdigest())
         require(demo_version is not None, 'different demo HTML')
     else:

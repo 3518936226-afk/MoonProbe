@@ -1,10 +1,10 @@
 # MoonProbe · 流式回归测试与 JSON 契约测试
 
-MoonProbe compares the same bytes under different feed schedules. A failing case can be reduced, saved and replayed in a MoonBit test. Version 0.4.0 includes [stream](stream/assert_chunks.mbt) and [engine](engine/pkg.generated.mbti). The library has no third-party runtime dependencies.
+MoonProbe compares the same bytes under different feed schedules. A failing case can be reduced, saved and replayed in a MoonBit test. Version 0.4.1 includes [stream](stream/assert_chunks.mbt) and [engine](engine/pkg.generated.mbti). The library has no third-party runtime dependencies.
 
 ## 用现有项目跑第一条测试
 
-在模块根目录执行 `moon add 3518936226-afk/moonprobe@0.4.0`。旧版 0.3.1 仅提供 engine。向待测包的 `moon.pkg` 添加下面的测试导入。若已有 `for "test"` 段，把导入条目放进去。模块依赖会记录在 `moon.mod` 中。
+在模块根目录执行 `moon add 3518936226-afk/moonprobe@0.4.1`。旧版 0.3.1 仅提供 engine。向待测包的 `moon.pkg` 添加下面的测试导入。若已有 `for "test"` 段，把导入条目放进去。模块依赖会记录在 `moon.mod` 中。
 
 ~~~moonbit
 import {
@@ -67,7 +67,7 @@ members = ["./probe", "./consumer"]
 ~~~moonbit
 name = "example/review"
 version = "0.1.0"
-import { "3518936226-afk/moonprobe@0.4.0", }
+import { "3518936226-afk/moonprobe@0.4.1", }
 ~~~
 
 在 `consumer/moon.pkg` 中导入 stream，包类型选可执行程序。

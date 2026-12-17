@@ -63,8 +63,8 @@ def git(repo, *args, check=True):
     )
 
 
-def checkout(name, destination, cache, offline):
-    remote, commit, tree = PINS[name]
+def pinned_archive(name, pin, cache, offline):
+    remote, commit, tree = pin
     mirror = cache / (name + ".git")
     if not mirror.is_dir():
         need(not offline, f"offline cache missing {name}")
@@ -80,7 +80,11 @@ def checkout(name, destination, cache, offline):
         need(result.returncode == 0, f"could not fetch {remote} at {commit}")
     actual = git(mirror, "rev-parse", commit + "^{tree}").stdout.decode().strip()
     need(actual == tree, "unexpected upstream tree " + name)
-    raw = git(mirror, "archive", "--format=zip", commit).stdout
+    return git(mirror, "archive", "--format=zip", commit).stdout
+
+
+def checkout(name, destination, cache, offline):
+    raw = pinned_archive(name, PINS[name], cache, offline)
     destination.mkdir()
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         for entry in archive.infolist():
@@ -104,7 +108,8 @@ def checkout(name, destination, cache, offline):
 
 
 def install_probe(folder, archive):
-    names = ["moon.mod", "LICENSE", "README.mooncakes.md"]
+    names = ["moon.mod", "LICENSE", "README.md", "README.mooncakes.md",
+             "stream/README.md", "engine/README.md"]
     for pkg in ("stream", "engine"):
         names.extend(f.relative_to(ROOT).as_posix() for f in (ROOT / pkg).iterdir()
                      if f.suffix in {".mbt", ".pkg"})

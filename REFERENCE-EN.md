@@ -4,7 +4,7 @@ This example uses a synthetic regression. The reader counts a line only when it 
 
 ## Run the example
 
-Use the unpacked MoonProbe 0.4.0 library or [add a test to an existing module](docs/QUICKSTART.md). The registry release numbered `0.3.1` lacks the `stream` package. From the library root, run the [example](examples/reference/main.mbt) with the MoonBit SDK.
+Use the unpacked MoonProbe 0.4.1 library or [add a test to an existing module](docs/QUICKSTART.md). The registry release numbered `0.3.1` lacks the `stream` package. From the library root, run the [example](examples/reference/main.mbt) with the MoonBit SDK.
 
 ```sh
 moon run examples/reference --target wasm-gc --frozen --deny-warn
@@ -39,7 +39,7 @@ Create `consumer/moon.mod`. The workspace resolves the dependency locally.
 ```moonbit
 name = "example/review"
 version = "0.1.0"
-import { "3518936226-afk/moonprobe@0.4.0", }
+import { "3518936226-afk/moonprobe@0.4.1", }
 ```
 
 From the directory containing `moon.work`, run the consumer.

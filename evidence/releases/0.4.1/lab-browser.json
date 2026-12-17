@@ -1,0 +1,218 @@
+{
+  "browser": "159.0.4402.55",
+  "errors": 0,
+  "exports": [
+    {
+      "bytes": 16448,
+      "name": "reduced.zip",
+      "sha256": "5875b699d81384e13e3f56517f20f484cb612054139ba3e1b0e637a3c570be32"
+    },
+    {
+      "bytes": 2181,
+      "name": "selected.json",
+      "sha256": "a8b29d1f78e9401151099d99719161d4d5868c460ea6d064dc9c8432161137af"
+    },
+    {
+      "bytes": 16600,
+      "name": "custom-input.zip",
+      "sha256": "91d9037872841d134b4b7d8629a9c545e07135b29b856716eb69c278eb0437b7"
+    }
+  ],
+  "htmlSHA256": "747cc9e3016a79259e92290d46c71b0044d908b5ce00a9dd858cfc19fa6e3bc4",
+  "httpRequests": 0,
+  "layouts": [
+    {
+      "actual": 1360,
+      "elements": [],
+      "h": 900,
+      "name": "original",
+      "w": 1360
+    },
+    {
+      "actual": 1210,
+      "elements": [],
+      "h": 845,
+      "name": "header",
+      "w": 1210
+    },
+    {
+      "actual": 360,
+      "elements": [],
+      "h": 750,
+      "name": "custom",
+      "w": 360
+    },
+    {
+      "actual": 320,
+      "elements": [],
+      "h": 820,
+      "name": "zh-320",
+      "w": 320
+    },
+    {
+      "actual": 375,
+      "elements": [],
+      "h": 820,
+      "name": "zh-375",
+      "w": 375
+    },
+    {
+      "actual": 430,
+      "elements": [],
+      "h": 820,
+      "name": "zh-430",
+      "w": 430
+    },
+    {
+      "actual": 640,
+      "elements": [],
+      "h": 820,
+      "name": "zh-640",
+      "w": 640
+    },
+    {
+      "actual": 646,
+      "elements": [],
+      "h": 820,
+      "name": "zh-646",
+      "w": 646
+    },
+    {
+      "actual": 768,
+      "elements": [],
+      "h": 820,
+      "name": "zh-768",
+      "w": 768
+    },
+    {
+      "actual": 900,
+      "elements": [],
+      "h": 820,
+      "name": "zh-900",
+      "w": 900
+    },
+    {
+      "actual": 1024,
+      "elements": [],
+      "h": 820,
+      "name": "zh-1024",
+      "w": 1024
+    },
+    {
+      "actual": 320,
+      "elements": [],
+      "h": 840,
+      "name": "en-320",
+      "w": 320
+    },
+    {
+      "actual": 390,
+      "elements": [],
+      "h": 840,
+      "name": "en-390",
+      "w": 390
+    },
+    {
+      "actual": 645,
+      "elements": [],
+      "h": 840,
+      "name": "en-645",
+      "w": 645
+    },
+    {
+      "actual": 646,
+      "elements": [],
+      "h": 840,
+      "name": "en-646",
+      "w": 646
+    },
+    {
+      "actual": 768,
+      "elements": [],
+      "h": 840,
+      "name": "en-768",
+      "w": 768
+    },
+    {
+      "actual": 1150,
+      "elements": [],
+      "h": 840,
+      "name": "en-1150",
+      "w": 1150
+    }
+  ],
+  "offline": true,
+  "stats": [
+    {
+      "id": "reduced",
+      "verdicts": [
+        "分块结果不同",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "quote",
+      "verdicts": [
+        "分块结果不同",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "two",
+      "verdicts": [
+        "分块结果不同",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "header",
+      "verdicts": [
+        "未满足预期",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "arity",
+      "verdicts": [
+        "分块结果不同",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "limit",
+      "verdicts": [
+        "分块结果不同",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "eof",
+      "verdicts": [
+        "本组符合预期",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "embedded",
+      "verdicts": [
+        "本组符合预期",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "bytes",
+      "verdicts": [
+        "本组符合预期",
+        "本组符合预期"
+      ]
+    },
+    {
+      "id": "no-rows",
+      "verdicts": [
+        "本组符合预期",
+        "本组符合预期"
+      ]
+    }
+  ],
+  "status": "PASS"
+}

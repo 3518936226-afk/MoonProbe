@@ -1,0 +1,42 @@
+{
+  "checksum": "4d77cfab1d60e774c5d44f6d83557d932f00d1e6b59841039c70c08d16e4dd3d",
+  "coldCache": true,
+  "contentSHA256": "66aad659b42ffedb76c5d721d889f7c03eb661a353d25e85c49082bfede207b8",
+  "createdUTC": "2026-12-17T16:26:14.929849+00:00",
+  "files": 59,
+  "package": "3518936226-afk/moonprobe@0.4.0",
+  "registry": "https://mooncakes.io/git/index",
+  "sameArchive": true,
+  "sdk": "moon 0.1.20261207 (454d7df 2026-12-07)",
+  "source": "registry",
+  "tutorial": {
+    "js": {
+      "detected": "FAIL EVENT",
+      "exhaustiveSchedules": 63,
+      "green": true,
+      "recovered": true,
+      "reducedCuts": [
+        2
+      ]
+    },
+    "wasm": {
+      "detected": "FAIL EVENT",
+      "exhaustiveSchedules": 63,
+      "green": true,
+      "recovered": true,
+      "reducedCuts": [
+        2
+      ]
+    },
+    "wasm-gc": {
+      "detected": "FAIL EVENT",
+      "exhaustiveSchedules": 63,
+      "green": true,
+      "recovered": true,
+      "reducedCuts": [
+        2
+      ]
+    }
+  },
+  "workspaceOverrides": false
+}

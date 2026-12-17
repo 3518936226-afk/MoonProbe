@@ -169,6 +169,7 @@ def test():
     with zipfile.ZipFile(archive) as z:
         files = set(z.namelist())
         require({"stream/moon.pkg", "engine/moon.pkg", "examples/stream/main.mbt", "examples/reference/main.mbt", "README.mooncakes.md",
+                 "README.md", "stream/README.md", "engine/README.md",
                  "LICENSE"} <= files, "incomplete package")
         require(not any(re.search(r"^(work|cmd|integration|toolchain|scripts|evidence|\.git)/|credentials\.json", f)
                         for f in files), "nonportable content")
@@ -177,7 +178,8 @@ def test():
                            "--archive",archive,"--out",out/"guide"))
     require(guide["status"] == "PASS" and guide["archiveSHA256"] == digest(archive.read_bytes())
             and guide["examples"] == 7 and guide["quickstart"] == guide["targets"] and guide["asyncJS"] == "PASS"
-            and set(guide["targets"]) == set(TARGETS), "packaged snippets")
+            and set(guide["targets"]) == set(TARGETS) and guide["readme"] == "README.md"
+            and len(guide["documentation"]) == 6 and guide["contract"] == guide["targets"], "packaged snippets")
     save("guide.json",guide)
     shutil.copytree(ROOT/"integration/moonstream", lab/"consumer")
     (lab/"moon.work").write_text('members = ["./probe", "./consumer", "./upstream"]\n')

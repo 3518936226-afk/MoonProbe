@@ -21,7 +21,7 @@ The [script](../../scripts/verify-downstream.py) builds the current package, fet
 For an offline rerun, retain `work/downstream-cache` and the package from the first run.
 
 ~~~sh
-python -B scripts/verify-downstream.py --offline --archive work/downstream-first/package/publish/3518936226-afk-moonprobe-0.4.0.zip --out work/downstream-again
+python -B scripts/verify-downstream.py --offline --archive work/downstream-first/package/publish/3518936226-afk-moonprobe-0.4.1.zip --out work/downstream-again
 ~~~
 
 The archive must match the current source. Inspect `summary.json` and the logs in the output directory. In this benchmark the old CSV implementation must reproduce the known differences. A compiler error, changed failure type or timeout cannot count as a successful negative control.
@@ -47,6 +47,19 @@ The archive must match the current source. Inspect `summary.json` and the logs i
 [jsonl-inspector](https://github.com/bingchen10086/jsonl-inspector/tree/fd9724e07c16b0fdcbe85db0fbb6acff899aad26) 已有 15 项模块测试。新的独立测试在 13 字节内同时包含双字节字符、恰好达到长度上限的记录、CRLF、超长行和没有换行符的末行。每次从头创建扫描器，核对事件及有效和无效行数。原版通过全部 4,095 种非空切分。
 
 负对照仅在临时副本里改变一条条件，让单独成块的 CR 错误地占用行长额度。原有测试、整段和所有 12 个单切点都通过。组合检查检出首条事件有误，切点缩为 `[4,5]`，刚好把 CR 隔开。**这是模拟回归，未在该项目原版发现此错误。**
+
+## Run the proposed changes as submitted
+
+The [CSV PR](https://github.com/moonbitstack/mooncsv/pull/1) includes standalone regressions using existing upstream imports. The [JSONL PR](https://github.com/bingchen10086/jsonl-inspector/pull/1) adds an optional module using the published MoonProbe 0.4.0. To exercise those exact revisions separately from the current package, use Node 24, the RC2 SDK, Git and Python 3.11+ with network access.
+
+~~~sh
+moon update
+python -B scripts/verify-proposals.py --out work/proposals-first --target js wasm-gc wasm
+~~~
+
+The [record](../../evidence/releases/0.4.1/proposals.json) contains both tree IDs and commit IDs. The runner expects the original CSV source to fail two new tests before applying the proposed change. It checks all original JSON Lines files, all 24 packaged files and the contents of the test-only registry dependency. These checks run in our repository. The maintainers decide whether to adopt any change.
+
+To export a test for a single read plan, use [the offline CSV lab](../csv-lab/README.md).
 
 ## In your own repository
 

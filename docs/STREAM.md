@@ -2,6 +2,10 @@
 
 比较不同切分时使用本文的检查器。如果整块处理也可能出错，使用[独立参考与格式 2 的回放](REFERENCE.md)。需要等待异步输入时见[异步接口](ASYNC.md)。
 
+## 把交付语义写进断言
+
+以 [CSV 读取器](../integration/csv-lab/README.md)为例。两种切法可能都报告第二行有错，只有一种交付了完整的第一行。把已交付的行和表头放在 `events`，把错误类别和位置放在 `code`，保留错误之前的事件。切法之间结果一致时仍要用可信的 `expected` 核对预期的第一行。对于需要检验的短读序列，从工具导出 ZIP 即可留下一条指定切点的回归。
+
 ## 在测试中直接检查字节分块
 
 `@stream.assert_chunks(data, observe, expected~, exhaustive=true)` 可以直接写在 `test` 内。`observe` 接收 `Array[BytesView]`，每次使用一组新视图。业务拒绝应转换为稳定的 `Observation`，处理器本身的意外错误可以直接抛出。详见[JSON Lines 用例](../integration/downstream/jsonl/partition_test.mbt)。

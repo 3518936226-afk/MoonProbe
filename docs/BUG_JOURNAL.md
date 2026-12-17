@@ -1,5 +1,11 @@
 # 真实问题与人工对照
 
+## 发布后安装通过，文档入口仍然缺失
+
+0.4.0 的 [Mooncakes 安装](../evidence/releases/0.4.1/registry-0.4.0.json)和教程均通过，在线根页面仍然提示缺少 README。发布文件包含 `README.mooncakes.md` 并指定了非标准文件名。直接检查 `moon doc` 产出的六个 `resource.json`，发现读取到的 `readme_content` 为空。仅执行教程无法发现入口不可见。
+
+0.4.1 向模块、两个库和三个示例提供标准 `README.md`。预检从 ZIP 解包后生成文档，逐页与源码比对，执行教程并引入一次有意的偏移错误。发布后通过[在线检查](../scripts/verify-portal.py)读取页面实际 README 内容，避免把脚本中的字符串误认成用户可见的文档。[本地六页记录](../evidence/releases/0.4.1/guide.json)
+
 ## 既有版本的缺陷
 
 [基线加回归](../evidence/december/engine/before.log)为 30/37，[修复后](../evidence/december/engine/after.log)为 37/37。四类问题涉及未支持关键字被接受、单侧整数界限、带冒号的属性名导致覆盖目标碰撞，以及超过 512 节点或 65,536 字节的样本。[触发条件与修复](engine-fixes.md)逐项列明现象、根因和代码位置。

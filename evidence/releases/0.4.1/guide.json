@@ -1,0 +1,67 @@
+{
+  "archiveBytes": 94797,
+  "archiveEntries": 65,
+  "archiveSHA256": "f5aae3135553b5fc05e5642499888dd2917596083f5ba752e1f8543f293b02af",
+  "asyncJS": "PASS",
+  "contentSHA256": "2b216df01a8fcfa3d739e69899de81a7e27c0bd22b4e978b68a4be24d95a1fa2",
+  "contract": {
+    "js": "PASS",
+    "wasm": "PASS",
+    "wasm-gc": "PASS"
+  },
+  "documentation": {
+    "engine": {
+      "checks": 4,
+      "contentSHA256": "beb110ba212d2009dfcedc4eeea9816e9124c79e1f7330771c14bd63056fde2b"
+    },
+    "examples/library": {
+      "checks": 2,
+      "contentSHA256": "d3d12306412be51f33a3f0afb6dd445cbfd1625c5da6356d91d6b156005d7bfb"
+    },
+    "examples/reference": {
+      "checks": 2,
+      "contentSHA256": "0916a7ff7fb22b459fe0634576044f2760a6683424b40f7197f56844f689a643"
+    },
+    "examples/stream": {
+      "checks": 2,
+      "contentSHA256": "4fb76f304a4082afe4fb1f3f3633346beb21eaeafc41d5e10c50826ebb6bb44e"
+    },
+    "module": {
+      "checks": 5,
+      "contentSHA256": "c78636b503f512d3e690f1c8b8c30c11d32be103ad7c41b5981ea3e9f90b0747"
+    },
+    "stream": {
+      "checks": 5,
+      "contentSHA256": "a88fda778d91f8d959263d140de4f328cb995e7a060697149beed896389d68b4"
+    }
+  },
+  "examples": 7,
+  "links": [
+    "stream/assert_chunks.mbt",
+    "engine/pkg.generated.mbti",
+    "examples/stream/main.mbt",
+    "examples/library/main.mbt",
+    "stream/check.mbt",
+    "stream/reference.mbt",
+    "examples/reference/main.mbt",
+    "stream/step.mbt",
+    "LICENSE"
+  ],
+  "quickstart": {
+    "js": "PASS",
+    "wasm": "PASS",
+    "wasm-gc": "PASS"
+  },
+  "readme": "README.md",
+  "resetOffset": {
+    "js": "EXPECTED_DIFFERENCE",
+    "wasm": "EXPECTED_DIFFERENCE",
+    "wasm-gc": "EXPECTED_DIFFERENCE"
+  },
+  "status": "PASS",
+  "targets": {
+    "js": "PASS",
+    "wasm": "PASS",
+    "wasm-gc": "PASS"
+  }
+}

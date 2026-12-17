@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import runpy
 import subprocess
 import sys
 import zipfile
@@ -58,17 +59,38 @@ def main():
         config = z.read('moon.mod').decode()
         content_hash = verify_release_tree(z, config)
         readme = re.search(r'(?m)^readme\s*=\s*"([^"]+)"',config)[1]
-        text = z.read(readme).decode().replace('\r\n','\n')
+        version = re.search(r'(?m)^version\s*=\s*"(\d+\.\d+\.\d+)"',config)[1]
+        require(readme == 'README.md', 'the portal needs README.md')
+        text = z.read('README.mooncakes.md').decode().replace('\r\n','\n')
+
+        def page(name):
+            body = z.read(name).decode().replace('\r\n','\n')
+            require('moon add 3518936226-afk/moonprobe@'+version in body,
+                    'missing pinned install command in '+name)
+            return re.findall(r'(?ms)^```moonbit\n(.*?)^```$', body)
         links = re.findall(r'\]\(([^)]+)\)',text)
         for href in links:
             require(href in names, 'broken package link '+href)
         blocks = re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',text)
         require(len(blocks)==7, 'expected a test import, a partition test and five consumer snippets')
+        for entry in ('README.md','stream/README.md'):
+            require(page(entry) == blocks[:2], entry+' must show the tested partition example')
+        contract = page('engine/README.md')
+        require(len(contract) == 2, 'expected an import and an engine test')
         z.extractall(out/'probe')
     (out/'consumer').mkdir()
     files = ['moon.work','consumer/moon.mod','consumer/moon.pkg','consumer/main.mbt']
     for name, block in zip(files, blocks[2:6], strict=True):
         (out/name).write_bytes(block.encode())
+    # Check what moon doc actually carries through to the static site. The
+    # readme setting in moon.mod alone did not populate the 0.4.0 pages.
+    verify_docs = runpy.run_path(str(ROOT/'scripts/verify-portal.py'))
+    docs = verify_docs['check_generated'](out/'probe',out/'doc-build',version)
+    engine = out/'consumer'/'contract'
+    engine.mkdir()
+    (engine/'moon.pkg').write_bytes(contract[0].encode())
+    (engine/'contract_test.mbt').write_bytes(contract[1].encode())
+    contract_tests = {}
     # Run the first quickstart in its own package so its test-only import
     # cannot be satisfied accidentally by the executable's normal imports.
     tests = out/'consumer'/'quickstart'
@@ -91,6 +113,13 @@ def main():
     results = {}
     quickstart = {}
     for target in ('js','wasm-gc','wasm'):
+        contract_run = subprocess.run(['moon','test','consumer/contract','--target',target,'--deny-warn'],
+                                      cwd=out,capture_output=True,timeout=100)
+        output = contract_run.stdout + contract_run.stderr
+        (out/('contract-'+target+'.log')).write_bytes(output)
+        require(contract_run.returncode == 0 and b'Total tests: 1, passed: 1, failed: 0.' in output,
+                target+' engine README failed\n'+output.decode('utf8','replace')[-1200:])
+        contract_tests[target] = 'PASS'
         tested = subprocess.run(['moon','test','consumer/quickstart','--target',target,'--deny-warn'],
                                 cwd=out,capture_output=True,timeout=100)
         detail = tested.stdout + tested.stderr
@@ -123,7 +152,8 @@ def main():
     (out/'consumer/main.mbt').write_bytes(blocks[5].encode())
     report = dict(asyncJS='PASS', status='PASS', archiveSHA256=hashlib.sha256(args.archive.read_bytes()).hexdigest(),
                   contentSHA256=content_hash, archiveBytes=args.archive.stat().st_size, archiveEntries=len(names), readme=readme,
-                  links=links, examples=len(blocks), targets=results, quickstart=quickstart, resetOffset=reset)
+                  links=links, examples=len(blocks), targets=results, quickstart=quickstart, resetOffset=reset,
+                  documentation=docs, contract=contract_tests)
     (out/'guide.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf8')
     print(json.dumps(report))
 

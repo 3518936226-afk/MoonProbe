@@ -6,7 +6,7 @@
 
 ## 运行
 
-使用完整开发源码。本例使用本地 `moon.work` 解析 0.4.0，并固定外部模块版本。[JSON Lines 验证脚本](../../scripts/verify-jsonl.py)可准备共享工作区。也可将本目录复制为 `frames/`，与本地 MoonProbe 模块 `probe/`、[moonbitlang/async 0.22.4](https://github.com/moonbitlang/async/tree/00aa493c5a674988dc0f4dc3f9bf0a0e654427ac) 模块 `async/` 并列。在工作区根目录创建 `moon.work`，已有工作区只需补充成员。
+使用完整开发源码。本例使用本地 `moon.work` 解析 0.4.1，并固定外部模块版本。[JSON Lines 验证脚本](../../scripts/verify-jsonl.py)可准备共享工作区。也可将本目录复制为 `frames/`，与本地 MoonProbe 模块 `probe/`、[moonbitlang/async 0.22.4](https://github.com/moonbitlang/async/tree/00aa493c5a674988dc0f4dc3f9bf0a0e654427ac) 模块 `async/` 并列。在工作区根目录创建 `moon.work`，已有工作区只需补充成员。
 
 ```toml
 members = ["./probe", "./async", "./frames"]

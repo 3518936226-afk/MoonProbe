@@ -1,0 +1,69 @@
+///|
+/// Both copies of this bridge share the approved MoonProbe adapter from
+/// integration/downstream/csv/main.mbt. Only the parser revision changes.
+fn dialect(has_header : Bool, cap : Int32) -> @csv.Dialect {
+  let base = @csv.Dialect::csv()
+  if cap > 0 {
+    { ..base, has_header, max_field_bytes: cap, }
+  } else {
+    { ..base, has_header, }
+  }
+}
+
+///|
+fn capture(
+  data : Bytes,
+  cuts : Array[Int32],
+  fmt : @csv.Dialect,
+) -> @stream.Observation {
+  let scheduled : Scheduled = { data, cuts, }
+  read_all(scheduled, 64, fmt, fmt.has_header)
+}
+
+///|
+fn show_record(input : @stream.Observation) -> Json {
+  { "status": input.code, "events": input.events }
+}
+
+///|
+#export_name("inspectRead")
+pub fn inspect_read(
+  data : Bytes,
+  indices : FixedArray[Int32],
+  header : Bool,
+  cap : Int32,
+) -> String {
+  let fmt = dialect(header, cap)
+  let cuts = Array::from_fixed_array(indices)
+  let result = @stream.replay(data, cuts, (input, plan) => {
+    capture(input, plan, fmt)
+  }) catch {
+    _ => return "{\"error\":\"invalid plan or unstable result\"}"
+  }
+  let difference = match result {
+    None => Json::null()
+    Some(d) => d.to_json()
+  }
+  let record : Json = {
+    "whole": show_record(capture(data, [], fmt)),
+    "split": show_record(capture(data, cuts, fmt)),
+    "difference": difference,
+  }
+  record.stringify()
+}
+
+///|
+#export_name("searchReads")
+pub fn search_reads(data : Bytes, header : Bool, cap : Int32) -> String {
+  let fmt = dialect(header, cap)
+  let report = @stream.check(
+    data,
+    (input, plan) => capture(input, plan, fmt),
+    domain=allowed,
+    limit=if data.length() <= 14 { 8192 } else { 256 },
+    shrink=256,
+  ) catch {
+    _ => return "{\"error\":\"invalid search\"}"
+  }
+  report.to_json().stringify()
+}
