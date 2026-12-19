@@ -3,61 +3,98 @@ extern "js" fn clock_ms() -> Double =
   #| () => performance.now()
 
 ///|
-priv enum Plan {
-  Whole
-  Single
-  Bounded
-}
-
-///|
-/// Count distinct delivered observations. Do not retain every cut or feed.
-fn measure(data : Bytes, fmt : @csv.Dialect, plan : Plan) -> Json raise {
+/// Read every plan even when the first result disagrees. Store each distinct
+/// observation once with its frequency and first (one-based) trial number.
+fn measure(
+  data : Bytes,
+  fmt : @csv.Dialect,
+  plans : Array[Array[Int32]],
+) -> Json {
   let kinds : Array[@stream.Observation] = []
   let counts = []
-  let run = fn(input : Bytes, cuts : Array[Int32]) {
-    let source : Scheduled = { data: input, cuts }
-    let got = read_all(source, 64, fmt, fmt.has_header)
+  let first = []
+  let start = clock_ms()
+  for i, cuts in plans {
+    let source : Scheduled = { data, cuts }
+    let got = read_all(source, data.length(), fmt, fmt.has_header)
     match kinds.search(got) {
-      Some(i) => counts[i] += 1
+      Some(k) => counts[k] += 1
       None => {
         kinds.push(got)
         counts.push(1)
+        first.push(i + 1)
       }
-    }
-    got
-  }
-  let start = clock_ms()
-  match plan {
-    Whole => ignore(run(data, []))
-    Single => for i in 1..<data.length() { ignore(run(data, [i])) }
-    Bounded => {
-      // Preserve the same read budget on both builds. Observe the real status
-      // while scoring the delivered records separately, including the control.
-      let report = @stream.check(data, (input, cuts) => {
-        let got = run(input, cuts)
-        { ..got, events: [] }
-      }, limit=7, seed=20261213, mode=@stream.Quick, pairwise=true, shrink=0)
-      assert_eq(report.status, "PASS")
     }
   }
   let elapsed = clock_ms() - start
   let groups : Array[Json] = []
   for i, item in kinds {
-    groups.push({ "status": item.code, "events": item.events, "n": counts[i] })
+    groups.push({
+      "status": item.code, "events": item.events, "n": counts[i],
+      "first": first[i],
+    })
   }
   { "ms": elapsed, "groups": groups }
 }
 
 ///|
+fn bounded(n : Int32, limit : Int32) -> Array[Array[Int32]] raise {
+  let plans = [[]]
+  plans.push_iter(@stream.cut_plans(n, limit~, seed=20261213, pairwise=true))
+  plans
+}
+
+///|
 fn sample(data : Bytes, fmt : @csv.Dialect) -> Json raise {
-  let whole = measure(data, fmt, Whole)
-  let single = measure(data, fmt, Single)
-  let bounded = measure(data, fmt, Bounded)
+  let single = Array::makei(data.length() - 1, i => [i + 1])
   {
     "bytes": @base64.encode(data),
     "header": fmt.has_header,
-    "whole": whole, "single": single, "bounded": bounded,
+    "whole": measure(data, fmt, [[]]),
+    "single": measure(data, fmt, single),
+    "bounded": measure(data, fmt, bounded(data.length(), 7)),
   }
+}
+
+///|
+/// 32 calls per strategy. Trial one always reads the entire block.
+/// The other trials do not depend on field lengths or reader output.
+fn airport(data : Bytes, plain : @csv.Dialect) -> Json raise {
+  let n = data.length()
+  let single = [[]]
+  let fixed = [[]]
+  for i in 1..<32 {
+    single.push([i * n / 32])
+    let size = if i == 1 { 1 } else { (i - 1) * 8 }
+    fixed.push(Array::makei((n - 1) / size, j => (j + 1) * size))
+  }
+  let multi = bounded(n, 31)
+  let cases : Array[Json] = []
+  for cap in [16, 32, plain.max_field_bytes] {
+    let fmt = { ..plain, max_field_bytes: cap }
+    cases.push({
+      "limit": cap,
+      "single": measure(data, fmt, single),
+      "fixed": measure(data, fmt, fixed),
+      "pairwise": measure(data, fmt, multi),
+    })
+  }
+  { "bytes": @base64.encode(data), "cases": cases }
+}
+
+///|
+/// Keep the original records intact. Only reduce their cut set.
+fn field_limit(plain : @csv.Dialect) -> Json raise {
+  let data = @base64.decode(AIRPORT_PAIR)
+  let fmt = { ..plain, max_field_bytes: 32 }
+  let read = fn(input : Bytes, cuts : Array[Int32]) {
+    let source : Scheduled = { data: input, cuts }
+    read_all(source, input.length(), fmt, false)
+  }
+  let report = @stream.check(data, read, limit=31, pairwise=true)
+  let witness = SAVED_LIMIT_WITNESS
+  let replay = @stream.verify_witness(witness, read)
+  { "report": report.to_json(), "replay": replay.to_json() }
 }
 
 ///|
@@ -66,7 +103,7 @@ fn main {
   let plain = { ..@csv.Dialect::csv(), has_header: false }
   let read = fn(data : Bytes, cuts : Array[Int32]) {
     let source : Scheduled = { data, cuts }
-    read_all(source, 64, plain, false)
+    read_all(source, data.length(), plain, false)
   }
   let input = b"a\nb\"x,ignored\n"
   let mut calls = 0
@@ -79,7 +116,13 @@ fn main {
   // The candidate must replay the original witness, not its own passing report.
   let witness = SAVED_WITNESS
   let replay = @stream.verify_witness(witness, read, domain=allowed)
+  let blocks : Array[Json] = []
+  for encoded in AIRPORT_BLOCKS {
+    blocks.push(airport(@base64.decode(encoded), plain))
+  }
   let result : Json = {
+    "airports": blocks,
+    "fieldLimit": field_limit(plain),
     "report": report.to_json(),
     "replay": replay.to_json(),
     "searchCalls": calls,

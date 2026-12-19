@@ -92,6 +92,8 @@ jobs:
           name: downstream-regressions
           path: |
             work/delivery/delivery.json
+            work/delivery/airports.json
+            work/delivery/airport-witness.json
             work/delivery/witness.json
             work/delivery/native-*/native.log
             work/guide/guide.json

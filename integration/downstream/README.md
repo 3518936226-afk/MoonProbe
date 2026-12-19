@@ -16,7 +16,37 @@ These examples exercise two third-party parsers through adapters maintained in t
 python -B scripts/verify-downstream.py --delivery --out work/row-check
 ~~~
 
-实测环境为 Windows x64，Python 3.12.10，Git 2.55.0.windows.5，Node 24.20.0，moon 0.1.20261207，moonc v1.0.0-rc2+ca74ebe6d。2026-12-18 从干净源码和空项目缓存开始，工具链已安装，含抓取和编译 **20.062 秒，退出码 0**。这是一次本机复现。时间随网络和机器而变。
+此前四项测试的实测环境为 Windows x64，Python 3.12.10，Git 2.55.0.windows.5，Node 24.20.0，moon 0.1.20261207，moonc v1.0.0-rc2+ca74ebe6d。2026-12-18 从干净源码和空项目缓存开始，工具链已安装，含抓取和编译 **20.062 秒，退出码 0**。本次增加机场数据及第五项测试，旧耗时不适用于新版。
+
+### 一条真实记录，为什么多读一个字节就消失
+
+[OurAirports](https://ourairports.com/data/) 的两条连续记录共 206 字节。首行 `00AK` 在偏移 98 之前已完整结束。第二行 `00AL` 的坐标字段从偏移 167 开始。使用读取器自带的 `max_field_bytes=32`，首次读取 199 字节恰好读到字段的第 32 字节。再多读一个字节就会在同一批触发 `Exceeded(field_bytes,32,33)`。这是人为设置的容量限制，源文件没有插入错误。
+
+| 首次读取长度 | 原版先交付 | 候选版先交付 | 终态 |
+| --- | --- | --- | --- |
+| 199 | 00AK | 00AK | 第 33 字节超限 |
+| 200 | 空 | 00AK | 第 33 字节超限 |
+| 206（整读） | 空 | 00AK | 第 33 字节超限 |
+
+[搜索记录](../../evidence/delivery/airport-witness.json)保留原始字节。严格搜索在第一个计划命中，经 8 次缩减尝试将 205 个切点缩成 `[199]`，原版回放 FAIL，候选回放同一份报告 PASS。`[199]` 是一个可复现的解。相邻的 200 由[独立原生测试](native/airport_test.mbt)额外验证。这里能证明读取大小影响了已交付记录。是否必须保留报错前的完整记录，仍待[上游裁定](https://github.com/moonbitstack/mooncsv/pull/1)。
+
+**留在下游**　把 `native/airport_test.mbt` 单独放进 mooncsv 的 `src/`，在准备好依赖的模块根目录运行 `moon test src/airport_test.mbt --target js --deny-warn`。测试只用已有的解析器与字节源，核对全部 13 个字段和拒绝原因。无需安装 MoonProbe、Python 或另行下载 CSV。
+
+### 相同的 32 次调用能看出什么
+
+[输入快照](airport-256.csv)直接取自 [datasets/airport-codes 固定提交](https://github.com/datasets/airport-codes/blob/6949c79e74e542492d001477701ccedc8164579b/data/airport-codes.csv) 的前 256 条数据记录，去掉表头后字节不变。每 8 条构成一个独立输入，共 32 组。每条恰占一行。可用 `b"".join(raw.splitlines(keepends=True)[1:257])` 从原文件字节重建。原文件 SHA-256 为 `8d42ab1c75efa165411452c7e97c33af5d8f315b43db83929dff768e477d2d8b`，快照哈希见[结果](../../evidence/delivery/airports.json)。[来源说明](../../THIRD_PARTY_NOTICES.md)。
+
+Python 标准库 `csv.reader(strict=True)` 独立解析并按 UTF-8 **字节**计长。将首个超限字段之前的完整行作为本次交付预期，对照行号、每个字段的原始内容与终态。这个预期是评测选用的策略。实际结果来自两个固定版本的 MoonBit 读取器。16 字节策略下 32 组均首行超限，默认 16 MiB 下全部正常结束，两组对照均无遗漏。下表使用 32 字节策略。
+
+| 每个输入的读取方式 | 每版调用 | 原版有遗漏的调用 | 与整读不同的输入 | 首次观察分歧的调用 | 候选遗漏 |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 均匀单切点 | 1,024 | 506 | 18/32 | 17 组第 5 次，1 组第 6 次 | 0 |
+| 固定块长 | 1,024 | 139 | 18/32 | 第 2 次 | 0 |
+| 成对覆盖优先 | 1,024 | 304 | 18/32 | 第 2 次 | 0 |
+
+- 第 1 次均整读，缓冲区取实际输入长度。其余 31 次单切偏移为 `floor(i × 长度 / 32)`，i 从 1 到 31。固定块长依次为 1、8、16、…、240 字节。成对覆盖使用 `cut_plans`，种子 20261213，先逐字节再生成覆盖计划。不同策略可能在同一输入上用到相同切法。
+- 三种策略在原版都发现相同的 18 组。只看终态全都漏检。整读配独立预期第一次就能发现遗漏。固定块和成对覆盖同样早发现分歧，二者的第 2 次都是逐字节读。没有证据把这个结果归功于后续成对覆盖。各调用处理的字节和短读次数不同，时间不能用于速度排名。调用计数不能折算成独立缺陷数或线上概率。
+- [驱动](delivery.mbt.in)在调用前确定切点，结果不会改变后续预算。`@stream.cut_plans(n, limit=31, pairwise=true)` 返回与 `check` 一致的非空切点迭代器，整读由调用者安排。无需隐藏事件或在第一个差异处退出。需要缩减时另用 `check` 与 `verify_witness`。[验证器](../../scripts/verify-downstream.py)会在终态不符、候选遗漏、原版不再复现、预算变化或原生诊断不符时失败。查看 `work/row-check/airports.json` 的 `firstDifference` 可核对每个分歧组和首次调用序号，均从 1 开始。
 
 ### 同一个错误，前一行去了哪里
 
@@ -35,9 +65,9 @@ MoonBit 用递增字节偏移表示短读。`[3]` 在本例中意味着先读 3 
 ~~~text
 quote: 14 bytes cuts=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] -> 4 bytes 61 0a 62 22 cuts=[3] EVENT_COUNT event=0
 csv expected=['a'] whole=[] cut[3]=['a'] terminal=BareQuote(line=2, col=2)
-csv native exit=2 passed=2/4 replay=FAIL
+csv native exit=2 passed=2/5 replay=FAIL
 candidate expected=['a'] whole=['a'] cut[3]=['a'] terminal=BareQuote(line=2, col=2)
-candidate native exit=0 passed=4/4 replay=PASS
+candidate native exit=0 passed=5/5 replay=PASS
 ~~~
 
 ### 为什么期待先交付
@@ -50,18 +80,18 @@ candidate native exit=0 passed=4/4 replay=PASS
 
 将 [delivery_test.mbt](native/delivery_test.mbt) 复制到对应 mooncsv 工作副本的 `src/`，依赖就绪后在模块根目录执行 `moon test src/delivery_test.mbt --target js --deny-warn`。文件仅用上游已有的导入。若要换首行，将测试中的 `check_delivery(b"a\nb\"", 4, false, "a")` 改为 `check_delivery(b"q\nb\"", 4, false, "q")`。修改示例不计入本次实测。
 
-[验证器](../../scripts/verify-downstream.py) 在两个不含 MoonProbe 的隔离工作区中各运行以上四项。正常的两行到 EOF 和短读切点 3 两版均通过。原版整读缺 a、缺表头 h 两条精确诊断才是预期失败。编译失败、超时、错位错误、原版未复现或候选回退都会阻断。把候选副本的 `src/source_reader.mbt` 暂时换回原版后，原生测试重新出现同样两条失败，验证器拒绝通过。[对照记录](../../evidence/delivery/controls.json)
+[验证器](../../scripts/verify-downstream.py) 在两个不含 MoonProbe 的隔离工作区中各运行以上四项和一项机场原生回归。正常的两行到 EOF 和短读切点 3 两版均通过。原版应报告缺 a、缺表头 h、199 与 200 字节交付不一致。检查结构化失败记录与测试汇总，拒绝其他失败。编译失败、超时、错位错误、原版未复现或候选回退都会阻断。此前在四项测试中把候选副本的 `src/source_reader.mbt` 暂时换回原版后，原生测试重新出现同样两条失败，验证器拒绝通过。[对照记录](../../evidence/delivery/controls.json)
 
 ## 五个样本的公平比较
 
-按次序固定为正常两行、14 字节错误输入、4 字节反例、4 字节表头 `h\nx"` 和开头便出错的 `x"`。每版用相同的五个输入、方言和手写预期。前两种策略分别只整读一次和遍历每个单独切点。第三种使用 Quick、种子 20261213、优先成对覆盖，整读加至多 7 个非空计划。只向调度器返回真实终态，避免事件提前终止改变测量预算，同一批实际读取另按完整事件评分，按类计数，不保存搜索轨迹。严格缩减与回放单列。
+按次序固定为正常两行、14 字节错误输入、4 字节反例、4 字节表头 `h\nx"` 和开头便出错的 `x"`。每版用相同的五个输入、方言和手写预期。前两种策略分别只整读一次和遍历每个单独切点。第三种用 cut_plans 固定种子 20261213、优先成对覆盖，整读加至多 7 个非空计划。同一批实际读取按终态和完整事件分别评分。严格缩减与回放单列。
 
 | 同一份 4 字节丢行样本 | 只看最终状态 | 核对已交付记录 |
 | --- | --- | --- |
 | 普通整读 | 未检出，原版和候选均为 BareQuote(2,2) | 原版 1/1 次丢行，候选 0/1 |
 | 多切点含整读 | 未检出，两版全部 8 次终态相同 | 原版 2/8 次丢行，候选 0/8 |
 
-上表入口是本页命令和 `work/row-check/{csv,candidate}/delivery.log` 的第 3 个样本。下表可由同一命令生成，参见[结果 JSON](../../evidence/delivery/delivery.json)。读取次数包括实际对照，耗时为 JS release 下五个样本耗时之和，单位毫秒，含驱动与分组，排除编译和单列的搜索。两个断言共用观察，不将其计为两次读取。
+上表入口是本页命令和 `work/row-check/{csv,candidate}/delivery.log` 的第 3 个样本。下表为 2026-12-18 的基线数据。当前命令可复核相同计数，生成计划的时间不再计入。参见[结果 JSON](../../evidence/delivery/delivery.json)。读取次数包括实际对照，耗时为 JS release 下五个样本耗时之和，单位毫秒，含驱动与分组，排除编译和单列的搜索。两个断言共用观察，不将其计为两次读取。
 
 | 读取器与策略 | 样本 / 读取 | 终态异常 | 未交付次数 | 命中样本号 | 特征数 / 首个样本 | 毫秒 |
 | --- | ---: | ---: | ---: | --- | --- | ---: |

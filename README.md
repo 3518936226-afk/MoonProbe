@@ -16,9 +16,11 @@ MoonProbe 对同一份输入尝试不同的字节切法，比较已交付的事�
 python -B scripts/verify-downstream.py --delivery --out work/row-check
 ~~~
 
-观察 `61 0a 62 22`。末行的引号错误都报在第 2 行第 2 列，整读少了已完成的行 `a`，在偏移 3 处分开读取则先收到它。命令将 14 字节缩到 4 字节，依次核对原版两项预期失败和候选版四项通过，最终退出码应为 0。可将 [delivery_test.mbt](integration/downstream/native/delivery_test.mbt) 单独复制进 mooncsv 的 `src/`，无需引入 MoonProbe。把测试里的合法首行和预期值同时从 `a` 改为 `q`，就能换一条记录验证。[结果、预期依据与接入方式](integration/downstream/README.md)
+**把首次读取从 199 字节改成 200，第一条机场记录 `00AK` 就消失了。** [两条连续的公开记录](integration/downstream/README.md)共 206 字节。第二条在坐标字段第 33 字节触发限长，两种读取终态相同。原版只有一种切法先交付第一条，候选在两种切法下都保留它。复制 [airport_test.mbt](integration/downstream/native/airport_test.mbt) 到 mooncsv 的 `src/`，即可独立回归，无需安装 MoonProbe。
 
-已发布的 **0.5.0** 含库与下方断言示例。上述复验脚本和原生测试随本轮源码提供。
+同一命令也验证合成样本 `61 0a 62 22`，核对 14 字节缩到 4 字节的过程。原版五项中应出现三项指定失败，候选应全部通过，命令退出码为 0。[五项测试与同预算结果](integration/downstream/README.md)
+
+Mooncakes **0.5.0** 提供下方断言。`cut_plans`、机场回归与验收脚本见本次源码。
 
 ## 第一条分块测试
 

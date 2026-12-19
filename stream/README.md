@@ -43,4 +43,17 @@ Create a new parser on each callback. Feed its borrowed byte views in order and 
 - For a report, use `@stream.start_check(data).run_chunks(observe)`. Saving its JSON also saves the input and observed values. Share only public fixtures.
 - The default assertion reduces cuts while retaining the original bytes. Set an admissible input domain when reducing data. A reduced witness need not be globally minimal.
 
+## Use the same plans for two readers (source checkout)
+
+`check` stops at a failure. When measuring multiple implementations, iterate scheduled cuts directly so that an early difference cannot change the budget.
+
+~~~moonbit
+let plans = @stream.cut_plans(data.length(), limit=31, pairwise=true)
+for cuts in plans {
+  compare_readers(data, cuts)
+}
+~~~
+
+Here `compare_readers` is your callback. Run the unsplit input separately. The iterator yields at most `limit` distinct nonempty schedules, each in its own array. It uses the same 2–32,768 byte bounds, seed and order as `check`. It performs no reads or shrinking. See the [equal-budget CSV example](../integration/downstream/delivery.mbt.in). This API postdates the published 0.5.0 library.
+
 [Pull reader and JSON Lines examples](https://github.com/3518936226-afk/MoonProbe/tree/main/integration/downstream) · [Replay and reference models](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/REFERENCE.md) · [Async](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/ASYNC.md)

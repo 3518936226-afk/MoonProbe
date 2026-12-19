@@ -7,6 +7,7 @@ A passing run is local compatibility evidence, not an endorsement.
 
 import argparse
 import base64
+import csv
 import hashlib
 import io
 import json
@@ -239,24 +240,27 @@ def native_delivery(root, sources, reader):
     mods = {k: sources/k for k in ("moonknob", "moonvar")}
     mods["mooncsv"] = sources/reader
     workspace(root, mods, [])
-    test = EXAMPLES / "native/delivery_test.mbt"
-    shutil.copyfile(test, root/"mooncsv/src"/test.name)
+    for test in (EXAMPLES / "native").glob("*_test.mbt"):
+        shutil.copyfile(test, root/"mooncsv/src"/test.name)
     result = subprocess.run(["moon", "test", "mooncsv/src", "--target", "js",
-                             "--frozen", "--deny-warn"], cwd=root, timeout=240,
-                            capture_output=True)
+                             "--frozen", "--deny-warn", "--test-failure-json"], cwd=root,
+                            timeout=240, capture_output=True)
     log = (result.stdout + result.stderr).decode("utf8")
     (root/"native.log").write_bytes(log.encode())
-    bad = reader == "csv"
-    failures = 2 if bad else 0
-    need(result.returncode == (2 if bad else 0) and
-         f"Total tests: 4, passed: {4-failures}, failed: {failures}." in log,
+    expected = {
+        "whole read keeps the first row": "missing a before BareQuote(2,2)",
+        "whole read keeps the header": "missing h before BareQuote(2,2)",
+        "read size preserves the prefix before a field limit":
+            "read 199 kept 00AK but 200 and 206 dropped it before field_bytes(32,33)",
+    } if reader == "csv" else {}
+    failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
+    passed = 5 - len(expected)
+    need((result.returncode != 0) == bool(expected) and len(failures) == len(expected)
+         and f"Total tests: 5, passed: {passed}, failed: {len(expected)}." in log,
          f"{reader}: unexpected native test outcome\n{log[-1000:]}")
-    if bad:
-        for clause, field in (("first row", "a"), ("header", "h")):
-            need(any(f'whole read keeps the {clause}' in line and
-                     f"FAILED: missing {field} before BareQuote(2,2)" in line
-                     for line in log.splitlines()), f"wrong failure for {clause}")
-    return {"exit": result.returncode, "passed": 4-failures, "failed": failures}
+    actual = {f["test_name"]: f["message"].split(" FAILED: ")[-1] for f in failures}
+    need(actual == expected, f"{reader}: unexpected native diagnostics {actual}")
+    return {"exit": result.returncode, "passed": passed, "failed": len(expected)}
 
 
 DELIVERY_CASES = {
@@ -310,8 +314,90 @@ def first_column(events):
     return [base64.b64decode(json.loads(e.split("/", 2)[2])[0]).decode() for e in events]
 
 
+# Unmodified data records 1..256 (without the header), see README for provenance.
+AIRPORT_SHA = "e9adde590b399e4f56b91cb4a261a31d8f5cbd17f5f75152a436fef80c1b2843"
+
+
+def airport_oracle(data, cap):
+    """Independent of the MoonBit reader. These records have one physical line each."""
+    events = []
+    for line, fields in enumerate(csv.reader(io.StringIO(data.decode(), newline=""), strict=True), 1):
+        if any(len(field.encode()) > cap for field in fields):
+            return f'Exceeded(kind="field_bytes", limit={cap}, got={cap+1})', events
+        parts = [base64.b64encode(field.encode()).decode() for field in fields]
+        events.append(f"row/{line}/" + json.dumps(parts, separators=(",", ":")))
+    return "EOF", events
+
+
+def compare_airports(samples, blocks, original):
+    summary = {}
+    for block_id, (data, sample) in enumerate(zip(blocks, samples, strict=True), 1):
+        need(base64.b64decode(sample["bytes"]) == data, "airport block changed")
+        for cap, case in zip((16, 32, 16 * 1024 * 1024), sample["cases"], strict=True):
+            need(case["limit"] == cap, "airport policy changed")
+            status, expected = airport_oracle(data, cap)
+            loses = original and status != "EOF" and bool(expected)
+            for method in ("single", "fixed", "pairwise"):
+                agg = summary.setdefault(str(cap), {}).setdefault(method, dict(
+                    calls=0, missedReads=0, lostRows=0, affected=[], firstDifference=[],
+                    terminalMismatches=0, ms=0.0))
+                groups = case[method]["groups"]
+                need(sum(g["n"] for g in groups) == 32, "unequal airport read budget")
+                need(groups[0]["events"] == ([] if loses else expected),
+                     f"block {block_id}: whole read disagrees with reference")
+                agg["calls"] += 32
+                agg["ms"] += case[method]["ms"]
+                if loses:
+                    agg["affected"].append(block_id)
+                if len(groups) > 1:
+                    agg["firstDifference"].append([block_id, groups[1]["first"]])
+                for g in groups:
+                    need(g["status"] == status, f"block {block_id}: wrong terminal result")
+                    got = g["events"]
+                    if got != expected:
+                        need(loses and got == expected[:len(got)],
+                             f"block {block_id}: {method} wrong prefix")
+                        agg["missedReads"] += g["n"]
+                        agg["lostRows"] += (len(expected) - len(got)) * g["n"]
+                if loses and method in ("fixed", "pairwise"):
+                    need(any(g["events"] == expected for g in groups),
+                         f"block {block_id}: bytewise delivery not recovered")
+    for policy, methods in summary.items():
+        for method, agg in methods.items():
+            agg["ms"] = round(agg["ms"], 4)
+            print(f"  cap={policy} {method}: {agg['calls']} reads, "
+                  f"missing={agg['missedReads']} divergent={len(agg['firstDifference'])}")
+    return summary
+
+
+def verify_limit(probe, pair, saved):
+    # Replay the exact same input and both cut plans on the second build.
+    report, replay = probe["report"], probe["replay"]
+    want = "FAIL" if saved is None else "PASS"
+    need(report["status"] == replay["status"] == want, "airport search or replay")
+    if saved is None:
+        status, rows = airport_oracle(pair, 32)
+        need(base64.b64decode(report["original"]) == base64.b64decode(report["bytes"]) == pair
+             and report["difference"] == dict(kind="EVENT_COUNT", event=0, control=status,
+                 observed=status, expectedItem=None, actualItem=rows[0])
+             and report["cuts"] == [199], "airport witness differs from native regression")
+    for stage in ("original", "reduced"):
+        need(replay[stage] == (report["difference"] if saved is None else None),
+             "airport failure changed in replay")
+    return report
+
+
 def delivery(out, sources):
-    original = None
+    raw = (EXAMPLES / "airport-256.csv").read_bytes()
+    need(sha(raw) == AIRPORT_SHA, "unexpected airport CSV snapshot")
+    lines = raw.splitlines(keepends=True)
+    blocks = [b"".join(lines[i:i+8]) for i in range(0, len(lines), 8)]
+    pair = lines[2] + lines[3]
+    template = (EXAMPLES/"delivery.mbt.in").read_text(encoding="utf8")
+    template = template.replace("AIRPORT_PAIR", json.dumps(base64.b64encode(pair).decode()))
+    template = template.replace("AIRPORT_BLOCKS", json.dumps([base64.b64encode(b).decode() for b in blocks]))
+    original = limit_report = None
+    airports = {}
     results = {}
     for name in ("csv", "candidate"):
         native = native_delivery(out/("native-"+name), sources, name)
@@ -319,10 +405,12 @@ def delivery(out, sources):
         # Same split point as integration/csv-lab/build.py. Keep the real ByteSource.
         main = work/"csv/main.mbt"
         adapter, _ = main.read_text(encoding="utf8").split("///|\nfn probe(", 1)
-        template = (EXAMPLES/"delivery.mbt.in").read_text(encoding="utf8")
-        witness = ("report.to_json().stringify()" if original is None else
-                   json.dumps(json.dumps(original, separators=(",", ":"))))
-        main.write_bytes((adapter+template.replace("SAVED_WITNESS", witness)).encode())
+        driver = adapter + template
+        for key, saved in (("SAVED_WITNESS", original), ("SAVED_LIMIT_WITNESS", limit_report)):
+            witness = ("report.to_json().stringify()" if saved is None else
+                       json.dumps(json.dumps(saved, separators=(",", ":"))))
+            driver = driver.replace(key, witness)
+        main.write_bytes(driver.encode())
         observed = json.loads(moon(work, "delivery", [
             "run", "csv", "--target", "js", "--release", "--frozen", "--deny-warn"]))
         report, replay = observed["report"], observed["replay"]
@@ -343,6 +431,13 @@ def delivery(out, sources):
         for field in ("original", "reduced"):
             need(replay[field] == (original["difference"] if name == "csv" else None),
                  name+" changed replay "+field)
+        limit_result = verify_limit(observed["fieldLimit"], pair, limit_report)
+        if name == "csv":
+            limit_report = limit_result
+            write_json(out/"airport-witness.json", limit_result)
+        print(f"{name} airports: {len(pair)} bytes, {len(limit_report['originalCuts'])} "
+              f"cuts -> {limit_report['cuts']}, replay={observed['fieldLimit']['replay']['status']}")
+        airports[name] = compare_airports(observed["airports"], blocks, name == "csv")
         cases = observed["cases"]
         table = compare_delivery(cases, name == "csv")
         full = cases[2]["whole"]["groups"][0]["events"]
@@ -358,9 +453,11 @@ def delivery(out, sources):
                              searchCalls=observed["searchCalls"], searchMs=observed["searchMs"],
                              checked=report["checked"], attempts=report["attempts"],
                              cuts=[len(report["originalCuts"]), len(report["cuts"])])
-        print(f"{name} native exit={native['exit']} passed={native['passed']}/4 "
+        print(f"{name} native exit={native['exit']} passed={native['passed']}/5 "
               f"replay={replay['status']}", flush=True)
     pins = {key: pin for key, pin in PINS.items() if key != "jsonl"}
+    write_json(out/"airports.json", dict(readers=airports, seed=20261213, blockRows=8,
+                                         blocks=len(blocks), sha256=AIRPORT_SHA))
     write_json(out/"delivery.json", dict(readers=results, sourcePins=pins, status="PASS",
                                         cases=list(DELIVERY_CASES), seed=20261213))
 

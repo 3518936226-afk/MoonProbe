@@ -14,6 +14,8 @@ pub fn check_prefixes(Bytes, (Bytes, Array[Int32]) -> Observation, mode? : Check
 
 pub fn chunks(Bytes, Array[Int32]) -> Array[Bytes] raise StreamError
 
+pub fn cut_plans(Int32, seed? : Int32, limit? : Int32, pairwise? : Bool) -> Iter[Array[Int32]] raise StreamError
+
 pub fn pairwise_limit(Int32) -> Int32 raise StreamError
 
 pub fn replay(Bytes, Array[Int32], (Bytes, Array[Int32]) -> Observation) -> Difference? raise StreamError
