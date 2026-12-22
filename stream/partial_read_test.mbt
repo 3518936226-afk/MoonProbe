@@ -243,3 +243,33 @@ test "read sweep identifies a rejected point, preserves observer errors and repl
     e => raise e
   }
 }
+
+///|
+/// The first fault is exercised. A fresh consumer then stops early on the
+/// second trial position, even though the control needed two calls.
+test "a shorter replay cannot claim coverage for a later read" {
+  let mut trials = 0
+  try {
+    ignore(
+      @stream.sweep_reads(
+        Interrupted,
+        (plan, fault) => {
+          trials += 1
+          let calls = if fault is None { 2 } else { 1 }
+          for _ in 0..<calls {
+            ignore(plan.read(1, n => n)) catch {
+              Interrupted => break
+              e => raise e
+            }
+          }
+          true
+        },
+        limit=2,
+      ),
+    )
+    fail("missed fault on read two")
+  } catch {
+    @stream.Unstable => assert_eq(trials, 4)
+    e => raise e
+  }
+}

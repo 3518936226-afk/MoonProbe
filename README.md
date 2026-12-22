@@ -24,7 +24,7 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 **短读与 I/O 故障测试**　[PartialRead](stream/README.md#script-short-reads-and-io-failures-source-checkout) 可以让第一次读取最多返回两个字节，第二次抛出指定错误，第三次由调用方决定是否重试。上面的命令同时验证 [moonvar 和 mooncsv 接入](integration/downstream/csv/partial_read_wbtest.mbt)，包括真实 EOF、注入错误和恢复读取。
 
-**自动遍历读取故障**　[`sweep_reads`](stream/README.md#sweep-read-failures-source-checkout) 先数出正常读取次数，再依次让每次读取失败一次或从该次起持续失败。上面的命令会验证 8 种 CSV 分块下的 28 个读取位置，检查重试是否丢行、重复交付或误报 EOF。
+**自动遍历读取故障**　[`sweep_reads`](stream/README.md#sweep-read-failures-source-checkout) 先数出正常读取次数，再依次让每次读取失败一次或从该次起持续失败。上面的命令会验证 8 种 CSV 分块下的 28 个读取位置，检查重试是否丢行、重复交付或误报 EOF。随后会故意让隔离副本吞掉连续第二次错误，检查测试是否报警。[查看两种后端的变异检查和复现命令](docs/VERIFICATION.md#读取故障与单字节边界的变异检查)。
 
 Mooncakes **0.5.0** 提供下方断言。`PartialRead`、`sweep_reads`、`locate_boundary`、`cut_plans` 与导出脚本请用本分支源码。
 

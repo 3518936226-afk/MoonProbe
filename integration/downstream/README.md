@@ -30,7 +30,7 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 第 4、5 项使用 [SQLite 的逐次 I/O 故障测试方法](https://www.sqlite.org/testing.html#i_o_error_testing)。每种分块先正常运行一次，再按调用序号依次注入单次和持续故障。CSV 的 8 种分块共 20 次数据读取和 8 次 EOF 探测，因此每个版本有 28 个位置、56 次故障运行和 8 次正常运行。位置按各自的正常路径统计，不代表独立缺陷数。
 
-**负向对照**　在隔离的原版副本中让 `SourceReader::refill` 遇到连续第二次字节源错误时返回 `false`，模拟误报 EOF。前 3 项仍通过，新增 CSV 遍历报 `MoonProbe read=1 mode=persistent contract failed`。复现这一点用整块读取和 `fault=(Persistent(1), error)`。此改动只用于本地实验，日常验收使用未改动的固定依赖。
+**负向对照**　`--delivery` 在两个固定版本通过后，另建一次性原版副本，让 `SourceReader::refill` 将连续第二次读取错误误报为 EOF。只有 CSV 遍历一项应失败，且必须报 `MoonProbe read=1 mode=persistent contract failed`，其余 4 项必须通过。用整块读取和 `fault=(Persistent(1), error)` 可定位到同一情况。查看 `repeated-error/mutant.log` 或 [CI 变异检查说明](../../docs/VERIFICATION.md#读取故障与单字节边界的变异检查)。此处模拟的是人为错误，固定源码和依赖缓存保持原样。
 
 这是两个固定版本在模拟 I/O 错误下的行为检查，不能据此推断上游承诺所有 I/O 错误都可以重试。切换读取器时只替换字节源适配与断言。[操作语义与最小示例](../../stream/README.md#script-short-reads-and-io-failures-source-checkout)
 

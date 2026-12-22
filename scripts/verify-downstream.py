@@ -1,7 +1,7 @@
 """Run MoonProbe on small, pinned third-party fixtures. Python 3.11+, Git, moon.
 
 The upstream source stays untouched. All generated files are under --out or
---cache. Only the JSONL negative control edits a disposable scanner copy.
+--cache. CSV and JSONL mutations only edit separate disposable copies.
 A passing run is local compatibility evidence, not an endorsement.
 """
 
@@ -446,6 +446,36 @@ def delivery_inputs(custom, cap):
     return blocks, pair, boundary_case(data, cap)
 
 
+def check_repeated_error(work, sources):
+    """Simulate the second consecutive byte-source error being mistaken for EOF."""
+    mods = {k: sources/k for k in ("probe", "moonknob", "moonvar")}
+    workspace(work, {**mods, "mooncsv": sources/"csv"}, ["csv"])
+    reader = work/"mooncsv/src/source_reader.mbt"
+    text = reader.read_text(encoding="utf8")
+    for old, new in [
+        ("priv mut eof : Bool", "priv mut eof : Bool\n  priv mut interrupted : Bool"),
+        ("eof: false,", "eof: false,\n    interrupted: false,"),
+        (r'err => raise InvalidDialect("byte source read failed: \{err}")',
+         r'''err => {
+        if self.interrupted { return false }
+        self.interrupted = true
+        raise InvalidDialect("byte source read failed: \{err}")
+      }'''),
+        ("if got == 0 {", "self.interrupted = false\n    if got == 0 {"),
+    ]:
+        need(text.count(old) == 1, "mooncsv mutation anchor changed: " + old)
+        text = text.replace(old, new)
+    reader.write_bytes(text.encode())
+    log = moon(work, "mutant", ["test", "csv/partial_read_wbtest.mbt", "--target", "js",
+                                "--frozen", "--deny-warn", "--test-failure-json"], failure=True)
+    failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
+    need("Total tests: 5, passed: 4, failed: 1." in log and len(failures) == 1
+         and failures[0]["test_name"].startswith("mooncsv sweeps every partition")
+         and failures[0]["message"].endswith(" FAILED: MoonProbe read=1 mode=persistent contract failed"),
+         "expected only the persistent CSV error check to fail\n" + log[-900:])
+    print("simulated CSV: repeated error mistaken for EOF caught at read=1 mode=persistent")
+
+
 def delivery(out, sources, blocks, pair, case):
     spec = [base64.b64encode(case["data"]).decode(), case["cap"], case["anchor"],
             case["status"], case["events"]]
@@ -562,6 +592,7 @@ def run(args, *, focused=False):
         workspace(out / name, mods, ["csv"])
     if focused:
         delivery(out, sources, *inputs)
+        check_repeated_error(out/"repeated-error", sources)
         return
     for name in ("jsonl", "simulated"):
         workspace(out / name, {"probe": sources / "probe", "scanner": sources / "jsonl"},

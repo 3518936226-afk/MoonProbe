@@ -116,3 +116,22 @@ test "invalid intervals fail before observing and n denotes a whole read" {
   assert_true(result is @stream.Adjacent(passing=2, failing=1, ..))
   assert_true(plans == [[1], [1], [], []])
 }
+
+///|
+/// A consumer may reuse the array that held its reference run. Clearing
+/// that array must not reverse which side of the boundary lost a row.
+test "the expected rows are frozen before the first boundary read" {
+  let events = ["a"]
+  let expected : @stream.Observation = { code: "limit", value: "", events, }
+  let result = @stream.locate_boundary(
+    b"ab",
+    (_, cuts) => {
+      events.clear()
+      { ..expected, events: if cuts.is_empty() { [] } else { ["a"] }, }
+    },
+    left=1,
+    right=2,
+    expected~,
+  )
+  assert_true(result is @stream.Adjacent(passing=1, failing=2, ..))
+}

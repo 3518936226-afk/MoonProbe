@@ -93,6 +93,26 @@ $python=(Get-Command python.exe).Source
 
 [模拟恢复结果](../evidence/december/round6/sdk-mock.json)和[带实装结果](../evidence/december/round6/sdk-install.json)分别为 14 与 15 项，后者包含前 14 项。
 
+## 读取故障与单字节边界的变异检查
+
+在源码根目录使用 MoonBit 1.0.0 RC2、Node 24、Python 3.11+，选择新的输出目录。第一条不需要网络或第三方库。第二条复用[固定依赖和离线缓存](../integration/downstream/README.md)。
+
+~~~sh
+python -B scripts/stream-lab.py --read-mutations --out work/read-mutations
+python -B scripts/verify-downstream.py --delivery --out work/delivery
+~~~
+
+第一条在 JS 和 Wasm-GC 各跑一次未修改的核心测试。随后每个隔离副本只注入一项错误，只跑能够识别该错误的具名测试。两个后端均须命中以下 9 个变异，共 18 次检出。它们独立于历史全量实验中的 29 条规则。
+
+| 位置 | 注入的错误 |
+|---|---|
+| `partial_read.mbt` | 单次故障变成持续、持续故障只发生一次、故障错误消耗短读步骤、只检查是否调用过读取器而漏掉后续未触发的故障 |
+| `boundary.mbt` | 相隔两字节就停止、只看终态、把不同失败混为一类、复用可变观察数组、复用可变预期数组 |
+
+在 `fc3cac4` 的旧测试上，最后一种读取故障变异和最后一种边界变异仍能通过。新增断言分别要求提前结束的第二次读取触发 `Unstable`，以及复用数组时仍能正确区分丢行的一侧。变异均为验证测试灵敏度而人为注入。
+
+PR 必跑这两条命令。只有指定测试产生预期断言失败才算检出，编译错误、超时、无匹配用例、测试仍通过都会使检查失败。从 Actions 的 `downstream-regressions` 下载 `read-mutations/read-mutations.json` 查看各规则的源码哈希、测试名及失败信息。第二条命令另有一项 [CSV 连续故障负向对照](../integration/downstream/README.md)，结果在 `delivery/repeated-error/mutant.log`。
+
 ## 定位某一层
 
 ~~~powershell
