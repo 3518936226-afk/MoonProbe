@@ -93,6 +93,70 @@ def controlled_build(directory, filename, src, dst, bridge=False):
     return {"source": digest(text.encode()), "changed": digest(revised.encode())}
 
 
+def read_mutations(targets):
+    """Run the portable PR controls, then one named test per isolated fault."""
+    read = "partial_read.mbt"
+    boundary = "boundary.mbt"
+    reader = "reader.mbt"
+    steps = "read sweep counts pass-through calls"
+    adjacent = "bracket an adjacent transition"
+    rules = [
+        ("alias-reference-cuts", "reference.mbt", "original_cuts: original.cuts.copy(),",
+         "original_cuts: original.cuts,", "editing a reference replay"),
+        ("no-small-cycle", reader, "request % 3 + 1", "request % 1 + 1",
+         "reader checks small requests"),
+        ("skip-eof", reader, "ignore(probe(size, 1))", "()",
+         "reader checks empty, EOF"),
+        ("miss-last-byte", reader, "for i in 0..<size {", "for i in 1..<size {",
+         "reader probes every offset"),
+        ("unwritten-zero", reader, "expected[off + i].lnot()", "b'\\x00'",
+         "reader probes every offset"),
+        ("once-repeats", read, "Once(n) => self.calls == n",
+         "Once(n) => self.calls >= n", steps),
+        ("persistent-stops", read, "self.calls >= n", "self.calls == n", steps),
+        ("consume-on-error", read, "if hit {", "if hit {\n      self.index += 1", steps),
+        ("missed-late-read", read, "run.calls < at", "run.calls == 0",
+         "a shorter replay cannot claim coverage"),
+        ("stop-two-apart", boundary, ".abs() == 1", ".abs() <= 2", adjacent),
+        ("status-only", boundary, "actual == wanted", "actual.code == wanted.code", adjacent),
+        ("merge-failures", boundary, "actual != failure", "actual.code != failure.code",
+         "a third observation cannot silently change"),
+        ("alias-sample", boundary, "first.events.copy()", "first.events",
+         "reused mutable observations"),
+        ("alias-oracle", boundary, "expected.events.copy()", "expected.events",
+         "the expected rows are frozen"),
+    ]
+    flags = ("--frozen", "--deny-warn")
+    controls = {}
+    for target in targets:
+        log = run("clean-" + target, "moon", "test", "engine", "stream",
+                  "--target", target, *flags, "--target-dir", out / "clean")
+        tally = re.search(r"Total tests: (\d+), passed: (\d+), failed: 0\.", log)
+        require(tally and tally[1] == tally[2] and int(tally[1]) > 0, "missing clean tests " + target)
+        controls[target] = int(tally[1])
+        print(target, tally[0], flush=True)
+
+    results = []
+    for label, filename, old, new, test in rules:
+        directory = out / ("mutant-" + label)
+        change = controlled_build(directory, filename, old, new)
+        suite = filename.removesuffix(".mbt") + "_test.mbt"
+        for target in targets:
+            key = label + "-" + target
+            log = run(key, "moon", "test", "stream/" + suite, "--target", target,
+                      *flags, "--filter", test + "*", "--test-failure-json",
+                      cwd=directory, negative=True)
+            failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
+            require("Total tests: 1, passed: 0, failed: 1." in log and len(failures) == 1
+                    and failures[0]["filename"] == suite and failures[0]["test_name"].startswith(test)
+                    and " FAILED: " in failures[0]["message"], key + ": unexpected failure\n" + log[-900:])
+            results.append({"id": label, "file": filename, "target": target, **change,
+                            "test": failures[0]["test_name"], "message": failures[0]["message"]})
+        print("caught", label, "on", *targets, flush=True)
+    save("read-mutations.json", {"controls": controls, "rules": len(rules), "caught": results})
+    return {"controls": controls, "readMutations": len(rules), "detections": len(results)}
+
+
 def mutations():
     rules = [
         ("duplicate", "cuts.mbt", "k <= last", "k < last"),
@@ -412,6 +476,8 @@ def test():
 if __name__ == "__main__":
     use_sdk(ROOT)
     ap = argparse.ArgumentParser()
+    ap.add_argument("--read-mutations", nargs="*", choices=(*TARGETS, "native"),
+                    help="run core tests and read/replay mutations (default: js wasm-gc)")
     ap.add_argument("--offline",action="store_true")
     ap.add_argument("--source",type=Path,help="local MoonStream git mirror, checked against the same pin")
     ap.add_argument("--out",type=Path)
@@ -431,6 +497,9 @@ if __name__ == "__main__":
     os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1")
     if args.offline:
         os.environ["GIT_ALLOW_PROTOCOL"] = "file"
-    summary=test()
+    if args.read_mutations is not None:
+        summary = read_mutations(args.read_mutations or ("js", "wasm-gc"))
+    else:
+        summary = test()
     save("summary.json",summary)
     print(json.dumps(summary,ensure_ascii=False))

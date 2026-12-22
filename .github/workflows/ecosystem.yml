@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -41,30 +42,38 @@ jobs:
           echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
           moon version --all
           moon -C "$MOON_HOME/lib/core" bundle --warn-list -a --all
-      - name: Run core tests
-        shell: bash
-        run: |
-          set -euo pipefail
-          targets=(js)
-          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
-            targets+=(wasm-gc wasm native)
-          fi
-          for target in "${targets[@]}"; do
-            moon test engine stream --target "$target" --deny-warn --frozen
-          done
-      - name: Test current CSV and JSON Lines consumers
-        if: github.event_name != 'pull_request'
+      - name: Test core and catch read, boundary and replay mutations on all four backends
+        run: python3 -B scripts/stream-lab.py --read-mutations js wasm-gc wasm native --out work/read-mutations
+      - name: Replay CSV delivery with the original and proposed readers
         shell: bash
         run: |
           set -euo pipefail
           moon package --list
           packages=(_build/publish/*.zip)
           test "${#packages[@]}" -eq 1
-          python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
-      - name: Audit release manifest and documentation
-        if: github.event_name == 'workflow_dispatch'
+          python3 -B scripts/verify-downstream.py --delivery --out work/delivery --archive "${packages[0]}"
+          cmp work/delivery/boundary_test.mbt evidence/delivery/boundary_test.mbt
+      - name: Test CSV and JSON Lines consumers on all four backends
         shell: bash
-        run: python3 -B scripts/verify-consumer.py --archive _build/publish/*.zip --out work/guide
+        run: |
+          set -euo pipefail
+          packages=(_build/publish/*.zip)
+          python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
+          # The JS delivery check above already runs these seven tests per reader.
+          for reader in csv candidate; do
+            for target in wasm-gc wasm native; do
+              dir="work/consumers/$reader"
+              moon -C "$dir" test csv --target "$target" --frozen --deny-warn 2>&1 | tee "$dir/reader-$target.log"
+              grep -F 'Total tests: 7, passed: 7, failed: 0.' "$dir/reader-$target.log"
+            done
+          done
+      - name: Audit release manifest and documentation on release changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! git diff --quiet HEAD^1 HEAD -- moon.mod evidence/releases; then
+            python3 -B scripts/verify-consumer.py --archive _build/publish/*.zip --out work/guide
+          fi
       - name: Check both submitted PR heads in isolated folders
         if: github.event_name == 'workflow_dispatch'
         shell: bash
@@ -81,10 +90,22 @@ jobs:
           test "${#packages[@]}" -eq 1
           python3 -B integration/csv-lab/build.py --offline --archive "${packages[0]}" --out work/csv-lab
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name != 'pull_request'
+        if: always()
         with:
           name: downstream-regressions
           path: |
+            work/read-mutations/read-mutations.json
+            work/delivery/*/reader.log
+            work/delivery/segment-offset/mutant.log
+            work/delivery/repeated-error/mutant.log
+            work/delivery/delivery.json
+            work/delivery/airports.json
+            work/delivery/airport-witness.json
+            work/delivery/boundary.json
+            work/delivery/boundary_test.mbt
+            work/delivery/witness.json
+            work/delivery/native-*/native.log
+            work/delivery/*/partial-read.log
             work/guide/guide.json
             work/consumers/summary.json
             work/proposal-check/summary.json

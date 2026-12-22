@@ -390,3 +390,25 @@ test "exact budget counts distinct plans without calling user code" {
   assert_true(bad)
   assert_eq(calls, 0)
 }
+
+///|
+test "editing a reference replay must not erase the original failure" {
+  let ok : @stream.Observation = { code: "OK", value: "", events: ["a"], }
+  let oracle = @stream.Reference::new("row-delivery/v1", _ => ok)
+  let reader = fn(_data : Bytes, cuts : Array[Int32]) -> @stream.Observation {
+    if cuts == [1] {
+      return { ..ok, events: [], }
+    }
+    ok
+  }
+  let example = oracle.compare(b"ab", reader, cuts=[1])
+  assert_eq(example.status, "FAIL")
+  assert_eq(example.cuts == [1], true)
+  let before = oracle.verify(example.to_json().stringify(), reader)
+  assert_eq(before.status, "FAIL")
+  // Try a whole read locally, leaving the original failure as a regression check.
+  example.cuts.clear()
+  let after = oracle.verify(example.to_json().stringify(), reader)
+  assert_eq(after.status, "FAIL")
+  assert_eq(example.original_cuts == [1], true)
+}

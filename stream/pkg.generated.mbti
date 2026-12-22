@@ -14,6 +14,10 @@ pub fn check_prefixes(Bytes, (Bytes, Array[Int32]) -> Observation, mode? : Check
 
 pub fn chunks(Bytes, Array[Int32]) -> Array[Bytes] raise StreamError
 
+pub fn cut_plans(Int32, seed? : Int32, limit? : Int32, pairwise? : Bool) -> Iter[Array[Int32]] raise StreamError
+
+pub fn locate_boundary(Bytes, (Bytes, Array[Int32]) -> Observation, left~ : Int32, right~ : Int32, expected~ : Observation) -> Boundary raise StreamError
+
 pub fn pairwise_limit(Int32) -> Int32 raise StreamError
 
 pub fn replay(Bytes, Array[Int32], (Bytes, Array[Int32]) -> Observation) -> Difference? raise StreamError
@@ -25,6 +29,10 @@ pub fn start_prefixes(Bytes, mode? : CheckMode, seed? : Int32, limit? : Int32, s
 pub fn start_replay(Bytes, Array[Int32]) -> Step[Difference?] raise StreamError
 
 pub fn start_verify(String, domain? : (Bytes) -> Bool) -> Step[Verification] raise StreamError
+
+pub fn[E] sweep_reads(E, (PartialRead[E], ReadFault?) -> Bool raise?, ops? : Array[PartialOp[E]], limit~ : Int32) -> Int32 raise
+
+pub fn test_reader((Int32, FixedArray[Byte]) -> Int32 raise?, expected~ : Bytes) -> Unit raise
 
 pub fn text_chunks(Bytes, Array[Int32]) -> Array[String] raise StreamError
 
@@ -40,6 +48,12 @@ pub(all) suberror StreamError {
 pub enum Action[T] {
   Done(T)
   Observe(Bytes, Array[Int32], (Observation) -> Step[T] raise StreamError)
+}
+
+pub enum Boundary {
+  Adjacent(passing~ : Int32, failing~ : Int32, failure~ : Observation)
+  Unbracketed
+  OtherOutcome(Int32)
 }
 
 pub(all) enum CheckMode {
@@ -79,6 +93,19 @@ pub(all) struct Observation {
   events : Array[String]
 }
 
+pub(all) enum PartialOp[E] {
+  Limited(Int32)
+  Unlimited
+  Err(E)
+}
+
+pub struct PartialRead[E] {
+  // private fields
+}
+pub fn[E] PartialRead::new(Array[PartialOp[E]], fault? : (ReadFault, E)) -> Self[E] raise StreamError
+pub fn[E : Error, T] PartialRead::read(Self[E], Int32, (Int32) -> T raise E) -> T raise E
+pub fn[E] PartialRead::remaining(Self[E]) -> Int32
+
 pub(all) struct PrefixReport {
   status : String
   source_bytes : Int32
@@ -89,6 +116,13 @@ pub(all) struct PrefixReport {
   finding : Report?
 }
 pub fn PrefixReport::to_json(Self) -> @json.Json
+
+#derive(Eq)
+pub(all) enum ReadFault {
+  Once(Int32)
+  Persistent(Int32)
+}
+pub fn ReadFault::at(Self) -> Int32
 
 type Reference
 pub fn Reference::compare(Self, Bytes, (Bytes, Array[Int32]) -> Observation, cuts? : Array[Int32], shrink? : Int32) -> Comparison raise StreamError

@@ -72,7 +72,7 @@ def main():
         for href in links:
             require(href in names, 'broken package link '+href)
         blocks = re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',text)
-        require(len(blocks)==7, 'expected a test import, a partition test and five consumer snippets')
+        require(len(blocks)==8, 'expected a test import, two stream tests and five consumer snippets')
         for entry in ('README.md','stream/README.md'):
             require(page(entry) == blocks[:2], entry+' must show the tested partition example')
         contract = page('engine/README.md')
@@ -97,6 +97,7 @@ def main():
     tests.mkdir()
     (tests/'moon.pkg').write_bytes(blocks[0].encode())
     (tests/'partition_test.mbt').write_bytes(blocks[1].encode())
+    (tests/'reader_test.mbt').write_bytes(blocks[7].encode())
     english = (ROOT/'docs/QUICKSTART.md').read_text(encoding='utf8')
     require(re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',english) == blocks[:2],
             'English quickstart must use the tested examples')
@@ -112,7 +113,7 @@ def main():
     reset = {}
     results = {}
     quickstart = {}
-    for target in ('js','wasm-gc','wasm'):
+    for target in ('js','wasm-gc','wasm','native'):
         contract_run = subprocess.run(['moon','test','consumer/contract','--target',target,'--deny-warn'],
                                       cwd=out,capture_output=True,timeout=100)
         output = contract_run.stdout + contract_run.stderr
@@ -124,7 +125,7 @@ def main():
                                 cwd=out,capture_output=True,timeout=100)
         detail = tested.stdout + tested.stderr
         (out/('test-'+target+'.log')).write_bytes(detail)
-        require(tested.returncode == 0 and b'Total tests: 1, passed: 1, failed: 0.' in detail,
+        require(tested.returncode == 0 and b'Total tests: 2, passed: 2, failed: 0.' in detail,
                 target+' partition test failed\n'+detail.decode('utf8','replace')[-1200:])
         quickstart[target] = 'PASS'
         broken = subprocess.run(['moon','test','consumer/reset_offset','--target',target,'--deny-warn'],

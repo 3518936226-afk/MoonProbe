@@ -1,17 +1,19 @@
 """Run MoonProbe on small, pinned third-party fixtures. Python 3.11+, Git, moon.
 
 The upstream source stays untouched. All generated files are under --out or
---cache. Only the JSONL negative control edits a disposable scanner copy.
+--cache. CSV and JSONL mutations only edit separate disposable copies.
 A passing run is local compatibility evidence, not an endorsement.
 """
 
 import argparse
 import base64
+import csv
 import hashlib
 import io
 import json
 import os
 from pathlib import Path, PurePosixPath
+from string import Template
 import shutil
 import subprocess
 import sys
@@ -234,7 +236,357 @@ def check_jsonl(work, target, simulated):
                 nonemptySchedules=1 if simulated else 4095)
 
 
-def run(args):
+def native_delivery(root, sources, reader, generated, test_count):
+    # No project dependency in this workspace, even as a local override.
+    mods = {k: sources/k for k in ("moonknob", "moonvar")}
+    mods["mooncsv"] = sources/reader
+    workspace(root, mods, [])
+    for test in (EXAMPLES / "native").glob("*_test.mbt"):
+        shutil.copyfile(test, root/"mooncsv/src"/test.name)
+    shutil.copyfile(root.parent/"boundary_test.mbt", root/"mooncsv/src/boundary_test.mbt")
+    result = subprocess.run(["moon", "test", "mooncsv/src", "--target", "js",
+                             "--frozen", "--deny-warn", "--test-failure-json"], cwd=root,
+                            timeout=240, capture_output=True)
+    log = (result.stdout + result.stderr).decode("utf8")
+    (root/"native.log").write_bytes(log.encode())
+    expected = {
+        **generated,
+        "whole read keeps the first row": "missing a before BareQuote(2,2)",
+        "whole read keeps the header": "missing h before BareQuote(2,2)",
+        "read size preserves the prefix before a field limit":
+            "read 199 kept 00AK but 200 and 206 dropped it before field_bytes(32,33)",
+    } if reader == "csv" else {}
+    failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
+    passed = test_count - len(expected)
+    need((result.returncode != 0) == bool(expected) and len(failures) == len(expected)
+         and f"Total tests: {test_count}, passed: {passed}, failed: {len(expected)}." in log,
+         f"{reader}: unexpected native test outcome\n{log[-1000:]}")
+    actual = {f["test_name"]: f["message"].split(" FAILED: ")[-1] for f in failures}
+    need(actual == expected, f"{reader}: unexpected native diagnostics {actual}")
+    return {"exit": result.returncode, "passed": passed, "failed": len(expected)}
+
+
+DELIVERY_CASES = {
+    "normal": (b"a\nb\n", "EOF", [A, row(2, b"b")]),
+    **{k: EXPECTED[k] for k in ("quote", "reduced", "header", "no-rows")},
+}
+
+
+def compare_delivery(cases, original):
+    # Score status and delivery on the exact same calls. Compilation, the
+    # separate strict reduction and replay are excluded from these timings.
+    summary = {}
+    for strategy in ("whole", "single", "bounded"):
+        calls = missed = 0
+        failures, signatures, disagreement, elapsed = [], set(), [], 0
+        for i, ((name, (data, status, events)), case) in enumerate(
+                zip(DELIVERY_CASES.items(), cases, strict=True), 1):
+            need(base64.b64decode(case["bytes"]) == data and case["header"] == (name == "header"),
+                 "unexpected fixture or dialect "+name)
+            group = case[strategy]
+            groups = group["groups"]
+            n = sum(g["n"] for g in groups)
+            budget = {"whole": 1, "single": len(data)-1, "bounded": min(8, 2**(len(data)-1))}
+            need(n == budget[strategy], strategy+" read budget "+name)
+            calls += n
+            elapsed += group["ms"]
+            if len(groups) > 1:
+                disagreement.append(i)
+            for g in groups:
+                need(g["status"] == status, name+" terminal result changed")
+                if g["events"] != events:
+                    need(not g["events"] and events, name+" unexpected delivered records")
+                    missed += g["n"]
+                    failures.append(i)
+                    signatures.add(events[0].split("/")[0]+" missing before "+status)
+            if name == "header":
+                need(len(groups) == 1, "header outcomes must agree on every plan")
+        need(failures == ([2, 3, 4] if original else []), strategy+" cases changed")
+        need(disagreement == ([2, 3] if original and strategy != "whole" else []),
+             strategy+" inconsistent chunk behavior")
+        expected_misses = {"whole": 3, "single": 15, "bounded": 13}
+        need(missed == (expected_misses[strategy] if original else 0),
+             strategy+" changed missing-read count")
+        summary[strategy] = dict(cases=len(cases), calls=calls, terminalMismatches=0, disagreement=disagreement,
+                                 affected=failures, missedReads=missed,
+                                 signatures=sorted(signatures), ms=round(elapsed, 4))
+    return summary
+
+
+def first_column(events):
+    return [base64.b64decode(json.loads(e.split("/", 2)[2])[0]).decode() for e in events]
+
+
+# Unmodified data records 1..256 (without the header), see README for provenance.
+AIRPORT_SHA = "e9adde590b399e4f56b91cb4a261a31d8f5cbd17f5f75152a436fef80c1b2843"
+
+
+def airport_oracle(data, cap):
+    """Independent of the MoonBit reader. These records have one physical line each."""
+    events = []
+    for line, fields in enumerate(csv.reader(io.StringIO(data.decode(), newline=""), strict=True), 1):
+        if any(len(field.encode()) > cap for field in fields):
+            return f'Exceeded(kind="field_bytes", limit={cap}, got={cap+1})', events
+        parts = [base64.b64encode(field.encode()).decode() for field in fields]
+        events.append(f"row/{line}/" + json.dumps(parts, separators=(",", ":")))
+    return "EOF", events
+
+
+def boundary_case(data, cap):
+    """The export adapter expects two headerless records, one per physical line."""
+    need(0 < cap and len(data) <= 32768, "positive field limit and at most 32768 bytes required")
+    lines = data.splitlines(keepends=True)
+    need(len(lines) == 2 and all(line.rstrip(b"\r\n") for line in lines),
+         "expected two nonempty single-line CSV records")
+    status, events = airport_oracle(data, cap)
+    need(status != "EOF" and len(events) == 1, "only the second record may exceed the field limit")
+    fields = [base64.b64decode(x) for x in json.loads(events[0].split("/", 2)[2])]
+    return dict(data=data, anchor=len(lines[0]), cap=cap, status=status, events=events, fields=fields)
+
+
+def mbt_bytes(raw):
+    # Keep printable ASCII readable. Escape quotes, interpolation and UTF-8 as bytes.
+    return 'b"' + ''.join(chr(c) if 32 <= c < 127 and c not in (34, 92)
+                          else f"\\x{c:02x}" for c in raw) + '"'
+
+
+def export_boundary(out, case, pairs):
+    """Render one self-contained file from the observed offsets and the independent oracle."""
+    cap = case["cap"]
+    need(len(pairs) == 2, "expected a bracket on each side of the completed row")
+    tests, failures = [], {}
+    for pair in pairs:
+        good, bad = pair["passing"], pair["failing"]
+        need(abs(good - bad) == 1, "non-adjacent first reads")
+        print(f"boundary: {good} PASS / {bad} FAIL ({pair['calls']} reads)")
+    for cut in sorted({p[side] for p in pairs for side in ("passing", "failing")}):
+        name = f"deliver row 1 with first read {cut}"
+        if any(cut == p["failing"] for p in pairs):
+            failures[name] = (f"missing row 1 after first read of {cut} bytes "
+                              f"before field_bytes({cap},{cap+1})")
+        tests.append(f'///|\ntest "{name}" {{\n  check_boundary_read({cut})\n}}')
+    template = Template((EXAMPLES/"native/boundary_test.mbt.in").read_text(encoding="utf8"))
+    generated = template.substitute(data=mbt_bytes(case["data"]), cap=cap, got=cap+1,
+        fields=",\n    ".join(map(mbt_bytes, case["fields"])), tests="\n\n".join(tests))
+    target = out/"boundary_test.mbt"
+    target.write_bytes(generated.encode())
+    write_json(out/"boundary.json", dict(pairs=pairs, bytes=len(case["data"]), fieldLimit=cap,
+        inputSHA256=sha(case["data"]), testSHA256=sha(target.read_bytes()),
+        terminal=case["status"], expected=case["events"], failureEvents=[]))
+    return failures, len(tests)
+
+def compare_airports(samples, blocks, original):
+    summary = {}
+    for block_id, (data, sample) in enumerate(zip(blocks, samples, strict=True), 1):
+        need(base64.b64decode(sample["bytes"]) == data, "airport block changed")
+        for cap, case in zip((16, 32, 16 * 1024 * 1024), sample["cases"], strict=True):
+            need(case["limit"] == cap, "airport policy changed")
+            status, expected = airport_oracle(data, cap)
+            loses = original and status != "EOF" and bool(expected)
+            for method in ("single", "fixed", "pairwise"):
+                agg = summary.setdefault(str(cap), {}).setdefault(method, dict(
+                    calls=0, missedReads=0, lostRows=0, affected=[], firstDifference=[],
+                    terminalMismatches=0, ms=0.0))
+                groups = case[method]["groups"]
+                need(sum(g["n"] for g in groups) == 32, "unequal airport read budget")
+                need(groups[0]["events"] == ([] if loses else expected),
+                     f"block {block_id}: whole read disagrees with reference")
+                agg["calls"] += 32
+                agg["ms"] += case[method]["ms"]
+                if loses:
+                    agg["affected"].append(block_id)
+                if len(groups) > 1:
+                    agg["firstDifference"].append([block_id, groups[1]["first"]])
+                for g in groups:
+                    need(g["status"] == status, f"block {block_id}: wrong terminal result")
+                    got = g["events"]
+                    if got != expected:
+                        need(loses and got == expected[:len(got)],
+                             f"block {block_id}: {method} wrong prefix")
+                        agg["missedReads"] += g["n"]
+                        agg["lostRows"] += (len(expected) - len(got)) * g["n"]
+                if loses and method in ("fixed", "pairwise"):
+                    need(any(g["events"] == expected for g in groups),
+                         f"block {block_id}: bytewise delivery not recovered")
+    for policy, methods in summary.items():
+        for method, agg in methods.items():
+            agg["ms"] = round(agg["ms"], 4)
+            print(f"  cap={policy} {method}: {agg['calls']} reads, "
+                  f"missing={agg['missedReads']} divergent={len(agg['firstDifference'])}")
+    return summary
+
+
+def verify_limit(probe, pair, saved):
+    # Replay the exact same input and both cut plans on the second build.
+    report, replay = probe["report"], probe["replay"]
+    want = "FAIL" if saved is None else "PASS"
+    need(report["status"] == replay["status"] == want, "airport search or replay")
+    if saved is None:
+        status, rows = airport_oracle(pair, 32)
+        need(base64.b64decode(report["original"]) == base64.b64decode(report["bytes"]) == pair
+             and report["difference"] == dict(kind="EVENT_COUNT", event=0, control=status,
+                 observed=status, expectedItem=None, actualItem=rows[0])
+             and report["cuts"] == [199], "airport witness differs from native regression")
+    for stage in ("original", "reduced"):
+        need(replay[stage] == (report["difference"] if saved is None else None),
+             "airport failure changed in replay")
+    return report
+
+
+def delivery_inputs(custom, cap):
+    raw = (EXAMPLES / "airport-256.csv").read_bytes()
+    need(sha(raw) == AIRPORT_SHA, "unexpected airport CSV snapshot")
+    lines = raw.splitlines(keepends=True)
+    blocks = [b"".join(lines[i:i+8]) for i in range(0, len(lines), 8)]
+    pair = lines[2] + lines[3]
+    data = pair
+    if custom:
+        with custom.open("rb") as f:
+            data = f.read(32769)
+    return blocks, pair, boundary_case(data, cap)
+
+
+def check_segment_offset(work, sources):
+    """The CSV reads start at segment boundaries. Only the positional probe should fail."""
+    mods = {k: sources/k for k in ("probe", "moonknob", "moonvar")}
+    workspace(work, {**mods, "mooncsv": sources/"csv"}, ["csv"])
+    source = work/"moonvar/src/slice/source.mbt"
+    text = source.read_text(encoding="utf8")
+    start = "let mut pos = offset"
+    need(text.count(start) == 1, "moonvar segment offset anchor changed")
+    source.write_bytes(text.replace(start,
+        "let mut pos = if idx == 0 { 0L } else { self.ends[idx - 1] }").encode())
+    log = moon(work, "mutant", ["test", "csv/reader_wbtest.mbt", "--target", "js",
+                                "--frozen", "--deny-warn", "--test-failure-json"], failure=True)
+    failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
+    need("Total tests: 2, passed: 1, failed: 1." in log and len(failures) == 1
+         and failures[0]["filename"] == "reader_wbtest.mbt"
+         and failures[0]["test_name"].startswith("mooncsv delivers quoted fields")
+         and failures[0]["message"].endswith(
+             " FAILED: MoonProbe read_at offset=1 capacity=2 byte=1 expected=100 actual=105"),
+         "expected only the intra-segment read to fail\n" + log[-900:])
+    print("simulated moonvar: aligned CSV passed, offset 1 expected d, got i")
+
+
+def check_repeated_error(work, sources):
+    """Simulate the second consecutive byte-source error being mistaken for EOF."""
+    mods = {k: sources/k for k in ("probe", "moonknob", "moonvar")}
+    workspace(work, {**mods, "mooncsv": sources/"csv"}, ["csv"])
+    reader = work/"mooncsv/src/source_reader.mbt"
+    text = reader.read_text(encoding="utf8")
+    for old, new in [
+        ("priv mut eof : Bool", "priv mut eof : Bool\n  priv mut interrupted : Bool"),
+        ("eof: false,", "eof: false,\n    interrupted: false,"),
+        (r'err => raise InvalidDialect("byte source read failed: \{err}")',
+         r'''err => {
+        if self.interrupted { return false }
+        self.interrupted = true
+        raise InvalidDialect("byte source read failed: \{err}")
+      }'''),
+        ("if got == 0 {", "self.interrupted = false\n    if got == 0 {"),
+    ]:
+        need(text.count(old) == 1, "mooncsv mutation anchor changed: " + old)
+        text = text.replace(old, new)
+    reader.write_bytes(text.encode())
+    log = moon(work, "mutant", ["test", "csv/partial_read_wbtest.mbt", "--target", "js",
+                                "--frozen", "--deny-warn", "--test-failure-json"], failure=True)
+    failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
+    need("Total tests: 5, passed: 4, failed: 1." in log and len(failures) == 1
+         and failures[0]["test_name"].startswith("mooncsv sweeps every partition")
+         and failures[0]["message"].endswith(" FAILED: MoonProbe read=1 mode=persistent contract failed"),
+         "expected only the persistent CSV error check to fail\n" + log[-900:])
+    print("simulated CSV: repeated error mistaken for EOF caught at read=1 mode=persistent")
+
+
+def delivery(out, sources, blocks, pair, case):
+    spec = [base64.b64encode(case["data"]).decode(), case["cap"], case["anchor"],
+            case["status"], case["events"]]
+    template = (EXAMPLES/"delivery.mbt.in").read_text(encoding="utf8")
+    template = template.replace("BOUNDARY_CASE", "(" + ", ".join(map(json.dumps, spec)) + ")")
+    template = template.replace("AIRPORT_PAIR", json.dumps(base64.b64encode(pair).decode()))
+    template = template.replace("AIRPORT_BLOCKS", json.dumps([base64.b64encode(b).decode() for b in blocks]))
+    original = limit_report = None
+    airports = {}
+    results = {}
+    for name in ("csv", "candidate"):
+        work = out/name
+        reader = moon(work, "reader", [
+            "test", "csv/reader_wbtest.mbt", "--target", "js", "--frozen", "--deny-warn"])
+        need("Total tests: 2, passed: 2, failed: 0." in reader,
+             f"{name}: reader contract tests did not both pass")
+        print(f"{name} reader contract: 2/2 passed (moonvar sources and mooncsv)")
+        partial = moon(work, "partial-read", [
+            "test", "csv/partial_read_wbtest.mbt", "--target", "js", "--frozen", "--deny-warn"])
+        need("Total tests: 5, passed: 5, failed: 0." in partial,
+             f"{name}: the short-read and fault sweep tests did not all run")
+        print(f"{name} partial reads: 5/5 passed (moonvar and mooncsv, once and persistent)")
+        # Same split point as integration/csv-lab/build.py. Keep the real ByteSource.
+        main = work/"csv/main.mbt"
+        adapter, _ = main.read_text(encoding="utf8").split("///|\nfn probe(", 1)
+        driver = adapter + template.replace("FIND_BOUNDARIES", str(name == "csv").lower())
+        for key, saved in (("SAVED_WITNESS", original), ("SAVED_LIMIT_WITNESS", limit_report)):
+            witness = ("report.to_json().stringify()" if saved is None else
+                       json.dumps(json.dumps(saved, separators=(",", ":"))))
+            driver = driver.replace(key, witness)
+        main.write_bytes(driver.encode())
+        observed = json.loads(moon(work, "delivery", [
+            "run", "csv", "--target", "js", "--release", "--frozen", "--deny-warn"]))
+        report, replay = observed["report"], observed["replay"]
+        expected = "FAIL" if name == "csv" else "PASS"
+        need(report["status"] == replay["status"] == expected, name+" search or replay")
+        if name == "csv":
+            original = report
+            need(base64.b64decode(report["original"]) == EXPECTED["quote"][0]
+                 and report["originalCuts"] == list(range(1, 14))
+                 and base64.b64decode(report["bytes"]) == EXPECTED["reduced"][0]
+                 and report["cuts"] == [3], "unexpected CSV reduction")
+            need(report["difference"] == dict(kind="EVENT_COUNT", event=0, control=BARE,
+                 observed=BARE, expectedItem=None, actualItem=A), "wrong missing row")
+            write_json(out/"witness.json", original)
+            print(f"quote: {len(EXPECTED['quote'][0])} bytes cuts={report['originalCuts']} -> "
+                  f"{len(EXPECTED['reduced'][0])} bytes {base64.b64decode(report['bytes']).hex(' ')} "
+                  f"cuts={report['cuts']} {report['difference']['kind']} event={report['difference']['event']}")
+        for field in ("original", "reduced"):
+            need(replay[field] == (original["difference"] if name == "csv" else None),
+                 name+" changed replay "+field)
+        limit_result = verify_limit(observed["fieldLimit"], pair, limit_report)
+        if name == "csv":
+            limit_report = limit_result
+            write_json(out/"airport-witness.json", limit_result)
+            generated, count = export_boundary(out, case, observed["boundaries"])
+            test_count = 5 + count
+        native = native_delivery(out/("native-"+name), sources, name, generated, test_count)
+        print(f"{name} airports: {len(pair)} bytes, {len(limit_report['originalCuts'])} "
+              f"cuts -> {limit_report['cuts']}, replay={observed['fieldLimit']['replay']['status']}")
+        airports[name] = compare_airports(observed["airports"], blocks, name == "csv")
+        cases = observed["cases"]
+        table = compare_delivery(cases, name == "csv")
+        full = cases[2]["whole"]["groups"][0]["events"]
+        need(observed["at3"] == [A] and full == ([] if name == "csv" else [A]),
+             name+" reduced read disagrees with native test")
+        print(f"{name} expected={first_column(EXPECTED['reduced'][2])} whole={first_column(full)} "
+              f"cut[3]={first_column(observed['at3'])} terminal={cases[2]['whole']['groups'][0]['status']}")
+        for method, row in table.items():
+            print(f"  {method}: calls={row['calls']} status-only=0 "
+                  f"missing={row['missedReads']} cases={row['affected']} "
+                  f"signatures={len(row['signatures'])} ms={row['ms']}")
+        results[name] = dict(native=native, replay=replay["status"], comparison=table,
+                             searchCalls=observed["searchCalls"], searchMs=observed["searchMs"],
+                             checked=report["checked"], attempts=report["attempts"],
+                             cuts=[len(report["originalCuts"]), len(report["cuts"])])
+        print(f"{name} native exit={native['exit']} passed={native['passed']}/{test_count} "
+              f"replay={replay['status']}", flush=True)
+    pins = {key: pin for key, pin in PINS.items() if key != "jsonl"}
+    write_json(out/"airports.json", dict(readers=airports, seed=20261213, blockRows=8,
+                                         blocks=len(blocks), sha256=AIRPORT_SHA))
+    write_json(out/"delivery.json", dict(readers=results, sourcePins=pins, status="PASS",
+                                        cases=list(DELIVERY_CASES), seed=20261213))
+
+
+def run(args, *, focused=False):
+    if focused:
+        cap = args.field_limit if args.field_limit is not None else 32
+        inputs = delivery_inputs(args.boundary_csv, cap)
     out = args.out.resolve()
     cache = args.cache.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -257,12 +609,19 @@ def run(args):
     sources.mkdir()
     install_probe(sources / "probe", archive)
     for name in PINS:
+        if focused and name == "jsonl":
+            continue
         checkout(name, sources / name, cache, args.offline)
 
     for name in ("csv", "candidate"):
         mods = {key: sources / key for key in ("probe", "moonknob", "moonvar")}
         mods["mooncsv"] = sources / name
         workspace(out / name, mods, ["csv"])
+    if focused:
+        delivery(out, sources, *inputs)
+        check_segment_offset(out/"segment-offset", sources)
+        check_repeated_error(out/"repeated-error", sources)
+        return
     for name in ("jsonl", "simulated"):
         workspace(out / name, {"probe": sources / "probe", "scanner": sources / "jsonl"},
                   ["single", "jsonl"])
@@ -299,9 +658,18 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True, help="fresh directory for logs and workspaces")
     parser.add_argument("--cache", type=Path, default=ROOT / "work/downstream-cache")
     parser.add_argument("--archive", type=Path, help="use an existing MoonProbe package ZIP")
+    parser.add_argument("--delivery", action="store_true",
+                        help="small CSV delivery regression and native replay (JS)")
+    parser.add_argument("--boundary-csv", type=Path, help="two headerless UTF-8 records for --delivery export")
+    parser.add_argument("--field-limit", type=int, help="field byte cap for --delivery export (default 32)")
     parser.add_argument("--offline", action="store_true", help="only read pinned Git objects from cache")
     parser.add_argument("--target", nargs="+", choices=["js", "wasm", "wasm-gc", "native"], default=["js"])
     try:
-        run(parser.parse_args())
-    except (OSError, subprocess.SubprocessError, ValueError, zipfile.BadZipFile) as exc:
+        args = parser.parse_args()
+        if not args.delivery and (args.boundary_csv or args.field_limit is not None):
+            parser.error("--boundary-csv and --field-limit require --delivery")
+        if args.delivery and args.target != ["js"]:
+            parser.error("--delivery uses the JS reader")
+        run(args, focused=args.delivery)
+    except (OSError, subprocess.SubprocessError, ValueError, csv.Error, zipfile.BadZipFile) as exc:
         sys.exit("Downstream verification failed: " + str(exc))

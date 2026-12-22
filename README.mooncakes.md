@@ -1,10 +1,10 @@
 # MoonProbe · 流式回归测试与 JSON 契约测试
 
-MoonProbe compares the same bytes under different feed schedules. A failing case can be reduced, saved and replayed in a MoonBit test. Version 0.4.1 includes [stream](stream/assert_chunks.mbt) and [engine](engine/pkg.generated.mbti). The library has no third-party runtime dependencies.
+MoonProbe compares the same bytes under different feed schedules. A failing case can be reduced, saved and replayed in a MoonBit test. Version 0.6.0 includes [stream](stream/assert_chunks.mbt) and [engine](engine/pkg.generated.mbti). The library has no third-party runtime dependencies.
 
 ## 用现有项目跑第一条测试
 
-在模块根目录执行 `moon add 3518936226-afk/moonprobe@0.5.0`。旧版 0.3.1 仅提供 engine。向待测包的 `moon.pkg` 添加下面的测试导入。若已有 `for "test"` 段，把导入条目放进去。模块依赖会记录在 `moon.mod` 中。
+在模块根目录执行 `moon add 3518936226-afk/moonprobe@0.6.0`。旧版 0.3.1 仅提供 engine。向待测包的 `moon.pkg` 添加下面的测试导入。若已有 `for "test"` 段，把导入条目放进去。模块依赖会记录在 `moon.mod` 中。
 
 ~~~moonbit
 import {
@@ -67,7 +67,7 @@ members = ["./probe", "./consumer"]
 ~~~moonbit
 name = "example/review"
 version = "0.1.0"
-import { "3518936226-afk/moonprobe@0.5.0", }
+import { "3518936226-afk/moonprobe@0.6.0", }
 ~~~
 
 在 `consumer/moon.pkg` 中导入 stream，包类型选可执行程序。
@@ -110,7 +110,7 @@ fn main {
 }
 ~~~
 
-在父目录中运行 `moon run consumer --target wasm-gc`，预期打印 PASS。这个程序检出差异并验证修复，再用同一份记录复验旧故障。JS、Wasm-GC 和 Wasm 均可运行。
+在父目录中运行 `moon run consumer --target wasm-gc`，预期打印 PASS。这个程序检出差异并验证修复，再用同一份记录复验旧故障。JS、Wasm-GC、Wasm 和 Native 均可运行。
 
 ## 使用异步回调
 
@@ -129,6 +129,29 @@ async fn main {
 ~~~
 
 锁定工具链上的 JS 目标可直接运行此入口。Wasm-GC 编译同一入口会报 4037，要求导入 `moonbitlang/async`。库本身不依赖该包。在已有异步应用中可直接使用 `.run_async`，也可以从同步代码用 `.poll()` 接管调度。完整源码的 `integration/jsonl` 提供了常规 Wasm 上真实暂停读取的示例。
+
+## 测试按偏移读取的字节源
+
+复用第一节的测试导入，将下例保存为 `reader_test.mbt`。把回调换成待测读取器，并用独立的预期字节替换 `expected`。[test_reader](stream/reader.mbt) 会核对小块、单字节和末尾读取。
+
+~~~moonbit
+///|
+test "read a byte at any offset" {
+  let source = b"abc"
+  @stream.test_reader(
+    (off, dst) => {
+      let n = dst.length().min(source.length() - off)
+      for i in 0..<n {
+        dst[i] = source[off + i]
+      }
+      n
+    },
+    expected=b"abc",
+  )
+}
+~~~
+
+用 [PartialRead 和 sweep_reads](stream/partial_read.mbt) 模拟短读、单次故障和持续故障。对同一输入，若已找到一个成功切点和一个失败切点，可用 [locate_boundary](stream/boundary.mbt) 定位相邻的成功与失败切点。
 
 ## 能力和限制
 

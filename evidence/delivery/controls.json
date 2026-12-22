@@ -1,0 +1,183 @@
+{
+  "dateLocal": "2026-12-18 +08:00",
+  "base": "32678d5544746233f210a1b0376f88f1c81e5b92",
+  "platform": "Windows x64, JS release reader, Python 3.12.10, Node 24.20.0, Git 2.55.0.windows.5",
+  "toolchain": "moon 0.1.20261207 (454d7df), moonc v1.0.0-rc2+ca74ebe6d",
+  "newDirectory": {
+    "seconds": 20.062,
+    "exit": 0
+  },
+  "command": "python -B scripts/verify-downstream.py --delivery --out work/row-check",
+  "sourceArchiveSHA256": "b1caa7eca89125ce5fa590498ce7fa5ee9cef9e890465b8705b818e33db37d5f",
+  "nativeTestSHA256": "4411a3a54b36ce7d36f732e25e8b9ee2494e66d9d87f0d5b4d5bb7c21c1128fe",
+  "nativeLogs": {
+    "csv": [
+      "missing a before BareQuote(2,2)",
+      "missing h before BareQuote(2,2)",
+      "Total tests: 4, passed: 2, failed: 2."
+    ],
+    "candidate": [
+      "Total tests: 4, passed: 4, failed: 0."
+    ]
+  },
+  "simulatedCSVReversion": {
+    "changedFile": "src/source_reader.mbt",
+    "from": "candidate",
+    "to": "csv",
+    "gate": "rejected",
+    "diagnostics": [
+      "missing a before BareQuote(2,2)",
+      "missing h before BareQuote(2,2)",
+      "Total tests: 4, passed: 2, failed: 2."
+    ]
+  },
+  "independent": {
+    "adapter": "integration/csv-lab/independent.mbt.in",
+    "target": "js",
+    "bit": "k marks a cut after byte k+1",
+    "plansPerCase": 8,
+    "missingMasks": {
+      "reduced": [
+        0,
+        1
+      ],
+      "header": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "publicReadme": {
+    "empty": true,
+    "registryCachePresent": true,
+    "module": "3518936226-afk/moonprobe@0.5.0",
+    "target": "wasm-gc",
+    "source": "public README 32678d5",
+    "seconds": {
+      "add": 2.426,
+      "pass": 2.816,
+      "injected": 0.559,
+      "repaired": 0.518
+    },
+    "archiveSHA256": "b3cc09f19d1c2b0e775ebd1afc47d25f5590a7686600cc7e0fc1d0fd5b0f9b79",
+    "firstGreen": 5.244,
+    "secondsTotal": 6.322
+  },
+  "jsonl": {
+    "sourcePin": [
+      "bingchen10086/jsonl-inspector",
+      "fd9724e07c16b0fdcbe85db0fbb6acff899aad26",
+      "7ee292631ca7e8d206e9cf783c66cc06a19c250e"
+    ],
+    "real": {
+      "nonemptySchedules": 4095,
+      "partitionResult": "PASS",
+      "reducedCuts": [],
+      "simulated": false,
+      "singleCuts": 12,
+      "unsplit": true,
+      "upstream": 15
+    },
+    "simulated": {
+      "nonemptySchedules": 1,
+      "partitionResult": "EXPECTED_DIFFERENCE",
+      "reducedCuts": [
+        4,
+        5
+      ],
+      "simulated": true,
+      "singleCuts": 12,
+      "unsplit": true,
+      "upstream": 15
+    },
+    "savedSimulatedWitness": {
+      "attempts": 7,
+      "budgetHit": false,
+      "bytes": "IsOpIg0KMTIzNDUKMA==",
+      "checked": 1,
+      "covered": 12,
+      "cuts": [
+        4,
+        5
+      ],
+      "difference": {
+        "actualItem": "1@0:line_too_long",
+        "control": "EOF",
+        "event": 0,
+        "expectedItem": "1@0:\"é\"",
+        "kind": "EVENT",
+        "observed": "EOF"
+      },
+      "exhaustive": false,
+      "format": 1,
+      "original": "IsOpIg0KMTIzNDUKMA==",
+      "originalCuts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "pairwise": false,
+      "pairwiseComplete": false,
+      "seed": 20261213,
+      "singles": 0,
+      "status": "FAIL"
+    },
+    "replays": {
+      "simulated": {
+        "status": "FAIL",
+        "expected": {
+          "kind": "EVENT",
+          "event": 0,
+          "control": "EOF",
+          "observed": "EOF",
+          "expectedItem": "1@0:\"é\"",
+          "actualItem": "1@0:line_too_long"
+        },
+        "original": {
+          "kind": "EVENT",
+          "event": 0,
+          "control": "EOF",
+          "observed": "EOF",
+          "expectedItem": "1@0:\"é\"",
+          "actualItem": "1@0:line_too_long"
+        },
+        "reduced": {
+          "kind": "EVENT",
+          "event": 0,
+          "control": "EOF",
+          "observed": "EOF",
+          "expectedItem": "1@0:\"é\"",
+          "actualItem": "1@0:line_too_long"
+        }
+      },
+      "jsonl": {
+        "status": "PASS",
+        "expected": {
+          "kind": "EVENT",
+          "event": 0,
+          "control": "EOF",
+          "observed": "EOF",
+          "expectedItem": "1@0:\"é\"",
+          "actualItem": "1@0:line_too_long"
+        },
+        "original": null,
+        "reduced": null
+      }
+    }
+  }
+}
