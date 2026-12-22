@@ -41,7 +41,7 @@ jobs:
           echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
           moon version --all
           moon -C "$MOON_HOME/lib/core" bundle --warn-list -a --all
-      - name: Run core tests and catch read mutations on JS and Wasm-GC
+      - name: Run core tests and catch reader, fault and boundary mutations on JS and Wasm-GC
         run: python3 -B scripts/stream-lab.py --read-mutations --out work/read-mutations
       - name: Run remaining core targets
         if: github.event_name != 'pull_request'
@@ -92,6 +92,8 @@ jobs:
           name: downstream-regressions
           path: |
             work/read-mutations/read-mutations.json
+            work/delivery/*/reader.log
+            work/delivery/segment-offset/mutant.log
             work/delivery/repeated-error/mutant.log
             work/delivery/delivery.json
             work/delivery/airports.json

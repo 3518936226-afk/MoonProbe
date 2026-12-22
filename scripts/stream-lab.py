@@ -97,9 +97,18 @@ def read_mutations():
     """Run the portable PR controls, then one named test per isolated fault."""
     read = "partial_read.mbt"
     boundary = "boundary.mbt"
+    reader = "reader.mbt"
     steps = "read sweep counts pass-through calls"
     adjacent = "bracket an adjacent transition"
     rules = [
+        ("no-small-cycle", reader, "request % 3 + 1", "request % 1 + 1",
+         "reader checks small requests"),
+        ("skip-eof", reader, "ignore(probe(size, 1))", "()",
+         "reader checks empty, EOF"),
+        ("miss-last-byte", reader, "for i in 0..<size {", "for i in 1..<size {",
+         "reader probes every offset"),
+        ("unwritten-zero", reader, "expected[off + i].lnot()", "b'\\x00'",
+         "reader probes every offset"),
         ("once-repeats", read, "Once(n) => self.calls == n",
          "Once(n) => self.calls >= n", steps),
         ("persistent-stops", read, "self.calls >= n", "self.calls == n", steps),

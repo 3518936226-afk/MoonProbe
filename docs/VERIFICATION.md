@@ -102,16 +102,17 @@ python -B scripts/stream-lab.py --read-mutations --out work/read-mutations
 python -B scripts/verify-downstream.py --delivery --out work/delivery
 ~~~
 
-第一条在 JS 和 Wasm-GC 各跑一次未修改的核心测试。随后每个隔离副本只注入一项错误，只跑能够识别该错误的具名测试。两个后端均须命中以下 9 个变异，共 18 次检出。它们独立于历史全量实验中的 29 条规则。
+第一条在 JS 和 Wasm-GC 各跑一次未修改的核心测试。随后每个隔离副本只注入一项错误，只跑能够识别该错误的具名测试。两个后端均须命中以下 13 个变异，共 26 次检出。它们独立于历史全量实验中的 29 条规则。
 
 | 位置 | 注入的错误 |
 |---|---|
+| `reader.mbt` | 变长请求退化为固定 1 字节、跳过 EOF、单字节核对漏掉最后一字节、用全零初始化导致未写入的零字节误通过 |
 | `partial_read.mbt` | 单次故障变成持续、持续故障只发生一次、故障错误消耗短读步骤、只检查是否调用过读取器而漏掉后续未触发的故障 |
 | `boundary.mbt` | 相隔两字节就停止、只看终态、把不同失败混为一类、复用可变观察数组、复用可变预期数组 |
 
 在 `fc3cac4` 的旧测试上，最后一种读取故障变异和最后一种边界变异仍能通过。新增断言分别要求提前结束的第二次读取触发 `Unstable`，以及复用数组时仍能正确区分丢行的一侧。变异均为验证测试灵敏度而人为注入。
 
-PR 必跑这两条命令。只有指定测试产生预期断言失败才算检出，编译错误、超时、无匹配用例、测试仍通过都会使检查失败。从 Actions 的 `downstream-regressions` 下载 `read-mutations/read-mutations.json` 查看各规则的源码哈希、测试名及失败信息。第二条命令另有一项 [CSV 连续故障负向对照](../integration/downstream/README.md)，结果在 `delivery/repeated-error/mutant.log`。
+PR 必跑这两条命令。只有指定测试产生预期断言失败才算检出，编译错误、超时、无匹配用例、测试仍通过都会使检查失败。从 Actions 的 `downstream-regressions` 下载 `read-mutations/read-mutations.json` 查看各规则的源码哈希、测试名及失败信息。第二条命令另有 [moonvar 段内偏移和 CSV 连续故障两项负向对照](../integration/downstream/README.md#检查分段字节源的读取契约)，结果分别在 `delivery/segment-offset/mutant.log` 和 `delivery/repeated-error/mutant.log`。
 
 ## 定位某一层
 

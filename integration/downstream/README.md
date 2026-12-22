@@ -18,6 +18,18 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 2026-12-23 在 Windows x64 上用 Python 3.12.10、Node 24.20.0、moon 0.1.20261207、moonc v1.0.0-rc2+ca74ebe6d 本地运行。使用已缓存的 Git 对象，新建工作区、打包、编译及双版本验收共 30.26 秒，退出码 0。首次下载另计。
 
+### 检查分段字节源的读取契约
+
+同一条 `--delivery` 命令分别在原版和候选版的工作区运行 [两项测试](csv/reader_wbtest.mbt)，日志在 `csv/reader.log` 和 `candidate/reader.log`。第一项检查 moonvar 0.3.4 的连续字节源及 `PartialRead` 限读。第二项把带空段的 `SegmentedSource` 交给真实 mooncsv。每次请求 4 字节，先核对表头、带引号的跨段字段 `a,b`、无末尾换行的第二行和 EOF，再用 [test_reader](../../stream/README.md#test-a-positional-reader-source-checkout) 检查同一个字节源。两层分别使用手写的记录和字节预期。
+
+**负向对照**　在独立副本把 [moonvar 的段内起点](https://github.com/moonbitstack/moonvar/blob/3c225648557c5281ad2982bf7d2a3c21bab86b19/src/slice/source.mbt) 改成所在段的开头。CSV 恰好按段边界读，仍能得到全部预期记录。变长读取第二次从 `id,n` 的偏移 1 开始，期望 `d`，实际重复了 `i`。只有该项出现以下诊断才算检出，详见 `segment-offset/mutant.log`。
+
+~~~text
+MoonProbe read_at offset=1 capacity=2 byte=1 expected=100 actual=105
+~~~
+
+这是主动注入的偏移错误。固定的上游版本均通过。简单的段内偏移断言同样可以发现这个问题，公共入口的价值在于为不同实现重复执行同一组检查。这里验证的是字节源，CSV 记录的业务预期仍由调用方提供。
+
 ### 让短读和 I/O 错误可复现
 
 同一条 `--delivery` 命令还在原版和候选版的工作区分别运行 [5 项短读与故障测试](csv/partial_read_wbtest.mbt)，日志为 `csv/partial-read.log` 和 `candidate/partial-read.log`。这 5 项使用 MoonProbe 源码包，和下方 9 项无需 MoonProbe 的原生回归分开统计。

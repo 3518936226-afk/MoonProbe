@@ -43,6 +43,22 @@ Create a new parser on each callback. Feed its borrowed byte views in order and 
 - For a report, use `@stream.start_check(data).run_chunks(observe)`. Saving its JSON also saves the input and observed values. Share only public fixtures.
 - The default assertion reduces cuts while retaining the original bytes. Set an admissible input domain when reducing data. A reduced witness need not be globally minimal.
 
+## Test a positional reader (source checkout)
+
+Use a known fixture independent of the reader. This example needs the stream package and moonvar/slice in the caller. The core has no moonvar dependency.
+
+~~~moonbit
+let src = @slice.BytesSource::of(b"abc"[:])
+@stream.test_reader(
+  (off, dst) => src.read_at(off.to_int64(), @slice.MutByteSlice::of(dst)),
+  expected=b"abc",
+)
+~~~
+
+The callback receives a byte offset and a writable `FixedArray[Byte]`. Fill its prefix and return the count. For a nonempty request before EOF, any positive count within both the buffer and remaining content is legal. Return zero for an empty buffer or at EOF. Unexpected errors propagate. The first mismatch identifies the offset, requested capacity and count or differing byte (decimal).
+
+Adapted from [Go TestReader](https://github.com/golang/go/blob/go1.24.0/src/testing/iotest/reader.go#L101-L249). Cycle through 1, 2 and 3 byte requests, advancing by actual progress. Check EOF, whole and oversized requests, and revisit each byte in reverse order. Before each call the expected region is filled with the complement of the expected bytes so an unwritten zero cannot pass. Work is linear in fixture length, capped at 32,768 bytes. This is a positional fixture check. It does not test a seek cursor, all offset/size combinations or CSV semantics. [Run the two consumer tests](../integration/downstream/csv/reader_wbtest.mbt) for those separate CSV expectations.
+
 ## Script short reads and I/O failures (source checkout)
 
 `PartialRead` ports the synchronous read operations from Rust [partial-io 0.5.4](https://github.com/sunshowers-code/partial-io/tree/d082d7d7859506d81752e688b3ac9f322af2c64c). It works with a caller-supplied reader and its own error type. No Rust runtime is needed. This API is newer than Mooncakes 0.5.0.

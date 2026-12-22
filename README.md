@@ -22,6 +22,8 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 **只想保留测试？** 复制[已生成的单文件](evidence/delivery/boundary_test.mbt)到 mooncsv 的 `src/`，在下游模块根目录执行 `moon test src/boundary_test.mbt --target js --deny-warn`。这 4 项只用下游已有依赖，无需 MoonProbe、Python 或外部 CSV。
 
+**读取器契约测试**　能顺序读完整张表，能否从字段中间读对一个字节？源码版 [`test_reader`](stream/README.md#test-a-positional-reader-source-checkout) 只需提供读取回调和预期字节。上面的命令还会在隔离副本里注入段内偏移错误。CSV 表头和两条记录仍正确，按偏移 1 读取却把 `d` 读成 `i`。[查看真实接入和模拟对照](integration/downstream/README.md#检查分段字节源的读取契约)
+
 **短读与 I/O 故障测试**　[PartialRead](stream/README.md#script-short-reads-and-io-failures-source-checkout) 可以让第一次读取最多返回两个字节，第二次抛出指定错误，第三次由调用方决定是否重试。上面的命令同时验证 [moonvar 和 mooncsv 接入](integration/downstream/csv/partial_read_wbtest.mbt)，包括真实 EOF、注入错误和恢复读取。
 
 **自动遍历读取故障**　[`sweep_reads`](stream/README.md#sweep-read-failures-source-checkout) 先数出正常读取次数，再依次让每次读取失败一次或从该次起持续失败。上面的命令会验证 8 种 CSV 分块下的 28 个读取位置，检查重试是否丢行、重复交付或误报 EOF。随后会故意让隔离副本吞掉连续第二次错误，检查测试是否报警。[查看两种后端的变异检查和复现命令](docs/VERIFICATION.md#读取故障与单字节边界的变异检查)。

@@ -446,6 +446,28 @@ def delivery_inputs(custom, cap):
     return blocks, pair, boundary_case(data, cap)
 
 
+def check_segment_offset(work, sources):
+    """The CSV reads start at segment boundaries. Only the positional probe should fail."""
+    mods = {k: sources/k for k in ("probe", "moonknob", "moonvar")}
+    workspace(work, {**mods, "mooncsv": sources/"csv"}, ["csv"])
+    source = work/"moonvar/src/slice/source.mbt"
+    text = source.read_text(encoding="utf8")
+    start = "let mut pos = offset"
+    need(text.count(start) == 1, "moonvar segment offset anchor changed")
+    source.write_bytes(text.replace(start,
+        "let mut pos = if idx == 0 { 0L } else { self.ends[idx - 1] }").encode())
+    log = moon(work, "mutant", ["test", "csv/reader_wbtest.mbt", "--target", "js",
+                                "--frozen", "--deny-warn", "--test-failure-json"], failure=True)
+    failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
+    need("Total tests: 2, passed: 1, failed: 1." in log and len(failures) == 1
+         and failures[0]["filename"] == "reader_wbtest.mbt"
+         and failures[0]["test_name"].startswith("mooncsv delivers quoted fields")
+         and failures[0]["message"].endswith(
+             " FAILED: MoonProbe read_at offset=1 capacity=2 byte=1 expected=100 actual=105"),
+         "expected only the intra-segment read to fail\n" + log[-900:])
+    print("simulated moonvar: aligned CSV passed, offset 1 expected d, got i")
+
+
 def check_repeated_error(work, sources):
     """Simulate the second consecutive byte-source error being mistaken for EOF."""
     mods = {k: sources/k for k in ("probe", "moonknob", "moonvar")}
@@ -488,6 +510,11 @@ def delivery(out, sources, blocks, pair, case):
     results = {}
     for name in ("csv", "candidate"):
         work = out/name
+        reader = moon(work, "reader", [
+            "test", "csv/reader_wbtest.mbt", "--target", "js", "--frozen", "--deny-warn"])
+        need("Total tests: 2, passed: 2, failed: 0." in reader,
+             f"{name}: reader contract tests did not both pass")
+        print(f"{name} reader contract: 2/2 passed (moonvar sources and mooncsv)")
         partial = moon(work, "partial-read", [
             "test", "csv/partial_read_wbtest.mbt", "--target", "js", "--frozen", "--deny-warn"])
         need("Total tests: 5, passed: 5, failed: 0." in partial,
@@ -592,6 +619,7 @@ def run(args, *, focused=False):
         workspace(out / name, mods, ["csv"])
     if focused:
         delivery(out, sources, *inputs)
+        check_segment_offset(out/"segment-offset", sources)
         check_repeated_error(out/"repeated-error", sources)
         return
     for name in ("jsonl", "simulated"):
