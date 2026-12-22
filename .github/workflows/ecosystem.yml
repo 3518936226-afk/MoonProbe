@@ -99,6 +99,7 @@ jobs:
             work/delivery/boundary_test.mbt
             work/delivery/witness.json
             work/delivery/native-*/native.log
+            work/delivery/*/partial-read.log
             work/guide/guide.json
             work/consumers/summary.json
             work/proposal-check/summary.json

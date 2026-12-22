@@ -458,6 +458,11 @@ def delivery(out, sources, blocks, pair, case):
     results = {}
     for name in ("csv", "candidate"):
         work = out/name
+        partial = moon(work, "partial-read", [
+            "test", "csv/partial_read_wbtest.mbt", "--target", "js", "--frozen", "--deny-warn"])
+        need("Total tests: 3, passed: 3, failed: 0." in partial,
+             f"{name}: the short-read and fault tests did not all run")
+        print(f"{name} partial reads: 3/3 passed (moonvar and mooncsv)")
         # Same split point as integration/csv-lab/build.py. Keep the real ByteSource.
         main = work/"csv/main.mbt"
         adapter, _ = main.read_text(encoding="utf8").split("///|\nfn probe(", 1)

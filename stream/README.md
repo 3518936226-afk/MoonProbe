@@ -43,6 +43,49 @@ Create a new parser on each callback. Feed its borrowed byte views in order and 
 - For a report, use `@stream.start_check(data).run_chunks(observe)`. Saving its JSON also saves the input and observed values. Share only public fixtures.
 - The default assertion reduces cuts while retaining the original bytes. Set an admissible input domain when reducing data. A reduced witness need not be globally minimal.
 
+## Script short reads and I/O failures (source checkout)
+
+`PartialRead` ports the synchronous read operations from Rust [partial-io 0.5.4](https://github.com/sunshowers-code/partial-io/tree/d082d7d7859506d81752e688b3ac9f322af2c64c). It works with a caller-supplied reader and its own error type. No Rust runtime is needed. This API is newer than Mooncakes 0.5.0.
+
+~~~moonbit
+///|
+priv suberror TestIO {
+  Interrupted
+}
+
+///|
+test "retry starts where the previous short read ended" {
+  let plan : @stream.PartialRead[TestIO] = @stream.PartialRead::new([
+    Limited(2), Err(Interrupted), Unlimited,
+  ])
+  let data = b"abcd"
+  let mut offset = 0
+  let read = fn() -> Bytes raise TestIO {
+    plan.read(data.length() - offset, n => {
+      let start = offset
+      offset += n
+      data[start:offset].to_owned()
+    })
+  }
+  assert_eq(read(), b"ab")
+  try {
+    ignore(read())
+    fail("expected an interruption")
+  } catch {
+    Interrupted => ()
+    e => raise e
+  }
+  assert_eq(read(), b"cd")
+  assert_eq(plan.remaining(), 0)
+}
+~~~
+
+- Each call consumes one step, even if the source raises. `Limited(n)` asks for at most the smaller of the destination length and `n`. The source may return less. A negative limit is invalid. Explicit zero delegates a zero-length request and can look like EOF.
+- `Err(e)` raises the given error without calling the source. `Unlimited` and calls past the end pass through. The caller controls retries. Use the length of the actual destination and respect the limit in the callback.
+- Construct a fresh script for every replay. Check the result and `remaining()` so a fault scheduled after a premature stop cannot go unnoticed. When varying cuts, build one `Limited` per part before appending the error. Keeping a fault at a byte offset requires that the underlying source fill those requests.
+
+See the [moonvar and mooncsv tests](../integration/downstream/csv/partial_read_wbtest.mbt) for a real `ByteSource` adapter, a true EOF and an injected error across all eight partitions of a four-byte prefix.
+
 ## Locate one adjacent pass/fail pair (source checkout)
 
 Given an explicit `expected : @stream.Observation` and the same fresh-reader callback as `check`, bracket two first-read lengths on the same bytes. For example, if `report.cuts` contains one split, try that offset against the whole read. Use the expectation for `report.data`, which can differ from the original input.

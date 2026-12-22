@@ -18,6 +18,16 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 2026-12-23 在 Windows x64 上用 Python 3.12.10、Node 24.20.0、moon 0.1.20261207、moonc v1.0.0-rc2+ca74ebe6d 本地运行。使用已缓存的 Git 对象，新建工作区、打包、编译及双版本验收共 30.26 秒，退出码 0。首次下载另计。
 
+### 让短读和 I/O 错误可复现
+
+同一条 `--delivery` 命令还在原版和候选版的工作区分别运行 [3 项脚本化读取测试](csv/partial_read_wbtest.mbt)，日志为 `csv/partial-read.log` 和 `candidate/partial-read.log`。这 3 项使用 MoonProbe 源码包，和下方 9 项无需 MoonProbe 的原生回归分开统计。
+
+1. `moonvar` 连续短读仍能读满目标窗口。请求超出真实剩余字节时，检查截断位置和可用长度。
+2. `mooncsv` 读取 `a\nb\n`。第一次限读两字节，先收到 a。第二次模拟字节源抛出 `Truncated`，核对读取器报告的错误。显式再次调用应收到 b，最后才到 EOF。
+3. 把 `a\nb\n` 的 8 种切法逐一转换成限读步骤，在完整前缀后追加故障。每次核对两条记录、错误和脚本剩余步数。底层使用能按要求填满缓冲区的内存源，因此故障始终出现在偏移 4。任意真实设备若提前短读，需按实际返回字节重新判断位置。
+
+这是两个固定版本在模拟 I/O 错误下的行为检查，不能据此推断上游承诺所有 I/O 错误都可以重试。切换读取器时只替换字节源适配与断言。[操作语义与最小示例](../../stream/README.md#script-short-reads-and-io-failures-source-checkout)
+
 ### 自动找出相差一字节的两次读取
 
 [OurAirports](https://ourairports.com/data/) 两条连续记录共 206 字节。第一行 `00AK` 含换行占 98 字节。第二行的坐标内容从零基偏移 167 开始。设置 `max_field_bytes=32` 后，第 200 个输入字节触发同一错误 `Exceeded(field_bytes,32,33)`。限长是人为设置的策略，源文件没有插入错误。这里的通过要求**先交付第一行的全部 13 个字段，再报指定的错**。

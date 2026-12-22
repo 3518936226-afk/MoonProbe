@@ -89,6 +89,19 @@ pub(all) struct Observation {
   events : Array[String]
 }
 
+pub(all) enum PartialOp[E] {
+  Limited(Int32)
+  Unlimited
+  Err(E)
+}
+
+pub struct PartialRead[E] {
+  // private fields
+}
+pub fn[E] PartialRead::new(Array[PartialOp[E]]) -> Self[E] raise StreamError
+pub fn[E : Error, T] PartialRead::read(Self[E], Int32, (Int32) -> T raise E) -> T raise E
+pub fn[E] PartialRead::remaining(Self[E]) -> Int32
+
 pub(all) struct PrefixReport {
   status : String
   source_bytes : Int32

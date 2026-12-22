@@ -1,6 +1,12 @@
 # Licenses and references
 
-MoonProbe source: Apache License 2.0, see LICENSE. New implementation authored with Codex assistance. No copied third-party Schema validator or property-testing library is included.
+MoonProbe is licensed under Apache-2.0 (see LICENSE), except where a file carries its own license notice. The project includes work developed with Codex assistance.
+
+## partial-io
+
+[stream/partial_read.mbt](stream/partial_read.mbt) ports the synchronous read operations of [partial-io 0.5.4](https://github.com/sunshowers-code/partial-io/tree/d082d7d7859506d81752e688b3ac9f322af2c64c) from Rust to MoonBit. The upstream [operation definitions](https://github.com/sunshowers-code/partial-io/blob/d082d7d7859506d81752e688b3ac9f322af2c64c/src/lib.rs#L111-L137) and [read dispatch](https://github.com/sunshowers-code/partial-io/blob/d082d7d7859506d81752e688b3ac9f322af2c64c/src/read.rs#L84-L97) are MIT licensed. The source includes the full copyright and permission notice so it travels with the package. The first test adapts the upstream example. The port uses typed errors and a copied array with a remaining-step counter. It does not include the async runtime, write side or Rust generator integrations.
+
+## MoonBit toolchain
 
 MoonBit standard library and the four runtime C source files used during building: Copyright International Digital Economy Academy, Apache-2.0 as stated in their headers. These runtime files remain in the locally downloaded toolchain; their source text has not been copied into this repository. Source: https://github.com/moonbitlang/core and https://cli.moonbitlang.com/.
 

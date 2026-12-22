@@ -22,7 +22,9 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 **只想保留测试？** 复制[已生成的单文件](evidence/delivery/boundary_test.mbt)到 mooncsv 的 `src/`，在下游模块根目录执行 `moon test src/boundary_test.mbt --target js --deny-warn`。这 4 项只用下游已有依赖，无需 MoonProbe、Python 或外部 CSV。
 
-Mooncakes **0.5.0** 提供下方断言。`locate_boundary`、`cut_plans` 与导出脚本请用本分支源码。
+**短读与 I/O 故障测试**　[PartialRead](stream/README.md#script-short-reads-and-io-failures-source-checkout) 可以让第一次读取最多返回两个字节，第二次抛出指定错误，第三次由调用方决定是否重试。上面的命令同时验证 [moonvar 和 mooncsv 接入](integration/downstream/csv/partial_read_wbtest.mbt)，包括真实 EOF、注入错误和恢复读取。
+
+Mooncakes **0.5.0** 提供下方断言。`PartialRead`、`locate_boundary`、`cut_plans` 与导出脚本请用本分支源码。
 
 ## 第一条分块测试
 
