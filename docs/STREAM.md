@@ -91,4 +91,4 @@ node scripts/stream-cli.mjs replay integration/decoder/buffered.mjs first.json
 | 异步宿主 | [分步核心](ASYNC.md)由宿主驱动，测试包含并发搜索、取消、队列背压和 CLI 截止时间。未测真实网络、空 feed、重复 finish 和同一流的并行写入。 |
 | 异步消费者 | [JSON Lines](../integration/jsonl/) 运行于 Wasm，[队列](../integration/frames/) 运行于 Wasm 与 JS，Web Streams 运行于 Node 24.20.0。 |
 | JSON | 不重写原始数值和转义。未宣称全 RFC、任意精度、全 JSON Schema 兼容。原有约束见[支持表](support-matrix.md)。 |
-| 发布状态 | 0.5.0 含 stream 和 engine，增加快速模式。0.3.1 仅含 engine。实际覆盖见[发布验证](../evidence/releases/0.4.0/)。 |
+| 发布状态 | 0.6.0 增加读取器测试、故障注入和相邻切点定位，修复参考模型回放时原始切点与简化切点共享数组的问题。见[发布验证](VERIFICATION.md)。 |

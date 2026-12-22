@@ -4,7 +4,7 @@ A short read, a partial UTF-8 scalar or a split CRLF can change which records a 
 
 ## First test
 
-In a MoonBit module, run `moon add 3518936226-afk/moonprobe@0.5.0`. This records a module dependency. Import the stream package in the test section of the relevant `moon.pkg`.
+In a MoonBit module, run `moon add 3518936226-afk/moonprobe@0.6.0`. This records a module dependency. Import the stream package in the test section of the relevant `moon.pkg`.
 
 ~~~moonbit
 import {

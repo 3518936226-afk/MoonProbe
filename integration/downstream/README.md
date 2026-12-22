@@ -20,7 +20,7 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 ### 检查分段字节源的读取契约
 
-同一条 `--delivery` 命令分别在原版和候选版的工作区运行 [两项测试](csv/reader_wbtest.mbt)，日志在 `csv/reader.log` 和 `candidate/reader.log`。第一项检查 moonvar 0.3.4 的连续字节源及 `PartialRead` 限读。第二项把带空段的 `SegmentedSource` 交给真实 mooncsv。每次请求 4 字节，先核对表头、带引号的跨段字段 `a,b`、无末尾换行的第二行和 EOF，再用 [test_reader](../../stream/README.md#test-a-positional-reader-source-checkout) 检查同一个字节源。两层分别使用手写的记录和字节预期。
+同一条 `--delivery` 命令分别在原版和候选版的工作区运行 [两项测试](csv/reader_wbtest.mbt)，日志在 `csv/reader.log` 和 `candidate/reader.log`。第一项检查 moonvar 0.3.4 的连续字节源及 `PartialRead` 限读。第二项把带空段的 `SegmentedSource` 交给真实 mooncsv。每次请求 4 字节，先核对表头、带引号的跨段字段 `a,b`、无末尾换行的第二行和 EOF，再用 [test_reader](../../stream/README.md#test-a-positional-reader) 检查同一个字节源。两层分别使用手写的记录和字节预期。
 
 **负向对照**　在独立副本把 [moonvar 的段内起点](https://github.com/moonbitstack/moonvar/blob/3c225648557c5281ad2982bf7d2a3c21bab86b19/src/slice/source.mbt) 改成所在段的开头。CSV 恰好按段边界读，仍能得到全部预期记录。变长读取第二次从 `id,n` 的偏移 1 开始，期望 `d`，实际重复了 `i`。只有该项出现以下诊断才算检出，详见 `segment-offset/mutant.log`。
 
@@ -44,7 +44,7 @@ MoonProbe read_at offset=1 capacity=2 byte=1 expected=100 actual=105
 
 **负向对照**　`--delivery` 在两个固定版本通过后，另建一次性原版副本，让 `SourceReader::refill` 将连续第二次读取错误误报为 EOF。只有 CSV 遍历一项应失败，且必须报 `MoonProbe read=1 mode=persistent contract failed`，其余 4 项必须通过。用整块读取和 `fault=(Persistent(1), error)` 可定位到同一情况。查看 `repeated-error/mutant.log` 或 [CI 变异检查说明](../../docs/VERIFICATION.md#读取故障与单字节边界的变异检查)。此处模拟的是人为错误，固定源码和依赖缓存保持原样。
 
-这是两个固定版本在模拟 I/O 错误下的行为检查，不能据此推断上游承诺所有 I/O 错误都可以重试。切换读取器时只替换字节源适配与断言。[操作语义与最小示例](../../stream/README.md#script-short-reads-and-io-failures-source-checkout)
+这是两个固定版本在模拟 I/O 错误下的行为检查，不能据此推断上游承诺所有 I/O 错误都可以重试。切换读取器时只替换字节源适配与断言。[操作语义与最小示例](../../stream/README.md#script-short-reads-and-io-failures)
 
 ### 自动找出相差一字节的两次读取
 
@@ -192,7 +192,7 @@ The [script](../../scripts/verify-downstream.py) builds the current package, fet
 For an offline rerun, retain `work/downstream-cache` and the package from the first run.
 
 ~~~sh
-python -B scripts/verify-downstream.py --offline --archive work/downstream-first/package/publish/3518936226-afk-moonprobe-0.5.0.zip --out work/downstream-again
+python -B scripts/verify-downstream.py --offline --archive work/downstream-first/package/publish/3518936226-afk-moonprobe-0.6.0.zip --out work/downstream-again
 ~~~
 
 The archive must match the current source. Inspect `summary.json` and the logs in the output directory. In this benchmark the old CSV implementation must reproduce the known differences. A compiler error, changed failure type or timeout cannot count as a successful negative control.

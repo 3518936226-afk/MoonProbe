@@ -1,10 +1,10 @@
 # 如何复验 MoonProbe
 
-## 0.5.0 日常检查与发布核对
+## 0.6.0 日常检查与发布核对
 
 日常运行 `moon test stream --target js --deny-warn`。`stream/quick_test.mbt` 覆盖快速检查、失稳、32 KiB 的缩减和回放、前缀筛选与越界拒绝。严格观察和回调隔离沿用已有回归。
 
-普通 PR 在 Linux 执行 JS 核心测试。主分支增加 Wasm-GC、Wasm、Native 和真实 CSV、JSON Lines 消费者。Windows 进程相关改动仍触发专门检查。发布时可手动运行两套完整工作流。运行 `moon package --list` 后，用 `python -B scripts/verify-consumer.py --archive _build/publish/3518936226-afk-moonprobe-0.5.0.zip --out work/guide-050` 核对当前归档清单与教程。输出目录需为新目录。
+PR 和主分支在 Linux 的 JS、Wasm-GC、Wasm、Native 上运行核心测试、变异检查、真实 CSV 和 JSON Lines 消费者。修改模块版本或发布清单时，CI 还会按文件核对归档，并运行其中的教程示例。Windows 进程相关改动仍触发专门检查。发布时可手动运行两套完整工作流。运行 `moon package --list` 后，用 `python -B scripts/verify-consumer.py --archive _build/publish/3518936226-afk-moonprobe-0.6.0.zip --out work/guide-060` 核对当前归档清单与教程。输出目录需为新目录。
 
 以下记录属于 [v0.4.1 源码](https://github.com/3518936226-afk/MoonProbe/tree/v0.4.1) 和更早版本。请在相应标签的源码中运行 `check-evidence.py`。历史文件摘要不随新代码更新。
 
@@ -98,14 +98,15 @@ $python=(Get-Command python.exe).Source
 在源码根目录使用 MoonBit 1.0.0 RC2、Node 24、Python 3.11+，选择新的输出目录。第一条不需要网络或第三方库。第二条复用[固定依赖和离线缓存](../integration/downstream/README.md)。
 
 ~~~sh
-python -B scripts/stream-lab.py --read-mutations --out work/read-mutations
+python -B scripts/stream-lab.py --read-mutations js wasm-gc wasm native --out work/read-mutations
 python -B scripts/verify-downstream.py --delivery --out work/delivery
 ~~~
 
-第一条在 JS 和 Wasm-GC 各跑一次未修改的核心测试。随后每个隔离副本只注入一项错误，只跑能够识别该错误的具名测试。两个后端均须命中以下 13 个变异，共 26 次检出。它们独立于历史全量实验中的 29 条规则。
+第一条在四个后端各跑一次未修改的核心测试。省略目标列表时只跑 JS 和 Wasm-GC。随后每个隔离副本只注入一项错误，只跑能够识别该错误的具名测试。每个后端均须命中以下 14 个变异，共 56 次检出。它们独立于历史全量实验中的 29 条规则。
 
 | 位置 | 注入的错误 |
 |---|---|
+| `reference.mbt` | 让原始切点和简化切点共享同一数组。清空简化切点后，原始 `[1]` 必须保留，重新序列化后回放仍须报告 `FAIL` |
 | `reader.mbt` | 变长请求退化为固定 1 字节、跳过 EOF、单字节核对漏掉最后一字节、用全零初始化导致未写入的零字节误通过 |
 | `partial_read.mbt` | 单次故障变成持续、持续故障只发生一次、故障错误消耗短读步骤、只检查是否调用过读取器而漏掉后续未触发的故障 |
 | `boundary.mbt` | 相隔两字节就停止、只看终态、把不同失败混为一类、复用可变观察数组、复用可变预期数组 |

@@ -93,7 +93,7 @@ def controlled_build(directory, filename, src, dst, bridge=False):
     return {"source": digest(text.encode()), "changed": digest(revised.encode())}
 
 
-def read_mutations():
+def read_mutations(targets):
     """Run the portable PR controls, then one named test per isolated fault."""
     read = "partial_read.mbt"
     boundary = "boundary.mbt"
@@ -101,6 +101,8 @@ def read_mutations():
     steps = "read sweep counts pass-through calls"
     adjacent = "bracket an adjacent transition"
     rules = [
+        ("alias-reference-cuts", "reference.mbt", "original_cuts: original.cuts.copy(),",
+         "original_cuts: original.cuts,", "editing a reference replay"),
         ("no-small-cycle", reader, "request % 3 + 1", "request % 1 + 1",
          "reader checks small requests"),
         ("skip-eof", reader, "ignore(probe(size, 1))", "()",
@@ -124,7 +126,6 @@ def read_mutations():
         ("alias-oracle", boundary, "expected.events.copy()", "expected.events",
          "the expected rows are frozen"),
     ]
-    targets = ("js", "wasm-gc")
     flags = ("--frozen", "--deny-warn")
     controls = {}
     for target in targets:
@@ -475,8 +476,8 @@ def test():
 if __name__ == "__main__":
     use_sdk(ROOT)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--read-mutations", action="store_true",
-                    help="only run JS and Wasm-GC core tests and read/boundary mutations")
+    ap.add_argument("--read-mutations", nargs="*", choices=(*TARGETS, "native"),
+                    help="run core tests and read/replay mutations (default: js wasm-gc)")
     ap.add_argument("--offline",action="store_true")
     ap.add_argument("--source",type=Path,help="local MoonStream git mirror, checked against the same pin")
     ap.add_argument("--out",type=Path)
@@ -496,6 +497,9 @@ if __name__ == "__main__":
     os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1")
     if args.offline:
         os.environ["GIT_ALLOW_PROTOCOL"] = "file"
-    summary = read_mutations() if args.read_mutations else test()
+    if args.read_mutations is not None:
+        summary = read_mutations(args.read_mutations or ("js", "wasm-gc"))
+    else:
+        summary = test()
     save("summary.json",summary)
     print(json.dumps(summary,ensure_ascii=False))

@@ -153,7 +153,7 @@ fn comparison(
       "FAIL"
     },
     original: original.data,
-    original_cuts: original.cuts,
+    original_cuts: original.cuts.copy(),
     data: best.data,
     cuts: best.cuts,
     difference: diff,
