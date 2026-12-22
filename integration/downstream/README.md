@@ -20,11 +20,17 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 ### 让短读和 I/O 错误可复现
 
-同一条 `--delivery` 命令还在原版和候选版的工作区分别运行 [3 项脚本化读取测试](csv/partial_read_wbtest.mbt)，日志为 `csv/partial-read.log` 和 `candidate/partial-read.log`。这 3 项使用 MoonProbe 源码包，和下方 9 项无需 MoonProbe 的原生回归分开统计。
+同一条 `--delivery` 命令还在原版和候选版的工作区分别运行 [5 项短读与故障测试](csv/partial_read_wbtest.mbt)，日志为 `csv/partial-read.log` 和 `candidate/partial-read.log`。这 5 项使用 MoonProbe 源码包，和下方 9 项无需 MoonProbe 的原生回归分开统计。
 
 1. `moonvar` 连续短读仍能读满目标窗口。请求超出真实剩余字节时，检查截断位置和可用长度。
 2. `mooncsv` 读取 `a\nb\n`。第一次限读两字节，先收到 a。第二次模拟字节源抛出 `Truncated`，核对读取器报告的错误。显式再次调用应收到 b，最后才到 EOF。
 3. 把 `a\nb\n` 的 8 种切法逐一转换成限读步骤，在完整前缀后追加故障。每次核对两条记录、错误和脚本剩余步数。底层使用能按要求填满缓冲区的内存源，因此故障始终出现在偏移 4。任意真实设备若提前短读，需按实际返回字节重新判断位置。
+4. `moonvar` 在偏移 1 读取 5 字节，正常分三次返回 2、1、2 字节。逐次打断这三次读取，核对错误标记。显式重读整个范围，单次故障后必须恢复 `bcdef`，持续故障下仍须报告同一错误。
+5. `mooncsv` 对 `a\nb\n` 用 `cut_plans` 的 7 种切分加整块读取。每种都测到 EOF 探测为止。按故障前实际分块的完整行核对已交付内容。单次故障后重试应完整得到 a、b 各一次。持续故障再读一次仍应报错，且不能新增记录。
+
+第 4、5 项使用 [SQLite 的逐次 I/O 故障测试方法](https://www.sqlite.org/testing.html#i_o_error_testing)。每种分块先正常运行一次，再按调用序号依次注入单次和持续故障。CSV 的 8 种分块共 20 次数据读取和 8 次 EOF 探测，因此每个版本有 28 个位置、56 次故障运行和 8 次正常运行。位置按各自的正常路径统计，不代表独立缺陷数。
+
+**负向对照**　在隔离的原版副本中让 `SourceReader::refill` 遇到连续第二次字节源错误时返回 `false`，模拟误报 EOF。前 3 项仍通过，新增 CSV 遍历报 `MoonProbe read=1 mode=persistent contract failed`。复现这一点用整块读取和 `fault=(Persistent(1), error)`。此改动只用于本地实验，日常验收使用未改动的固定依赖。
 
 这是两个固定版本在模拟 I/O 错误下的行为检查，不能据此推断上游承诺所有 I/O 错误都可以重试。切换读取器时只替换字节源适配与断言。[操作语义与最小示例](../../stream/README.md#script-short-reads-and-io-failures-source-checkout)
 

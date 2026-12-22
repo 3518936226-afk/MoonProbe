@@ -96,3 +96,102 @@ test "all eight partitions deliver both rows before the same I/O failure" {
     exhaustive=true,
   )
 }
+
+///|
+/// read_bytes_at is positional. Retry the whole requested range explicitly.
+test "moonvar sweep interrupts every refill of an exact read" {
+  let error = @slice.Overflow("injected read failure")
+  let count = @stream.sweep_reads(
+    error,
+    (plan, fault) => {
+      let src : ScriptedSource = {
+        inner: @slice.BytesSource::of(b"abcdef"[:]),
+        plan,
+      }
+      let read = fn() -> Bytes? raise @slice.Refused {
+        Some(@slice.read_bytes_at(src, 1L, 5)) catch {
+          e => if e == error { None } else { raise e }
+        }
+      }
+      let first = read()
+      match fault {
+        None => first == Some(b"bcdef")
+        Some(Once(_)) => first is None && read() == Some(b"bcdef")
+        Some(Persistent(_)) => first is None && read() is None
+      }
+    },
+    ops=[Limited(2), Limited(1)],
+    limit=3,
+  )
+  assert_eq(count, 3)
+}
+
+///|
+/// This fixture has one unquoted field per line. A failed read cannot
+/// complete an unterminated row. One retry suffices to distinguish modes.
+test "mooncsv sweeps every partition through the EOF probe, preserving rows across retry" {
+  let data = b"a\nb\n"
+  let error = @slice.Overflow("injected read failure")
+  let expected = ["a", "b"]
+  let schedules = [[]]
+  for cuts in @stream.cut_plans(data.length(), limit=7) {
+    schedules.push(cuts)
+  }
+  let mut positions = 0
+  for cuts in schedules {
+    let parts = @stream.chunks(data, cuts)
+    let offsets = [0]
+    for part in parts {
+      offsets.push(offsets.last().unwrap() + part.length())
+    }
+    let count = @stream.sweep_reads(
+      error,
+      (plan, fault) => {
+        let src : ScriptedSource = {
+          inner: @slice.BytesSource::of(data[:]),
+          plan,
+        }
+        let reader = @csv.SourceReader::from_source(
+          src,
+          dialect={ ..@csv.Dialect::csv(), has_header: false, },
+          chunk_size=data.length(),
+        )
+        let rows = []
+        let drain = fn() -> Bool raise @csv.Refused {
+          try {
+            while reader.next_record() is Some(row) {
+              rows.push(row.fields()[0])
+            }
+            true
+          } catch {
+            @csv.InvalidDialect(msg) if msg ==
+              "byte source read failed: \{error}" => false
+            e => raise e
+          }
+        }
+        let eof = drain()
+        match fault {
+          None => eof && rows == expected
+          Some(point) => {
+            let prefix = data[:offsets[point.at() - 1]]
+            let completed = prefix.iter().filter(b => b == b'\n').count()
+            let before = expected[:completed].to_owned()
+            if eof || rows != before {
+              return false
+            }
+            match point {
+              Once(_) => drain() && rows == expected
+              Persistent(_) => !drain() && rows == before
+            }
+          }
+        }
+      },
+      ops=parts.map(p => @stream.Limited(p.length())),
+      limit=data.length() + 1,
+    )
+    assert_eq(count, parts.length() + 1)
+    positions += count
+  }
+  assert_eq(schedules.length(), 8)
+  assert_eq(positions, 28)
+}

@@ -30,6 +30,8 @@ pub fn start_replay(Bytes, Array[Int32]) -> Step[Difference?] raise StreamError
 
 pub fn start_verify(String, domain? : (Bytes) -> Bool) -> Step[Verification] raise StreamError
 
+pub fn[E] sweep_reads(E, (PartialRead[E], ReadFault?) -> Bool raise?, ops? : Array[PartialOp[E]], limit~ : Int32) -> Int32 raise
+
 pub fn text_chunks(Bytes, Array[Int32]) -> Array[String] raise StreamError
 
 pub fn verify_witness(String, (Bytes, Array[Int32]) -> Observation, domain? : (Bytes) -> Bool) -> Verification raise StreamError
@@ -98,7 +100,7 @@ pub(all) enum PartialOp[E] {
 pub struct PartialRead[E] {
   // private fields
 }
-pub fn[E] PartialRead::new(Array[PartialOp[E]]) -> Self[E] raise StreamError
+pub fn[E] PartialRead::new(Array[PartialOp[E]], fault? : (ReadFault, E)) -> Self[E] raise StreamError
 pub fn[E : Error, T] PartialRead::read(Self[E], Int32, (Int32) -> T raise E) -> T raise E
 pub fn[E] PartialRead::remaining(Self[E]) -> Int32
 
@@ -112,6 +114,13 @@ pub(all) struct PrefixReport {
   finding : Report?
 }
 pub fn PrefixReport::to_json(Self) -> @json.Json
+
+#derive(Eq)
+pub(all) enum ReadFault {
+  Once(Int32)
+  Persistent(Int32)
+}
+pub fn ReadFault::at(Self) -> Int32
 
 type Reference
 pub fn Reference::compare(Self, Bytes, (Bytes, Array[Int32]) -> Observation, cuts? : Array[Int32], shrink? : Int32) -> Comparison raise StreamError

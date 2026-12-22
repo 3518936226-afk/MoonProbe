@@ -86,6 +86,22 @@ test "retry starts where the previous short read ended" {
 
 See the [moonvar and mooncsv tests](../integration/downstream/csv/partial_read_wbtest.mbt) for a real `ByteSource` adapter, a true EOF and an injected error across all eight partitions of a four-byte prefix.
 
+## Sweep read failures (source checkout)
+
+This is a read-side adaptation of [SQLite's I/O error tests](https://www.sqlite.org/testing.html#i_o_error_testing). Run `@stream.sweep_reads(error, check, ops~, limit=...)` with a fresh deterministic consumer inside `check(plan, fault)`. The plan is a `PartialRead`. Reuse the same adapter as for a hand-written script. `ops` defaults to an empty script.
+
+| Callback input | Expected behavior |
+|---|---|
+| `None` | Check the normal result. Count every call, including a read that returns EOF. |
+| `Some(Once(n))` | Interrupt call n before reading. A retry gets the pending script step. |
+| `Some(Persistent(n))` | Interrupt every call from n onward, including retries. |
+
+Check the delivered records and the specific error. Return `false` on a mismatch to stop with the mode and one-based read number. Unexpected exceptions propagate. Use `point.at()` for the call number. To replay one case, pass the same script and `fault=(Persistent(2), error)` to `PartialRead::new`.
+
+For N control reads the sweep returns N after 1 + 2N runs, in ascending order, once then persistent. Set a positive `limit` on N. Zero reads or exceeding the limit raises `Invalid`. Failing to reach a planned call raises `Unstable`. Bound retries in the consumer. The sweep cannot interrupt a blocked callback and does not enumerate branches reachable only after another fault.
+
+See the [two runnable tests](../integration/downstream/csv/partial_read_wbtest.mbt) for positional retries and CSV row recovery with `cut_plans`.
+
 ## Locate one adjacent pass/fail pair (source checkout)
 
 Given an explicit `expected : @stream.Observation` and the same fresh-reader callback as `check`, bracket two first-read lengths on the same bytes. For example, if `report.cuts` contains one split, try that offset against the whole read. Use the expectation for `report.data`, which can differ from the original input.

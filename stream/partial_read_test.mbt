@@ -96,3 +96,150 @@ test "negative limits are rejected before a source is called" {
     e => raise e
   }
 }
+
+///|
+/// A fault interrupts the call before it consumes a short-read instruction.
+test "read sweep counts pass-through calls and runs both modes on fresh plans" {
+  let ops : Array[@stream.PartialOp[ReadError]] = [Limited(2)]
+  let seen = []
+  let count = @stream.sweep_reads(
+    Interrupted,
+    (plan, fault) => {
+      ops.clear()
+      let calls = []
+      let read = fn() -> Int32 raise ReadError {
+        plan.read(5, n => {
+          calls.push(n)
+          n
+        }) catch {
+          Interrupted => -1
+          e => raise e
+        }
+      }
+      seen.push(fault)
+      let got = [read(), read(), read()]
+      match fault {
+        None => got == [2, 5, 5] && calls == [2, 5, 5]
+        Some(Once(1)) => got == [-1, 2, 5] && calls == [2, 5]
+        Some(Once(2)) => got == [2, -1, 5] && calls == [2, 5]
+        Some(Once(3)) => got == [2, 5, -1] && calls == [2, 5]
+        Some(Persistent(1)) => got == [-1, -1, -1] && calls.is_empty()
+        Some(Persistent(2)) => got == [2, -1, -1] && calls == [2]
+        Some(Persistent(3)) => got == [2, 5, -1] && calls == [2, 5]
+        _ => false
+      }
+    },
+    ops~,
+    limit=3,
+  )
+  assert_eq(count, 3)
+  assert_true(
+    seen ==
+    [
+      None,
+      Some(Once(1)),
+      Some(Persistent(1)),
+      Some(Once(2)),
+      Some(Persistent(2)),
+      Some(Once(3)),
+      Some(Persistent(3)),
+    ],
+  )
+}
+
+///|
+test "read sweep rejects vacuous, over-budget and unreachable fault checks" {
+  for n in [0, 2] {
+    let mut runs = 0
+    try {
+      ignore(
+        @stream.sweep_reads(
+          Interrupted,
+          (plan, _) => {
+            runs += 1
+            for _ in 0..<n {
+              ignore(plan.read(1, k => k))
+            }
+            true
+          },
+          limit=1,
+        ),
+      )
+      fail("expected rejection before any fault run")
+    } catch {
+      @stream.Invalid(_) => assert_eq(runs, 1)
+      e => raise e
+    }
+  }
+  try {
+    ignore(
+      @stream.sweep_reads(
+        Interrupted,
+        (plan, fault) => {
+          if fault is None {
+            ignore(plan.read(1, k => k))
+          }
+          true
+        },
+        limit=1,
+      ),
+    )
+    fail("a skipped call must never pass")
+  } catch {
+    @stream.Unstable => ()
+    e => raise e
+  }
+}
+
+///|
+test "read sweep identifies a rejected point, preserves observer errors and replays one site" {
+  try {
+    ignore(@stream.PartialRead::new([], fault=(Once(0), Interrupted)))
+    fail("accepted a zero-based fault")
+  } catch {
+    @stream.Invalid(_) => ()
+    e => raise e
+  }
+  let fault = @stream.Persistent(2)
+  let failed = try {
+    ignore(
+      @stream.sweep_reads(
+        Interrupted,
+        (plan, point) => {
+          for _ in 0..<2 {
+            ignore(plan.read(1, k => k)) catch {
+              Interrupted => break
+              e => raise e
+            }
+          }
+          point != Some(fault)
+        },
+        limit=2,
+      ),
+    )
+    false
+  } catch {
+    err => err.to_string().contains("read=2 mode=persistent")
+  }
+  assert_true(failed)
+  let replay = @stream.PartialRead::new([], fault=(fault, Interrupted))
+  assert_eq(replay.read(4, n => n), 4)
+  for _ in 0..<2 {
+    try {
+      ignore(replay.read(4, n => n))
+      fail("persistent fault disappeared")
+    } catch {
+      Interrupted => ()
+      e => raise e
+    }
+  }
+  try {
+    ignore(
+      @stream.sweep_reads(Interrupted, (_, _) => raise OtherFailure, limit=1),
+    )
+    fail("observer errors must propagate")
+  } catch {
+    OtherFailure => ()
+    e => raise e
+  }
+}
