@@ -43,6 +43,24 @@ Create a new parser on each callback. Feed its borrowed byte views in order and 
 - For a report, use `@stream.start_check(data).run_chunks(observe)`. Saving its JSON also saves the input and observed values. Share only public fixtures.
 - The default assertion reduces cuts while retaining the original bytes. Set an admissible input domain when reducing data. A reduced witness need not be globally minimal.
 
+## Locate one adjacent pass/fail pair (source checkout)
+
+Given an explicit `expected : @stream.Observation` and the same fresh-reader callback as `check`, bracket two first-read lengths on the same bytes. For example, if `report.cuts` contains one split, try that offset against the whole read. Use the expectation for `report.data`, which can differ from the original input.
+
+~~~moonbit
+let edge = @stream.locate_boundary(
+  report.data, observe, left=report.cuts[0], right=report.data.length(), expected~,
+)
+match edge {
+  @stream.Adjacent(passing~, failing~, failure~) =>
+    println("pass=\{passing}, fail=\{failing}, events=\{failure.events}")
+  @stream.Unbracketed => println("endpoints do not bracket the contract")
+  @stream.OtherOutcome(k) => println("third result at \{k}, no pair")
+}
+~~~
+
+Use `1 <= left < right <= data.length() <= 32768`. Each offset means exactly one split, with the entire remainder in the second read. The final offset means `[]`. Each probe runs twice and raises `Unstable` on drift. An endpoint passes only when code, value and events all match. Bisection preserves the other endpoint’s complete observation and stops on a third outcome. At most `2 × (2 + ceil(log2(right - left)))` observer calls find one local transition or stop early. No global ordering is assumed. Matching endpoint labels tell you nothing about the interior. The [CSV adapter](../integration/downstream/delivery.mbt.in) uses a completed record between two failing endpoints.
+
 ## Use the same plans for two readers (source checkout)
 
 `check` stops at a failure. When measuring multiple implementations, iterate scheduled cuts directly so that an early difference cannot change the budget.

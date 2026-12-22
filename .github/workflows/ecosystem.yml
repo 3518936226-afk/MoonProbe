@@ -60,6 +60,7 @@ jobs:
           packages=(_build/publish/*.zip)
           test "${#packages[@]}" -eq 1
           python3 -B scripts/verify-downstream.py --delivery --out work/delivery --archive "${packages[0]}"
+          cmp work/delivery/boundary_test.mbt evidence/delivery/boundary_test.mbt
       - name: Test current CSV and JSON Lines consumers
         if: github.event_name != 'pull_request'
         shell: bash
@@ -94,6 +95,8 @@ jobs:
             work/delivery/delivery.json
             work/delivery/airports.json
             work/delivery/airport-witness.json
+            work/delivery/boundary.json
+            work/delivery/boundary_test.mbt
             work/delivery/witness.json
             work/delivery/native-*/native.log
             work/guide/guide.json

@@ -16,6 +16,8 @@ pub fn chunks(Bytes, Array[Int32]) -> Array[Bytes] raise StreamError
 
 pub fn cut_plans(Int32, seed? : Int32, limit? : Int32, pairwise? : Bool) -> Iter[Array[Int32]] raise StreamError
 
+pub fn locate_boundary(Bytes, (Bytes, Array[Int32]) -> Observation, left~ : Int32, right~ : Int32, expected~ : Observation) -> Boundary raise StreamError
+
 pub fn pairwise_limit(Int32) -> Int32 raise StreamError
 
 pub fn replay(Bytes, Array[Int32], (Bytes, Array[Int32]) -> Observation) -> Difference? raise StreamError
@@ -42,6 +44,12 @@ pub(all) suberror StreamError {
 pub enum Action[T] {
   Done(T)
   Observe(Bytes, Array[Int32], (Observation) -> Step[T] raise StreamError)
+}
+
+pub enum Boundary {
+  Adjacent(passing~ : Int32, failing~ : Int32, failure~ : Observation)
+  Unbracketed
+  OtherOutcome(Int32)
 }
 
 pub(all) enum CheckMode {

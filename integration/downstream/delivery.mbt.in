@@ -98,6 +98,39 @@ fn field_limit(plain : @csv.Dialect) -> Json raise {
 }
 
 ///|
+/// Bracket both sides of a known complete row. Only the original build
+/// discovers offsets. Its generated tests replay them on both readers.
+fn boundaries(plain : @csv.Dialect) -> Json raise {
+  let (encoded, cap, pivot, code, events) = BOUNDARY_CASE
+  let data = @base64.decode(encoded)
+  let fmt = { ..plain, max_field_bytes: cap }
+  let expected : @stream.Observation = { code, events, value: "" }
+  let pairs : Array[Json] = []
+  for (left, right) in [(1, pivot), (pivot, data.length())] {
+    let mut calls = 0
+    let read = fn(input : Bytes, cuts : Array[Int32]) {
+      calls += 1
+      let source : Scheduled = { data: input, cuts }
+      read_all(source, input.length(), fmt, false)
+    }
+    match @stream.locate_boundary(data, read, left~, right~, expected~) {
+      @stream.Adjacent(passing~, failing~, failure~) => {
+        if failure != { ..expected, events: [] } {
+          fail("unexpected failure at \{failing} instead of a missing first row")
+        }
+        pairs.push({
+          "left": left, "right": right, "passing": passing,
+          "failing": failing, "calls": calls,
+        })
+      }
+      @stream.Unbracketed => fail("no pass/fail bracket at \{left}..\{right}")
+      @stream.OtherOutcome(k) => fail("different failure at first read \{k}")
+    }
+  }
+  ToJson::to_json(pairs)
+}
+
+///|
 /// Append to the existing CSV adapter in an isolated workspace.
 fn main {
   let plain = { ..@csv.Dialect::csv(), has_header: false }
@@ -121,6 +154,7 @@ fn main {
     blocks.push(airport(@base64.decode(encoded), plain))
   }
   let result : Json = {
+    "boundaries": if FIND_BOUNDARIES { boundaries(plain) } else { [] },
     "airports": blocks,
     "fieldLimit": field_limit(plain),
     "report": report.to_json(),

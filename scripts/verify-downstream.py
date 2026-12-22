@@ -13,6 +13,7 @@ import io
 import json
 import os
 from pathlib import Path, PurePosixPath
+from string import Template
 import shutil
 import subprocess
 import sys
@@ -235,28 +236,30 @@ def check_jsonl(work, target, simulated):
                 nonemptySchedules=1 if simulated else 4095)
 
 
-def native_delivery(root, sources, reader):
+def native_delivery(root, sources, reader, generated, test_count):
     # No project dependency in this workspace, even as a local override.
     mods = {k: sources/k for k in ("moonknob", "moonvar")}
     mods["mooncsv"] = sources/reader
     workspace(root, mods, [])
     for test in (EXAMPLES / "native").glob("*_test.mbt"):
         shutil.copyfile(test, root/"mooncsv/src"/test.name)
+    shutil.copyfile(root.parent/"boundary_test.mbt", root/"mooncsv/src/boundary_test.mbt")
     result = subprocess.run(["moon", "test", "mooncsv/src", "--target", "js",
                              "--frozen", "--deny-warn", "--test-failure-json"], cwd=root,
                             timeout=240, capture_output=True)
     log = (result.stdout + result.stderr).decode("utf8")
     (root/"native.log").write_bytes(log.encode())
     expected = {
+        **generated,
         "whole read keeps the first row": "missing a before BareQuote(2,2)",
         "whole read keeps the header": "missing h before BareQuote(2,2)",
         "read size preserves the prefix before a field limit":
             "read 199 kept 00AK but 200 and 206 dropped it before field_bytes(32,33)",
     } if reader == "csv" else {}
     failures = [json.loads(line) for line in log.splitlines() if line.startswith("{")]
-    passed = 5 - len(expected)
+    passed = test_count - len(expected)
     need((result.returncode != 0) == bool(expected) and len(failures) == len(expected)
-         and f"Total tests: 5, passed: {passed}, failed: {len(expected)}." in log,
+         and f"Total tests: {test_count}, passed: {passed}, failed: {len(expected)}." in log,
          f"{reader}: unexpected native test outcome\n{log[-1000:]}")
     actual = {f["test_name"]: f["message"].split(" FAILED: ")[-1] for f in failures}
     need(actual == expected, f"{reader}: unexpected native diagnostics {actual}")
@@ -329,6 +332,49 @@ def airport_oracle(data, cap):
     return "EOF", events
 
 
+def boundary_case(data, cap):
+    """The export adapter expects two headerless records, one per physical line."""
+    need(0 < cap and len(data) <= 32768, "positive field limit and at most 32768 bytes required")
+    lines = data.splitlines(keepends=True)
+    need(len(lines) == 2 and all(line.rstrip(b"\r\n") for line in lines),
+         "expected two nonempty single-line CSV records")
+    status, events = airport_oracle(data, cap)
+    need(status != "EOF" and len(events) == 1, "only the second record may exceed the field limit")
+    fields = [base64.b64decode(x) for x in json.loads(events[0].split("/", 2)[2])]
+    return dict(data=data, anchor=len(lines[0]), cap=cap, status=status, events=events, fields=fields)
+
+
+def mbt_bytes(raw):
+    # Keep printable ASCII readable. Escape quotes, interpolation and UTF-8 as bytes.
+    return 'b"' + ''.join(chr(c) if 32 <= c < 127 and c not in (34, 92)
+                          else f"\\x{c:02x}" for c in raw) + '"'
+
+
+def export_boundary(out, case, pairs):
+    """Render one self-contained file from the observed offsets and the independent oracle."""
+    cap = case["cap"]
+    need(len(pairs) == 2, "expected a bracket on each side of the completed row")
+    tests, failures = [], {}
+    for pair in pairs:
+        good, bad = pair["passing"], pair["failing"]
+        need(abs(good - bad) == 1, "non-adjacent first reads")
+        print(f"boundary: {good} PASS / {bad} FAIL ({pair['calls']} reads)")
+    for cut in sorted({p[side] for p in pairs for side in ("passing", "failing")}):
+        name = f"deliver row 1 with first read {cut}"
+        if any(cut == p["failing"] for p in pairs):
+            failures[name] = (f"missing row 1 after first read of {cut} bytes "
+                              f"before field_bytes({cap},{cap+1})")
+        tests.append(f'///|\ntest "{name}" {{\n  check_boundary_read({cut})\n}}')
+    template = Template((EXAMPLES/"native/boundary_test.mbt.in").read_text(encoding="utf8"))
+    generated = template.substitute(data=mbt_bytes(case["data"]), cap=cap, got=cap+1,
+        fields=",\n    ".join(map(mbt_bytes, case["fields"])), tests="\n\n".join(tests))
+    target = out/"boundary_test.mbt"
+    target.write_bytes(generated.encode())
+    write_json(out/"boundary.json", dict(pairs=pairs, bytes=len(case["data"]), fieldLimit=cap,
+        inputSHA256=sha(case["data"]), testSHA256=sha(target.read_bytes()),
+        terminal=case["status"], expected=case["events"], failureEvents=[]))
+    return failures, len(tests)
+
 def compare_airports(samples, blocks, original):
     summary = {}
     for block_id, (data, sample) in enumerate(zip(blocks, samples, strict=True), 1):
@@ -387,25 +433,35 @@ def verify_limit(probe, pair, saved):
     return report
 
 
-def delivery(out, sources):
+def delivery_inputs(custom, cap):
     raw = (EXAMPLES / "airport-256.csv").read_bytes()
     need(sha(raw) == AIRPORT_SHA, "unexpected airport CSV snapshot")
     lines = raw.splitlines(keepends=True)
     blocks = [b"".join(lines[i:i+8]) for i in range(0, len(lines), 8)]
     pair = lines[2] + lines[3]
+    data = pair
+    if custom:
+        with custom.open("rb") as f:
+            data = f.read(32769)
+    return blocks, pair, boundary_case(data, cap)
+
+
+def delivery(out, sources, blocks, pair, case):
+    spec = [base64.b64encode(case["data"]).decode(), case["cap"], case["anchor"],
+            case["status"], case["events"]]
     template = (EXAMPLES/"delivery.mbt.in").read_text(encoding="utf8")
+    template = template.replace("BOUNDARY_CASE", "(" + ", ".join(map(json.dumps, spec)) + ")")
     template = template.replace("AIRPORT_PAIR", json.dumps(base64.b64encode(pair).decode()))
     template = template.replace("AIRPORT_BLOCKS", json.dumps([base64.b64encode(b).decode() for b in blocks]))
     original = limit_report = None
     airports = {}
     results = {}
     for name in ("csv", "candidate"):
-        native = native_delivery(out/("native-"+name), sources, name)
         work = out/name
         # Same split point as integration/csv-lab/build.py. Keep the real ByteSource.
         main = work/"csv/main.mbt"
         adapter, _ = main.read_text(encoding="utf8").split("///|\nfn probe(", 1)
-        driver = adapter + template
+        driver = adapter + template.replace("FIND_BOUNDARIES", str(name == "csv").lower())
         for key, saved in (("SAVED_WITNESS", original), ("SAVED_LIMIT_WITNESS", limit_report)):
             witness = ("report.to_json().stringify()" if saved is None else
                        json.dumps(json.dumps(saved, separators=(",", ":"))))
@@ -435,6 +491,9 @@ def delivery(out, sources):
         if name == "csv":
             limit_report = limit_result
             write_json(out/"airport-witness.json", limit_result)
+            generated, count = export_boundary(out, case, observed["boundaries"])
+            test_count = 5 + count
+        native = native_delivery(out/("native-"+name), sources, name, generated, test_count)
         print(f"{name} airports: {len(pair)} bytes, {len(limit_report['originalCuts'])} "
               f"cuts -> {limit_report['cuts']}, replay={observed['fieldLimit']['replay']['status']}")
         airports[name] = compare_airports(observed["airports"], blocks, name == "csv")
@@ -453,7 +512,7 @@ def delivery(out, sources):
                              searchCalls=observed["searchCalls"], searchMs=observed["searchMs"],
                              checked=report["checked"], attempts=report["attempts"],
                              cuts=[len(report["originalCuts"]), len(report["cuts"])])
-        print(f"{name} native exit={native['exit']} passed={native['passed']}/5 "
+        print(f"{name} native exit={native['exit']} passed={native['passed']}/{test_count} "
               f"replay={replay['status']}", flush=True)
     pins = {key: pin for key, pin in PINS.items() if key != "jsonl"}
     write_json(out/"airports.json", dict(readers=airports, seed=20261213, blockRows=8,
@@ -463,6 +522,9 @@ def delivery(out, sources):
 
 
 def run(args, *, focused=False):
+    if focused:
+        cap = args.field_limit if args.field_limit is not None else 32
+        inputs = delivery_inputs(args.boundary_csv, cap)
     out = args.out.resolve()
     cache = args.cache.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -494,7 +556,7 @@ def run(args, *, focused=False):
         mods["mooncsv"] = sources / name
         workspace(out / name, mods, ["csv"])
     if focused:
-        delivery(out, sources)
+        delivery(out, sources, *inputs)
         return
     for name in ("jsonl", "simulated"):
         workspace(out / name, {"probe": sources / "probe", "scanner": sources / "jsonl"},
@@ -534,12 +596,16 @@ if __name__ == "__main__":
     parser.add_argument("--archive", type=Path, help="use an existing MoonProbe package ZIP")
     parser.add_argument("--delivery", action="store_true",
                         help="small CSV delivery regression and native replay (JS)")
+    parser.add_argument("--boundary-csv", type=Path, help="two headerless UTF-8 records for --delivery export")
+    parser.add_argument("--field-limit", type=int, help="field byte cap for --delivery export (default 32)")
     parser.add_argument("--offline", action="store_true", help="only read pinned Git objects from cache")
     parser.add_argument("--target", nargs="+", choices=["js", "wasm", "wasm-gc", "native"], default=["js"])
     try:
         args = parser.parse_args()
+        if not args.delivery and (args.boundary_csv or args.field_limit is not None):
+            parser.error("--boundary-csv and --field-limit require --delivery")
         if args.delivery and args.target != ["js"]:
             parser.error("--delivery uses the JS reader")
         run(args, focused=args.delivery)
-    except (OSError, subprocess.SubprocessError, ValueError, zipfile.BadZipFile) as exc:
+    except (OSError, subprocess.SubprocessError, ValueError, csv.Error, zipfile.BadZipFile) as exc:
         sys.exit("Downstream verification failed: " + str(exc))

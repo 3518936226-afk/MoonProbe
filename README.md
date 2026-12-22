@@ -16,11 +16,13 @@ MoonProbe 对同一份输入尝试不同的字节切法，比较已交付的事�
 python -B scripts/verify-downstream.py --delivery --out work/row-check
 ~~~
 
-**把首次读取从 199 字节改成 200，第一条机场记录 `00AK` 就消失了。** [两条连续的公开记录](integration/downstream/README.md)共 206 字节。第二条在坐标字段第 33 字节触发限长，两种读取终态相同。原版只有一种切法先交付第一条，候选在两种切法下都保留它。复制 [airport_test.mbt](integration/downstream/native/airport_test.mbt) 到 mooncsv 的 `src/`，即可独立回归，无需安装 MoonProbe。
+**同样的 206 字节，为什么多读一个字节有时能救回一行，有时又会丢掉它？** 原版 mooncsv 首读 97 字节会漏掉机场记录 `00AK`，读 98 字节就能交付。首读 199 字节也能交付，200 字节又漏掉。四次都在第二行报告同一个字段超限错误。候选版四次都交付了第一行。
 
-同一命令也验证合成样本 `61 0a 62 22`，核对 14 字节缩到 4 字节的过程。原版五项中应出现三项指定失败，候选应全部通过，命令退出码为 0。[五项测试与同预算结果](integration/downstream/README.md)
+这条命令从两个区间自动定位相邻切点，写出 `work/row-check/boundary.json` 和 `boundary_test.mbt`，再把同一份测试交给两个版本。原版 9 项中应有 5 项指定失败，候选 9 项全过，验证命令退出码为 0。[查看定位过程、替换 CSV 和独立预期](integration/downstream/README.md)
 
-Mooncakes **0.5.0** 提供下方断言。`cut_plans`、机场回归与验收脚本见本次源码。
+**只想保留测试？** 复制[已生成的单文件](evidence/delivery/boundary_test.mbt)到 mooncsv 的 `src/`，在下游模块根目录执行 `moon test src/boundary_test.mbt --target js --deny-warn`。这 4 项只用下游已有依赖，无需 MoonProbe、Python 或外部 CSV。
+
+Mooncakes **0.5.0** 提供下方断言。`locate_boundary`、`cut_plans` 与导出脚本请用本分支源码。
 
 ## 第一条分块测试
 

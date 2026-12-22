@@ -1,0 +1,27 @@
+{
+  "bytes": 206,
+  "expected": [
+    "row/1/[\"MDBBSw==\",\"c21hbGxfYWlycG9ydA==\",\"TG93ZWxsIEZpZWxk\",\"NDUw\",\"TkE=\",\"VVM=\",\"VVMtQUs=\",\"QW5jaG9yIFBvaW50\",\"\",\"\",\"MDBBSw==\",\"MDBBSw==\",\"NTkuOTQ3NzMzLCAtMTUxLjY5MjUyNA==\"]"
+  ],
+  "failureEvents": [],
+  "fieldLimit": 32,
+  "inputSHA256": "497174665d51f9a426376ddb33df6304d441f269707fdee52bcd5deae738f9ea",
+  "pairs": [
+    {
+      "calls": 18,
+      "failing": 97,
+      "left": 1,
+      "passing": 98,
+      "right": 98
+    },
+    {
+      "calls": 16,
+      "failing": 200,
+      "left": 98,
+      "passing": 199,
+      "right": 206
+    }
+  ],
+  "terminal": "Exceeded(kind=\"field_bytes\", limit=32, got=33)",
+  "testSHA256": "9292bcf42f22b28211e5089502bc59f2ce64473de030d2f16aaa19969de0fccf"
+}

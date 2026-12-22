@@ -16,21 +16,46 @@ These examples exercise two third-party parsers through adapters maintained in t
 python -B scripts/verify-downstream.py --delivery --out work/row-check
 ~~~
 
-此前四项测试的实测环境为 Windows x64，Python 3.12.10，Git 2.55.0.windows.5，Node 24.20.0，moon 0.1.20261207，moonc v1.0.0-rc2+ca74ebe6d。2026-12-18 从干净源码和空项目缓存开始，工具链已安装，含抓取和编译 **20.062 秒，退出码 0**。本次增加机场数据及第五项测试，旧耗时不适用于新版。
+2026-12-23 在 Windows x64 上用 Python 3.12.10、Node 24.20.0、moon 0.1.20261207、moonc v1.0.0-rc2+ca74ebe6d 本地运行。使用已缓存的 Git 对象，新建工作区、打包、编译及双版本验收共 30.26 秒，退出码 0。首次下载另计。
 
-### 一条真实记录，为什么多读一个字节就消失
+### 自动找出相差一字节的两次读取
 
-[OurAirports](https://ourairports.com/data/) 的两条连续记录共 206 字节。首行 `00AK` 在偏移 98 之前已完整结束。第二行 `00AL` 的坐标字段从偏移 167 开始。使用读取器自带的 `max_field_bytes=32`，首次读取 199 字节恰好读到字段的第 32 字节。再多读一个字节就会在同一批触发 `Exceeded(field_bytes,32,33)`。这是人为设置的容量限制，源文件没有插入错误。
+[OurAirports](https://ourairports.com/data/) 两条连续记录共 206 字节。第一行 `00AK` 含换行占 98 字节。第二行的坐标内容从零基偏移 167 开始。设置 `max_field_bytes=32` 后，第 200 个输入字节触发同一错误 `Exceeded(field_bytes,32,33)`。限长是人为设置的策略，源文件没有插入错误。这里的通过要求**先交付第一行的全部 13 个字段，再报指定的错**。
 
-| 首次读取长度 | 原版先交付 | 候选版先交付 | 终态 |
+| 首读 + 剩余字节 | 原版先交付 | 候选版先交付 | 为什么要检查这一侧 |
 | --- | --- | --- | --- |
-| 199 | 00AK | 00AK | 第 33 字节超限 |
-| 200 | 空 | 00AK | 第 33 字节超限 |
-| 206（整读） | 空 | 00AK | 第 33 字节超限 |
+| 97 + 109 | 空 | 00AK | 第二批同时包含第一行的换行和第二行的错误 |
+| 98 + 108 | 00AK | 00AK | 第一批恰好结束一行 |
+| 199 + 7 | 00AK | 00AK | 第一批读到坐标的第 32 字节 |
+| 200 + 6 | 空 | 00AK | 第一批同时包含完整行和错误，余下字节无需再读 |
+| 206（整读） | 空 | 00AK | 原有整读对照 |
 
-[搜索记录](../../evidence/delivery/airport-witness.json)保留原始字节。严格搜索在第一个计划命中，经 8 次缩减尝试将 205 个切点缩成 `[199]`，原版回放 FAIL，候选回放同一份报告 PASS。`[199]` 是一个可复现的解。相邻的 200 由[独立原生测试](native/airport_test.mbt)额外验证。这里能证明读取大小影响了已交付记录。是否必须保留报错前的完整记录，仍待[上游裁定](https://github.com/moonbitstack/mooncsv/pull/1)。
+[原有缩减](../../evidence/delivery/airport-witness.json)经 8 次尝试将 205 个切点缩至 `[199]`，与整读相差 7 字节。[手写测试](native/airport_test.mbt)另选了 200。现在[驱动](delivery.mbt.in)用首行实际长度作中间点，在 `1..98` 和 `98..206` 内分别查找。[实测](../../evidence/delivery/boundary.json)前者调用读取器 18 次，后者 16 次，含重复采样。两端都漏行的 `1..206` 本身无法表明中间存在成功读取。
 
-**留在下游**　把 `native/airport_test.mbt` 单独放进 mooncsv 的 `src/`，在准备好依赖的模块根目录运行 `moon test src/airport_test.mbt --target js --deny-warn`。测试只用已有的解析器与字节源，核对全部 13 个字段和拒绝原因。无需安装 MoonProbe、Python 或另行下载 CSV。
+[`locate_boundary`](../../stream/boundary.mbt)固定输入，每次只改变首次读取长度，余下字节作为完整一块。一个端点须满足显式预期，另一个端点须偏离它。二分时保留相反结果，不假设通过区间连续。每个位置读取两次，出现漂移、第三种结果或没有一过一挂时，驱动停止导出。通用接口只保证局部相邻，不保证首个、唯一或全局最小。对照实验还发现，原版用固定块长 97（97 + 97 + 12）会交付该行，不能用它替代 97 + 109。
+
+### 自动生成下游原生测试
+
+[验证器](../../scripts/verify-downstream.py)将原版发现的切点与 Python 标准库独立解析的字段写进 [`boundary_test.mbt`](../../evidence/delivery/boundary_test.mbt)。文件含原始字节、精确的短读方式、行号、逐字段字节和具体错误。两个版本使用同一文件。CI 将重新生成的文件与此样本按字节比较。仅保留回归时，把文件放进已有依赖的 mooncsv 模块 `src/` 后运行
+
+~~~sh
+moon test src/boundary_test.mbt --target js --deny-warn
+~~~
+
+新文件单独包含 4 个测试。原版应只在 97 和 200 失败，候选全部通过。无需安装 MoonProbe 或 Python。生成器只针对这个 CSV 限长契约，其他读取器可复用[定位接口](../../stream/README.md)，自行提供观察函数、业务预期和原生断言。
+
+**替换输入。** 保存以下两行为 `demo.csv`，编码 UTF-8，无 BOM，换行 LF。不要提交私有数据，生成文件和报告可以还原输入。
+
+~~~csv
+雪,"a""b",\{x}
+abc,def,123456
+~~~
+
+~~~sh
+python -B scripts/verify-downstream.py --delivery --boundary-csv demo.csv --field-limit 5 --out work/custom-check
+~~~
+
+这两个选项只替换导出用例，既有回归仍使用固定数据。要求无表头、两条非空单行记录、首行未超限、第二行字段超限，总计不超过 32 KiB。带末尾 LF 的示例共 31 字节，本地独立验证得到 15 失败、16 通过、29 通过、30 失败。生成文件在候选版 4 项全过。以上是自建复现实验，交付顺序仍待[维护者确认](https://github.com/moonbitstack/mooncsv/pull/1)。
 
 ### 相同的 32 次调用能看出什么
 
@@ -65,9 +90,9 @@ MoonBit 用递增字节偏移表示短读。`[3]` 在本例中意味着先读 3 
 ~~~text
 quote: 14 bytes cuts=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] -> 4 bytes 61 0a 62 22 cuts=[3] EVENT_COUNT event=0
 csv expected=['a'] whole=[] cut[3]=['a'] terminal=BareQuote(line=2, col=2)
-csv native exit=2 passed=2/5 replay=FAIL
+csv native exit=2 passed=4/9 replay=FAIL
 candidate expected=['a'] whole=['a'] cut[3]=['a'] terminal=BareQuote(line=2, col=2)
-candidate native exit=0 passed=5/5 replay=PASS
+candidate native exit=0 passed=9/9 replay=PASS
 ~~~
 
 ### 为什么期待先交付
@@ -80,7 +105,7 @@ candidate native exit=0 passed=5/5 replay=PASS
 
 将 [delivery_test.mbt](native/delivery_test.mbt) 复制到对应 mooncsv 工作副本的 `src/`，依赖就绪后在模块根目录执行 `moon test src/delivery_test.mbt --target js --deny-warn`。文件仅用上游已有的导入。若要换首行，将测试中的 `check_delivery(b"a\nb\"", 4, false, "a")` 改为 `check_delivery(b"q\nb\"", 4, false, "q")`。修改示例不计入本次实测。
 
-[验证器](../../scripts/verify-downstream.py) 在两个不含 MoonProbe 的隔离工作区中各运行以上四项和一项机场原生回归。正常的两行到 EOF 和短读切点 3 两版均通过。原版应报告缺 a、缺表头 h、199 与 200 字节交付不一致。检查结构化失败记录与测试汇总，拒绝其他失败。编译失败、超时、错位错误、原版未复现或候选回退都会阻断。此前在四项测试中把候选副本的 `src/source_reader.mbt` 暂时换回原版后，原生测试重新出现同样两条失败，验证器拒绝通过。[对照记录](../../evidence/delivery/controls.json)
+[验证器](../../scripts/verify-downstream.py) 在两个不含 MoonProbe 的隔离工作区中各运行 4 项语法与正常输入检查、1 项手写机场回归和默认生成的 4 项边界回归。正常的两行到 EOF 和短读切点 3 两版均通过。原版应报告缺 a、缺表头 h、199 与 200 字节交付不一致，另有自动生成的 97 和 200 两项缺行。检查结构化失败记录与测试汇总，拒绝其他失败。编译失败、超时、错位错误、原版未复现或候选回退都会阻断。此前在四项测试中把候选副本的 `src/source_reader.mbt` 暂时换回原版后，原生测试重新出现同样两条失败，验证器拒绝通过。[对照记录](../../evidence/delivery/controls.json)
 
 ## 五个样本的公平比较
 
