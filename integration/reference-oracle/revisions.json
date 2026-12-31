@@ -1,12 +1,17 @@
 {
   "baseline": {
     "reference.mbt": {
-      "source": "9097b019179ed6e774b2f69d0163deb7044a8c2b26bfc35a95187a52baeb65a1",
+      "source": "8eb604d0956285a4b028252c186fd6cc74a6afdbcfb75451e68e99eaa6657be7",
       "replace": [
         [
           24,
           25,
           ""
+        ],
+        [
+          106,
+          107,
+          "  validate_cuts(data.length(), cuts)\n"
         ],
         [
           120,
@@ -22,6 +27,11 @@
           145,
           146,
           ""
+        ],
+        [
+          155,
+          156,
+          "    original_cuts: original.cuts,\n"
         ],
         [
           161,
@@ -88,12 +98,17 @@
   },
   "intermediate": {
     "reference.mbt": {
-      "source": "9097b019179ed6e774b2f69d0163deb7044a8c2b26bfc35a95187a52baeb65a1",
+      "source": "8eb604d0956285a4b028252c186fd6cc74a6afdbcfb75451e68e99eaa6657be7",
       "replace": [
         [
           24,
           25,
           ""
+        ],
+        [
+          106,
+          107,
+          "  validate_cuts(data.length(), cuts)\n"
         ],
         [
           120,
@@ -109,6 +124,11 @@
           145,
           146,
           ""
+        ],
+        [
+          155,
+          156,
+          "    original_cuts: original.cuts,\n"
         ],
         [
           161,
@@ -165,12 +185,22 @@
   },
   "masks": {
     "reference.mbt": {
-      "source": "9097b019179ed6e774b2f69d0163deb7044a8c2b26bfc35a95187a52baeb65a1",
+      "source": "8eb604d0956285a4b028252c186fd6cc74a6afdbcfb75451e68e99eaa6657be7",
       "replace": [
+        [
+          106,
+          107,
+          "  validate_cuts(data.length(), cuts)\n"
+        ],
         [
           120,
           125,
           "    let size = plan.data.length() + plan.cuts.length()\n    let ordered = if size <= 12 && (1 << size) - 1 <= shrink {\n      Some(exact_candidates(plan, self.domain is Some(_) || self.json_mode))\n    } else {\n      None\n    }\n"
+        ],
+        [
+          155,
+          156,
+          "    original_cuts: original.cuts,\n"
         ],
         [
           203,
@@ -184,7 +214,7 @@
       "replace": []
     },
     "exact.mbt": {
-      "source": "07c216b63a225f1408a0752404e076337705251db03d137b5450b2d7cf7f7113",
+      "source": "cef5541243931da93911d80f1ed53a529f875fa509d66600aad8994bd96a6d0e",
       "replace": [
         [
           1,

@@ -20,7 +20,7 @@ def require(ok, error):
         raise RuntimeError(error)
 
 
-def verify_release_tree(z, config):
+def verify_release_tree(z, config, *, source):
     match = re.search(r'(?m)^version\s*=\s*"(\d+\.\d+\.\d+)"', config)
     require(match, 'expected a release version in moon.mod')
     version = match[1]
@@ -28,6 +28,11 @@ def verify_release_tree(z, config):
     # A new file may be harmless, but the package needs an explicit review
     # before a repository-only guide, test data or a local secret can ship.
     expected = json.loads(manifest.read_bytes())
+    if source:
+        # A checkout can move past a published package without rewriting its digests.
+        changes = ROOT/'evidence'/'december'/'rc3'/(version+'.json')
+        require(changes.is_file(), 'missing reviewed source changes for '+version)
+        expected.update(json.loads(changes.read_bytes()))
     names = set(z.namelist())
     require(names == set(expected), 'package paths differ from reviewed list: ' +
             str(sorted(names.symmetric_difference(expected))))
@@ -41,6 +46,8 @@ def verify_release_tree(z, config):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--archive',type=Path,required=True)
+    ap.add_argument('--source', action='store_true',
+                    help='verify the reviewed RC3 checkout instead of the immutable registry archive')
     ap.add_argument('--out',type=Path,required=True)
     args = ap.parse_args()
     out = args.out.resolve()
@@ -57,7 +64,7 @@ def main():
             require(not path.is_absolute() and '..' not in path.parts and ':' not in name
                     and '\\' not in name, 'invalid path in archive')
         config = z.read('moon.mod').decode()
-        content_hash = verify_release_tree(z, config)
+        content_hash = verify_release_tree(z, config, source=args.source)
         readme = re.search(r'(?m)^readme\s*=\s*"([^"]+)"',config)[1]
         version = re.search(r'(?m)^version\s*=\s*"(\d+\.\d+\.\d+)"',config)[1]
         require(readme == 'README.md', 'the portal needs README.md')
@@ -72,7 +79,7 @@ def main():
         for href in links:
             require(href in names, 'broken package link '+href)
         blocks = re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',text)
-        require(len(blocks)==7, 'expected a test import, a partition test and five consumer snippets')
+        require(len(blocks)==8, 'expected a test import, two stream tests and five consumer snippets')
         for entry in ('README.md','stream/README.md'):
             require(page(entry) == blocks[:2], entry+' must show the tested partition example')
         contract = page('engine/README.md')
@@ -97,6 +104,7 @@ def main():
     tests.mkdir()
     (tests/'moon.pkg').write_bytes(blocks[0].encode())
     (tests/'partition_test.mbt').write_bytes(blocks[1].encode())
+    (tests/'reader_test.mbt').write_bytes(blocks[7].encode())
     english = (ROOT/'docs/QUICKSTART.md').read_text(encoding='utf8')
     require(re.findall(r'(?ms)^~~~moonbit\n(.*?)^~~~$',english) == blocks[:2],
             'English quickstart must use the tested examples')
@@ -112,7 +120,7 @@ def main():
     reset = {}
     results = {}
     quickstart = {}
-    for target in ('js','wasm-gc','wasm'):
+    for target in ('js','wasm-gc','wasm','native'):
         contract_run = subprocess.run(['moon','test','consumer/contract','--target',target,'--deny-warn'],
                                       cwd=out,capture_output=True,timeout=100)
         output = contract_run.stdout + contract_run.stderr
@@ -124,7 +132,7 @@ def main():
                                 cwd=out,capture_output=True,timeout=100)
         detail = tested.stdout + tested.stderr
         (out/('test-'+target+'.log')).write_bytes(detail)
-        require(tested.returncode == 0 and b'Total tests: 1, passed: 1, failed: 0.' in detail,
+        require(tested.returncode == 0 and b'Total tests: 2, passed: 2, failed: 0.' in detail,
                 target+' partition test failed\n'+detail.decode('utf8','replace')[-1200:])
         quickstart[target] = 'PASS'
         broken = subprocess.run(['moon','test','consumer/reset_offset','--target',target,'--deny-warn'],

@@ -1,0 +1,54 @@
+///|
+/// Copy this file alone to mooncsv/src/. Limit only the first read.
+/// A fixed chunk_size would split the remaining bytes again.
+priv struct BoundaryInput {
+  data : Bytes
+  first : Int
+}
+
+///|
+impl @slice.ByteSource for BoundaryInput with fn length(self) {
+  self.data.length().to_int64()
+}
+
+///|
+impl @slice.ByteSource for BoundaryInput with fn read_at(self, off, dst) {
+  let start = off.to_int()
+  let end = if start < self.first { self.first } else { self.data.length() }
+  if start >= end || dst.is_empty() {
+    return 0
+  }
+  let stop = end.min(start + dst.length())
+  dst.copy_from(self.data[start:stop])
+  stop - start
+}
+
+///|
+fn check_boundary_read(first : Int) -> Unit raise {
+  let data = $data
+  let expected = [
+    $fields,
+  ]
+  let source : BoundaryInput = { data, first }
+  let reader = @mooncsv.SourceReader::from_source(
+    source,
+    dialect={ ..@mooncsv.Dialect::csv(), has_header: false, max_field_bytes: $cap },
+    chunk_size=data.length(),
+  )
+  let rows = []
+  try {
+    while reader.next_byte_record() is Some(row) {
+      rows.push((row.line(), row.to_array()))
+    }
+    fail("expected a field limit error in the second record")
+  } catch {
+    @mooncsv.Exceeded(kind="field_bytes", limit=$cap, got=$got) => ()
+    e => raise e
+  }
+  if rows.is_empty() {
+    fail("missing row 1 after first read of \{first} bytes before field_bytes($cap,$got)")
+  }
+  assert_eq(rows, [(1, expected)])
+}
+
+$tests

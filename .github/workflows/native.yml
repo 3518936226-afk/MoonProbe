@@ -9,6 +9,10 @@ on:
       - 'scripts/verify-process.py'
       - 'scripts/verify-all.ps1'
       - 'toolchain.lock.json'
+  pull_request:
+    paths:
+      - 'toolchain.lock.json'
+      - '.github/workflows/native.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +25,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Enable MSVC for the native MoonBit consumer tests
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
       - name: Install MinGW compiler
         id: msys2
         uses: msys2/setup-msys2@v2
@@ -52,6 +58,19 @@ jobs:
       - name: Install hash-pinned development oracle
         shell: pwsh
         run: ./scripts/setup-depth.ps1 -Python (Get-Command python.exe).Source
+      - name: Replay the original R3 traces on the pre-0.5 bridge
+        shell: pwsh
+        run: |
+          $env:MOON_HOME = "$env:GITHUB_WORKSPACE/toolchain"
+          $old = "work/r3"
+          git archive -o work/r3.zip 60e1b283ab6a90477a65cbbca503918fda8248ed -- engine stream cmd/streambridge moon.mod scripts/stream-probe.mjs integration/compat
+          Expand-Archive work/r3.zip $old
+          & "$env:MOON_HOME/bin/moon.exe" -C $old build cmd/streambridge --target js --release --frozen
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($seed in 1, 20261213, 4294967295) {
+            node --stack-size=256 scripts/step-compat.mjs --golden $old "work/r3-$seed" $seed
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
       - name: Native, real process, differential, mutation and benchmark gates
         shell: pwsh
         run: ./scripts/verify-all.ps1 -MutationJobs 3 -Python (Get-Command python.exe).Source -OutDir "$env:GITHUB_WORKSPACE/work/ci"

@@ -1,5 +1,5 @@
 // Build both roots with moon build cmd/streambridge --target js --release.
-// node scripts/step-compat.mjs BEFORE_ROOT AFTER_ROOT NEW_OUTDIR [seed]
+// node scripts/step-compat.mjs BEFORE_ROOT AFTER_ROOT NEW_OUTDIR [seed] [--v050]
 // Use --golden for BEFORE_ROOT to check pinned R3 traces, without its sources.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -7,17 +7,19 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 
-const [before, after, dest, rawSeed = '20261213'] = process.argv.slice(2);
+const [before, after, dest, rawSeed = '20261213', baseline] = process.argv.slice(2);
 const seed = Number(rawSeed);
 const playback = before==='--golden';
-const golden = playback ? JSON.parse(readFileSync(resolve(after,'integration/compat',rawSeed+'.json'),'utf8')) : null;
+// 0.5.0 stopped repeating domain callbacks when only the cuts changed.
+const v050 = baseline === '--v050';
+const golden = playback ? JSON.parse(readFileSync(resolve(after,'integration/compat',v050?'0.5.0':'',rawSeed+'.json'),'utf8')) : null;
 if (golden) {
   assert.equal(golden.seed,seed);
   assert.equal(golden.version,1);
   assert.equal(golden.stride,32);
 }
-if (!dest || process.argv.length > 6 || !Number.isInteger(seed) || seed < 1 || seed > 0xffffffff)
-  throw Error('Expected BEFORE_ROOT AFTER_ROOT NEW_OUTDIR [positive uint32 seed]');
+if (!dest || process.argv.length > 7 || (baseline !== undefined && !v050) || !Number.isInteger(seed) || seed < 1 || seed > 0xffffffff)
+  throw Error('Expected BEFORE_ROOT AFTER_ROOT NEW_OUTDIR [positive uint32 seed] [--v050]');
 if (resolve(before) === resolve(after)) throw Error('Use separate source roots');
 mkdirSync(dest, {recursive: true});
 const save = (name,row) => writeFileSync(join(dest,name),JSON.stringify(row,null,2)+'\n',{flag:'wx'});
@@ -55,7 +57,7 @@ function checkpoint() {
   const sha256=hash.digest('hex');
   const group={through:stats.cases,sha256};
   if (golden) assert.deepEqual(group,golden.groups[groups.length],
-    'R3 trace mismatch. Replay seed '+seed+' through case '+stats.cases);
+    (v050?'0.5.0':'R3')+' trace mismatch. Replay seed '+seed+' through case '+stats.cases);
   groups.push(group);
   hash=createHash('sha256');
 }
@@ -246,10 +248,10 @@ try {
     options:{...full,pairwise:false},policy:'all',expected:'PASS',stress:true});
   assert.equal(prefixes.report.visited,4095);
   assert.equal(prefixes.observe,2*(8192+4095));
-  const reject=compare('4096 rejected edits (stateful domain)',big,{
+  const reject=compare(v050?'4096 edits (stateful domain)':'4096 rejected edits (stateful domain)',big,{
     options:full,policy:'first-only',stress:true,expected:'FAIL'});
-  assert.equal(reject.maxRejected,4096);
-  assert.equal(reject.observe,10);
+  assert.equal(reject.maxRejected,v050 ? 4075 : 4096);
+  assert.equal(reject.observe,v050 ? 21 : 10);
   const decline=compare('4096 nonmatching signatures',big,{
     options:full,trigger:'dense',stress:true,expected:'FAIL'});
   assert.equal(decline.observe,4106);

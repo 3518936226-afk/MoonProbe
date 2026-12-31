@@ -1,0 +1,158 @@
+{
+  "cases": [
+    "normal",
+    "quote",
+    "reduced",
+    "header",
+    "no-rows"
+  ],
+  "readers": {
+    "candidate": {
+      "attempts": 0,
+      "checked": 7,
+      "comparison": {
+        "bounded": {
+          "affected": [],
+          "calls": 34,
+          "cases": 5,
+          "disagreement": [],
+          "missedReads": 0,
+          "ms": 0.8846,
+          "signatures": [],
+          "terminalMismatches": 0
+        },
+        "single": {
+          "affected": [],
+          "calls": 23,
+          "cases": 5,
+          "disagreement": [],
+          "missedReads": 0,
+          "ms": 0.3477,
+          "signatures": [],
+          "terminalMismatches": 0
+        },
+        "whole": {
+          "affected": [],
+          "calls": 5,
+          "cases": 5,
+          "disagreement": [],
+          "missedReads": 0,
+          "ms": 0.5305,
+          "signatures": [],
+          "terminalMismatches": 0
+        }
+      },
+      "cuts": [
+        0,
+        0
+      ],
+      "native": {
+        "exit": 0,
+        "failed": 0,
+        "passed": 4
+      },
+      "replay": "PASS",
+      "searchCalls": 16,
+      "searchMs": 3.544800000000002
+    },
+    "csv": {
+      "attempts": 23,
+      "checked": 1,
+      "comparison": {
+        "bounded": {
+          "affected": [
+            2,
+            3,
+            4
+          ],
+          "calls": 34,
+          "cases": 5,
+          "disagreement": [
+            2,
+            3
+          ],
+          "missedReads": 13,
+          "ms": 0.8059,
+          "signatures": [
+            "header missing before BareQuote(line=2, col=2)",
+            "row missing before BareQuote(line=2, col=2)"
+          ],
+          "terminalMismatches": 0
+        },
+        "single": {
+          "affected": [
+            2,
+            3,
+            4
+          ],
+          "calls": 23,
+          "cases": 5,
+          "disagreement": [
+            2,
+            3
+          ],
+          "missedReads": 15,
+          "ms": 0.2469,
+          "signatures": [
+            "header missing before BareQuote(line=2, col=2)",
+            "row missing before BareQuote(line=2, col=2)"
+          ],
+          "terminalMismatches": 0
+        },
+        "whole": {
+          "affected": [
+            2,
+            3,
+            4
+          ],
+          "calls": 5,
+          "cases": 5,
+          "disagreement": [],
+          "missedReads": 3,
+          "ms": 0.1675,
+          "signatures": [
+            "header missing before BareQuote(line=2, col=2)",
+            "row missing before BareQuote(line=2, col=2)"
+          ],
+          "terminalMismatches": 0
+        }
+      },
+      "cuts": [
+        13,
+        1
+      ],
+      "native": {
+        "exit": 2,
+        "failed": 2,
+        "passed": 2
+      },
+      "replay": "FAIL",
+      "searchCalls": 37,
+      "searchMs": 4.975299999999997
+    }
+  },
+  "seed": 20261213,
+  "sourcePins": {
+    "candidate": [
+      "3518936226-afk/mooncsv",
+      "2cafd090b13d346ef9a7210f345a1f3898278970",
+      "fdb10cf42364fc12d89d77b09bddbf91b4970903"
+    ],
+    "csv": [
+      "moonbitstack/mooncsv",
+      "6035bc2da7fdb609e077669590309bc6e6918faf",
+      "3b7856fc8e57aa06d4a09da87c1ad3a498b55e20"
+    ],
+    "moonknob": [
+      "moonbitstack/moonknob",
+      "851c96a4a251e87c277efd53d4ff37109e68503b",
+      "d8b8f6c20b73202b828288a37a39820ee7d9d92d"
+    ],
+    "moonvar": [
+      "moonbitstack/moonvar",
+      "3c225648557c5281ad2982bf7d2a3c21bab86b19",
+      "8cb1a256fd8588e3e59d5f078ddb99d08dcd9b66"
+    ]
+  },
+  "status": "PASS"
+}

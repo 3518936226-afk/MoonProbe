@@ -2,6 +2,8 @@
 *.png binary
 *.mp4 binary
 *.zip binary
+# These templates are MoonBit sources instantiated by the downstream tests.
+*.mbt.in linguist-language=MoonBit
 fixtures/upstream/** linguist-vendored=true
 engine/pkg.generated.mbti linguist-generated=true
 

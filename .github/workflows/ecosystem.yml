@@ -17,20 +17,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install the pinned Linux RC2 toolchain
+      - name: Install the pinned Linux RC3 toolchain
         shell: bash
         run: |
           set -euo pipefail
-          version=1.0.0-rc2%2Bca74ebe6d
+          version=1.0.0-rc3%2B59b6157b9
           cli=https://cli.moonbitlang.com
           cd "$RUNNER_TEMP"
           curl --retry 3 --max-time 180 -fsSL "$cli/binaries/$version/moonbit-linux-x86_64.tar.gz" -o sdk.tgz
           curl --retry 3 --max-time 120 -fsSL "$cli/cores/core-$version.tar.gz" -o core.tgz
-          echo 'bfc70b6806cc3f4bee8a15ef5ead4b74f152982801168cee663de4cc77d2d4ca  sdk.tgz' | sha256sum -c -
-          echo '34512ac4ba2847b4c372424dd068baf82a862a7c103bedac259f5b977cff8b64  core.tgz' | sha256sum -c -
+          echo '578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74  sdk.tgz' | sha256sum -c -
+          echo '29b5deb23d0deee17dfac59f71a68e74df41d5c6fc3a94a8029a50404c88c5e8  core.tgz' | sha256sum -c -
           export MOON_HOME="$RUNNER_TEMP/moon"
           mkdir "$MOON_HOME"
           tar xzf sdk.tgz -C "$MOON_HOME"
@@ -41,30 +42,47 @@ jobs:
           echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
           moon version --all
           moon -C "$MOON_HOME/lib/core" bundle --warn-list -a --all
-      - name: Run core tests
+      - name: Check MoonBit library and examples on all backends
+        run: moon check engine stream examples/library examples/stream examples/reference --target all --frozen --deny-warn
+      - name: Build the portable library and run the reference example
         shell: bash
         run: |
           set -euo pipefail
-          targets=(js)
-          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
-            targets+=(wasm-gc wasm native)
-          fi
-          for target in "${targets[@]}"; do
-            moon test engine stream --target "$target" --deny-warn --frozen
-          done
-      - name: Test current CSV and JSON Lines consumers
-        if: github.event_name != 'pull_request'
+          moon build engine stream examples/library examples/stream examples/reference --target wasm-gc --frozen --deny-warn
+          moon run examples/reference --target wasm-gc --frozen --deny-warn | tee reference.log
+          grep -Fx 'Replay FAIL before, PASS after' reference.log
+      - name: Test core and catch read, boundary and replay mutations on all four backends
+        run: python3 -B scripts/stream-lab.py --read-mutations js wasm-gc wasm native --out work/read-mutations
+      - name: Replay CSV delivery with the original and proposed readers
         shell: bash
         run: |
           set -euo pipefail
           moon package --list
           packages=(_build/publish/*.zip)
           test "${#packages[@]}" -eq 1
-          python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
-      - name: Audit release manifest and documentation
-        if: github.event_name == 'workflow_dispatch'
+          python3 -B scripts/verify-downstream.py --delivery --out work/delivery --archive "${packages[0]}"
+          cmp work/delivery/boundary_test.mbt evidence/delivery/boundary_test.mbt
+      - name: Test CSV and JSON Lines consumers on all four backends
         shell: bash
-        run: python3 -B scripts/verify-consumer.py --archive _build/publish/*.zip --out work/guide
+        run: |
+          set -euo pipefail
+          packages=(_build/publish/*.zip)
+          python3 -B scripts/verify-downstream.py --out work/consumers --target js wasm-gc wasm native --archive "${packages[0]}"
+          # The JS delivery check above already runs these seven tests per reader.
+          for reader in csv candidate; do
+            for target in wasm-gc wasm native; do
+              dir="work/consumers/$reader"
+              moon -C "$dir" test csv --target "$target" --frozen --deny-warn 2>&1 | tee "$dir/reader-$target.log"
+              grep -F 'Total tests: 7, passed: 7, failed: 0.' "$dir/reader-$target.log"
+            done
+          done
+      - name: Audit release manifest and documentation on release changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ! git diff --quiet HEAD^1 HEAD -- moon.mod evidence/releases evidence/december/rc3; then
+            python3 -B scripts/verify-consumer.py --source --archive _build/publish/*.zip --out work/guide
+          fi
       - name: Check both submitted PR heads in isolated folders
         if: github.event_name == 'workflow_dispatch'
         shell: bash
@@ -81,10 +99,22 @@ jobs:
           test "${#packages[@]}" -eq 1
           python3 -B integration/csv-lab/build.py --offline --archive "${packages[0]}" --out work/csv-lab
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name != 'pull_request'
+        if: always()
         with:
           name: downstream-regressions
           path: |
+            work/read-mutations/read-mutations.json
+            work/delivery/*/reader.log
+            work/delivery/segment-offset/mutant.log
+            work/delivery/repeated-error/mutant.log
+            work/delivery/delivery.json
+            work/delivery/airports.json
+            work/delivery/airport-witness.json
+            work/delivery/boundary.json
+            work/delivery/boundary_test.mbt
+            work/delivery/witness.json
+            work/delivery/native-*/native.log
+            work/delivery/*/partial-read.log
             work/guide/guide.json
             work/consumers/summary.json
             work/proposal-check/summary.json

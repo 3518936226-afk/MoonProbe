@@ -186,3 +186,18 @@ fn plans(
     None
   })
 }
+
+///|
+/// Iterate the same nonempty cut sets as check, independently of reader output.
+/// Use this to run different readers against an identical budget, even when
+/// the first comparison fails. Read the unsplit control separately. Each
+/// array belongs to the caller. The iterator stops if all cuts are exhausted.
+pub fn cut_plans(
+  byte_count : Int32,
+  seed~ : Int32 = 20261213,
+  limit~ : Int32 = 256,
+  pairwise~ : Bool = false,
+) -> Iter[Array[Int32]] raise StreamError {
+  validate_search(byte_count, limit, 0, SEARCH_BYTES)
+  plans(byte_count - 1, seed, limit, pairwise)
+}
