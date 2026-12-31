@@ -24,7 +24,7 @@ try {
       if ($line -match '--output-driver (\S+)') { New-Item -ItemType Directory -Force -Path (Split-Path $Matches[1] -Parent) | Out-Null }
       Invoke-Expression ("& '$Moon' " + $line.Substring(5))
       if ($LASTEXITCODE) { throw 'Test driver generation failed' }
-    } elseif ($line -match 'moonc.exe.*(build-package|link-core)') {
+    } elseif ($line -match 'moonc.exe.*(gen-test-info|build-package|link-core)') {
       $line = $line -replace ' -all-pkgs \S+', ''
       if ($line -match ' -o (\S+)') { New-Item -ItemType Directory -Force -Path (Split-Path $Matches[1] -Parent) | Out-Null }
       Invoke-Expression $line

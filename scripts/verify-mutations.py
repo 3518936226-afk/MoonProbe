@@ -44,14 +44,16 @@ def invoke(scratch, env, name, args, timeout):
         (scratch / (name + ".log")).write_bytes((exc.stdout or b"") + (exc.stderr or b""))
         (scratch / (name + ".exit")).write_text("timeout\n", encoding="utf-8")
         raise
-    (scratch / (name + ".log")).write_text(p.stdout + p.stderr, encoding="utf-8")
+    # RC3 emits the native test protocol on stderr. Parse the same log we replay.
+    log = p.stdout + p.stderr
+    (scratch / (name + ".log")).write_text(log, encoding="utf-8")
     (scratch / (name + ".exit")).write_text(f"{p.returncode}\n", encoding="utf-8")
     if p.returncode:
         raise AssertionError(f"{scratch.name}: {name} exited {p.returncode}, see {name}.log")
-    return p.stdout
+    return log
 
 
-def check_results(identifier, tests, stdout):
+def check_results(identifier, tests, events):
     # Counting rows alone would let one duplicated test hide a missing result.
     expected = {(file, i) for file, cases in tests.items() for i in range(len(cases))}
     if not expected or any(type(case["index"]) is not int or case["index"] != i
@@ -59,7 +61,7 @@ def check_results(identifier, tests, stdout):
         raise AssertionError(f"{identifier}: invalid test metadata")
     started, finished = set(), set()
     failures = []
-    for line in stdout.splitlines():
+    for line in events.splitlines():
         if not line.startswith("{"):
             continue
         event = json.loads(line)
@@ -77,7 +79,7 @@ def check_results(identifier, tests, stdout):
             if key not in started or key in finished or not isinstance(event.get("message"), str):
                 raise AssertionError(f"{identifier}: invalid or duplicate result {key}")
             finished.add(key)
-            if event["message"]:
+            if event["outcome"] != "return" or event["message"]:
                 failures.append({k: event[k] for k in ("file", "index", "message")})
     if finished != expected:
         raise AssertionError(f"{identifier}: missing tests {sorted(expected - finished)}")
@@ -107,8 +109,8 @@ def run_mutant(rule, out, home):
     metadata = scratch / "_build/native/release/test/engine/__whitebox_test_info.json"
     tests = json.loads(metadata.read_text(encoding="utf-8"))["tests"]
     selector = "/".join(f"{name}:0-{len(cases)}" for name, cases in tests.items())
-    stdout = invoke(scratch, env, "tests", [str(scratch / "work/engine-tests.exe"), selector], 60)
-    failures = check_results(identifier, tests, stdout)
+    events = invoke(scratch, env, "tests", [str(scratch / "work/engine-tests.exe"), selector], 60)
+    failures = check_results(identifier, tests, events)
     return {
         "id": identifier, "file": file,
         "source_sha256": hashlib.sha256(source.encode()).hexdigest(),

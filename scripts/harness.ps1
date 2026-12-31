@@ -41,11 +41,13 @@ try {
   $metadata = Get-Content '_build\native\release\test\engine\__whitebox_test_info.json' -Raw | ConvertFrom-Json
   $number=0; $selectors=@()
   foreach($file in $metadata.tests.PSObject.Properties){$count=$file.Value.Count;$number+=$count;$selectors+="$($file.Name):0-$count"}
-  $unit = & "$ProjectRoot\work\engine-tests.exe" ($selectors -join '/')
+  # RC3's native driver writes structured test events to stderr.
+  $unit = & "$ProjectRoot\work\engine-tests.exe" ($selectors -join '/') 2>&1 | ForEach-Object { "$_" }
+  Check 'unit-driver-exit' ($LASTEXITCODE -eq 0)
   $unit | Set-Content "$OutDir\unit-tests.log" -Encoding utf8
   $results = @($unit | Where-Object { $_ -like '{*' } | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object type -EQ 'result')
   Check 'unit-results-count' ($results.Count -eq $number -and $number -ge 25)
-  foreach ($result in $results) { Check "unit-$($result.file)-$($result.index)" ($result.message -eq '') }
+  foreach ($result in $results) { Check "unit-$($result.file)-$($result.index)" ($result.outcome -eq 'return' -and $result.message -eq '') }
   $spec = "$ProjectRoot\examples\extract-deadline.json"
   $null = Invoke-Probe 'inspect' @('inspect',$spec) 0
   $null = Invoke-Probe 'buggy' @('test',$spec,'--mock','buggy','--seed','20261123','--cases','32','--out',"$OutDir\buggy") 1

@@ -22,7 +22,7 @@ try {
   }
   if ($expected.Count -lt 22) { throw "Expected at least 22 tests, found $($expected.Count)" }
 
-  $output = & "$ProjectRoot\work\stream-tests.exe" ($selectors -join '/')
+  $output = & "$ProjectRoot\work\stream-tests.exe" ($selectors -join '/') 2>&1 | ForEach-Object { "$_" }
   $driverExit = $LASTEXITCODE
   $output | Set-Content -LiteralPath "$logDir\stream-tests.log" -Encoding utf8
   $passed = 0
@@ -33,7 +33,7 @@ try {
     if ($event.type -ne 'result') { continue }
     $key = "$($event.file):$($event.index)"
     if (!$expected.Remove($key)) { throw "Unexpected or repeated test result $key" }
-    if ($event.message -is [string] -and $event.message.Length -eq 0) {
+    if ($event.outcome -eq 'return' -and $event.message -is [string] -and $event.message.Length -eq 0) {
       $passed++
     } else {
       $failed++
