@@ -1,6 +1,8 @@
 # Reproduce the downstream tests
 
-These examples exercise two third-party parsers through adapters maintained in this repository. Their presence does not imply upstream adoption.
+These adapters use pinned sources. The [mooncsv maintainer](https://github.com/moonbitstack/mooncsv/pull/1#issuecomment-7981616123) applied the fix and tests in 0.2.1. [moonvar](https://github.com/moonbitstack/moonvar/pull/1) merged the short-read regression. Both use native tests. The [JSON Lines proposal](https://github.com/bingchen10086/jsonl-inspector/pull/1) is open.
+
+RC3 warns about all-private fields in public structs. The replay harness exempts just `pub_struct_all_private` in the temporary package manifests for the pinned moonvar slice, mooncsv, scanner and scanner/schema packages. The pinned MoonBit implementation files and the assertions stay unchanged. MoonProbe and its adapters keep `--deny-warn`.
 
 | Goal | Start here | What the test checks |
 | --- | --- | --- |
@@ -10,7 +12,7 @@ These examples exercise two third-party parsers through adapters maintained in t
 
 ## 从一次丢行到原生回归
 
-在本轮的**源码根目录**运行。需要 Python 3.11+、Git、Node 24、MoonBit 1.0.0 RC2。首次联网获取下表两个读取器和 moonvar、moonknob 的[固定提交与树](../../evidence/delivery/delivery.json)，会编译其中的代码。只在新建的临时副本内测试。重跑请换一个空输出路径。
+在本轮的**源码根目录**运行。需要 Python 3.11+、Git、Node 24、MoonBit 1.0.0 RC3。首次联网获取下表两个读取器和 moonvar、moonknob 的[固定提交与树](../../evidence/delivery/delivery.json)，会编译其中的代码。只在新建的临时副本内测试。重跑请换一个空输出路径。
 
 ~~~sh
 python -B scripts/verify-downstream.py --delivery --out work/row-check
@@ -83,7 +85,7 @@ abc,def,123456
 python -B scripts/verify-downstream.py --delivery --boundary-csv demo.csv --field-limit 5 --out work/custom-check
 ~~~
 
-这两个选项只替换导出用例，既有回归仍使用固定数据。要求无表头、两条非空单行记录、首行未超限、第二行字段超限，总计不超过 32 KiB。带末尾 LF 的示例共 31 字节，本地独立验证得到 15 失败、16 通过、29 通过、30 失败。生成文件在候选版 4 项全过。以上是自建复现实验，交付顺序仍待[维护者确认](https://github.com/moonbitstack/mooncsv/pull/1)。
+这两个选项只替换导出用例，既有回归仍使用固定数据。要求无表头、两条非空单行记录、首行未超限、第二行字段超限，总计不超过 32 KiB。带末尾 LF 的示例共 31 字节，本地独立验证得到 15 失败、16 通过、29 通过、30 失败。生成文件在候选版 4 项全过。以上是自建复现实验。
 
 ### 相同的 32 次调用能看出什么
 
@@ -127,7 +129,7 @@ candidate native exit=0 passed=9/9 replay=PASS
 
 1. [上游公开接口](https://github.com/moonbitstack/mooncsv/blob/6035bc2da7fdb609e077669590309bc6e6918faf/src/stream.mbt#L154-L166) 区分已完成的行和表头。[原生测试](https://github.com/moonbitstack/mooncsv/blob/6035bc2da7fdb609e077669590309bc6e6918faf/src/csv_test.mbt#L124-L141) 检查分段读取时先得到表头、再按顺序取得记录。原版同一行在不含后续错误的读取中确实可见。
 2. [原版 refill](https://github.com/moonbitstack/mooncsv/blob/6035bc2da7fdb609e077669590309bc6e6918faf/src/source_reader.mbt#L41-L85) 等整批 push 返回才把记录放进队列。后续错误可能提前结束这次调用。[候选测试](https://github.com/3518936226-afk/mooncsv/blob/2cafd090b13d346ef9a7210f345a1f3898278970/src/csv_test.mbt#L176-L220) 把错误前已完成的记录和表头应先交付写成明确断言。
-3. 上游既有测试没有完整规定出错时的交付顺序。这是对拉取式读取器提出的契约，仍待[维护者确认](https://github.com/moonbitstack/mooncsv/pull/1)。不把它推广到要求全有或全无的批量导入。手写期望表和原生测试判断是否满足该契约，独立读取器仅核对实际观察。
+3. 原版测试没有完整规定出错时的交付顺序。[维护者已将先交付完整记录的修复纳入 0.2.1](https://github.com/moonbitstack/mooncsv/pull/1#issuecomment-7981616123)。不把它推广到要求全有或全无的批量导入。手写期望表和原生测试判断是否满足该契约，独立读取器仅核对实际观察。
 
 ### 把测试留在下游
 
@@ -181,7 +183,7 @@ let replay = @stream.start_verify(saved).run_chunks(observe)
 
 ## One command from the MoonProbe root
 
-Use Git, Python 3.11+ and the MoonBit 1.0.0 RC2 toolchain. The script uses the selected `moon` on PATH. The default target is JS. Use a new output directory each time.
+Use Git, Python 3.11+ and the MoonBit 1.0.0 RC3 toolchain. The script uses the selected `moon` on PATH. The default target is JS. Use a new output directory each time.
 
 ~~~sh
 python -B scripts/verify-downstream.py --out work/downstream-first --target js wasm-gc wasm
@@ -221,14 +223,14 @@ The archive must match the current source. Inspect `summary.json` and the logs i
 
 ## Run the proposed changes as submitted
 
-The [CSV PR](https://github.com/moonbitstack/mooncsv/pull/1) includes standalone regressions using existing upstream imports. The [JSONL PR](https://github.com/bingchen10086/jsonl-inspector/pull/1) adds an optional module using the published MoonProbe 0.4.0. To exercise those exact revisions separately from the current package, use Node 24, the RC2 SDK, Git and Python 3.11+ with network access.
+This historical check pins the first CSV and JSONL proposals, including the JSONL test against MoonProbe 0.4.0. The current PR heads have changed. To exercise those exact revisions separately from the current package, use Node 24, the RC2 SDK, Git and Python 3.11+ with network access.
 
 ~~~sh
 moon update
 python -B scripts/verify-proposals.py --out work/proposals-first --target js wasm-gc wasm
 ~~~
 
-The [record](../../evidence/releases/0.4.1/proposals.json) contains both tree IDs and commit IDs. The runner expects the original CSV source to fail two new tests before applying the proposed change. It checks all original JSON Lines files, all 24 packaged files and the contents of the test-only registry dependency. These checks run in our repository. The maintainers decide whether to adopt any change.
+The [record](../../evidence/releases/0.4.1/proposals.json) contains both tree IDs and commit IDs. The runner expects the original CSV source to fail two new tests before applying the proposed change. It checks all original JSON Lines files, all 24 packaged files and the contents of the test-only registry dependency. These checks document the earlier proposals. See the top of this page for adoption status.
 
 To export a test for a single read plan, use [the offline CSV lab](../csv-lab/README.md).
 

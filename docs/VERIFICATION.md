@@ -1,10 +1,21 @@
 # 如何复验 MoonProbe
 
-## 0.6.0 日常检查与发布核对
+## 0.6.0 与 RC3 源码核对
+
+当前源码使用 `moonc v1.0.0-rc3+59b6157b9`。Linux 与 Windows 工具链分别锁定在 [CI](../.github/workflows/ecosystem.yml) 和 [工具链清单](../toolchain.lock.json)。从仓库根目录执行以下命令，示例最后应打印 `Replay FAIL before, PASS after`。
+
+~~~sh
+moon check engine stream examples/library examples/stream examples/reference --target all --frozen --deny-warn
+moon build engine stream examples/library examples/stream examples/reference --target wasm-gc --frozen --deny-warn
+moon test engine stream --target wasm-gc --frozen --deny-warn
+moon run examples/reference --target wasm-gc --frozen --deny-warn
+~~~
+
+已发布的 0.6.0 和本仓库的 RC3 适配分开核验。检查注册表 ZIP 时使用[原清单](../evidence/releases/0.6.0/archive-files.json)。本地打包加 `--source` 时，仅对[本轮已审核的文件](../evidence/december/rc3/0.6.0.json)采用更新后的摘要，其余仍逐项匹配发行包。RC3 把全私有字段的 `PartialRead` 标记为不透明类型，构造器和读取方法不变。
 
 日常运行 `moon test stream --target js --deny-warn`。`stream/quick_test.mbt` 覆盖快速检查、失稳、32 KiB 的缩减和回放、前缀筛选与越界拒绝。严格观察和回调隔离沿用已有回归。
 
-PR 和主分支在 Linux 的 JS、Wasm-GC、Wasm、Native 上运行核心测试、变异检查、真实 CSV 和 JSON Lines 消费者。修改模块版本或发布清单时，CI 还会按文件核对归档，并运行其中的教程示例。Windows 进程相关改动仍触发专门检查。发布时可手动运行两套完整工作流。运行 `moon package --list` 后，用 `python -B scripts/verify-consumer.py --archive _build/publish/3518936226-afk-moonprobe-0.6.0.zip --out work/guide-060` 核对当前归档清单与教程。输出目录需为新目录。
+PR 和主分支在 Linux 的 JS、Wasm-GC、Wasm、Native 上运行核心测试、变异检查、真实 CSV 和 JSON Lines 消费者。修改模块版本或发布清单时，CI 还会按文件核对归档，并运行其中的教程示例。Windows 进程相关改动仍触发专门检查。发布时可手动运行两套完整工作流。运行 `moon package --list` 后，用 `python -B scripts/verify-consumer.py --source --archive _build/publish/3518936226-afk-moonprobe-0.6.0.zip --out work/guide-060` 核对当前归档清单与教程。输出目录需为新目录。
 
 以下记录属于 [v0.4.1 源码](https://github.com/3518936226-afk/MoonProbe/tree/v0.4.1) 和更早版本。请在相应标签的源码中运行 `check-evidence.py`。历史文件摘要不随新代码更新。
 
@@ -95,7 +106,7 @@ $python=(Get-Command python.exe).Source
 
 ## 读取故障与单字节边界的变异检查
 
-在源码根目录使用 MoonBit 1.0.0 RC2、Node 24、Python 3.11+，选择新的输出目录。第一条不需要网络或第三方库。第二条复用[固定依赖和离线缓存](../integration/downstream/README.md)。
+在源码根目录使用 MoonBit 1.0.0 RC3、Node 24、Python 3.11+，选择新的输出目录。第一条不需要网络或第三方库。第二条复用[固定依赖和离线缓存](../integration/downstream/README.md)。
 
 ~~~sh
 python -B scripts/stream-lab.py --read-mutations js wasm-gc wasm native --out work/read-mutations

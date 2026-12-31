@@ -1,0 +1,9 @@
+{
+  "README.md": "93f432d53c0c9fae88c0b2e99fd2379df59899fdaf27dc48bda2551a92d53517",
+  "engine/pkg.generated.mbti": "bcccd71d732593e55e14236b8426cab71f06adee097111faf77d523f7c10c73b",
+  "examples/library/pkg.generated.mbti": "3fc38465204c67ff3e173e494dccc78700e75979a31a169efd8f83419ff25de6",
+  "examples/reference/pkg.generated.mbti": "251b02ec5deb9fce0b80fccdd278b9842f792e2273aae6776fc5db64f3cebc82",
+  "examples/stream/pkg.generated.mbti": "3ee2231bb542bb916879ae6ae4328ceb925583be81c62f50d3159d59ddf538f2",
+  "stream/partial_read.mbt": "b7301bc1e78e8c77b536a430aac477a24bbc6c3b9b641662c7bcc6387a27f0cc",
+  "stream/pkg.generated.mbti": "da29636114c5b51861c2fc9610e06059817a9bb7beb637db13a21f8b2d875a47"
+}

@@ -1,22 +1,22 @@
 {
-  "moon": "0.1.20261126 (ccd306a 2026-11-26)",
-  "moonc": "v1.0.0-rc1+3c0520448 (2026-11-26)",
-  "core": "1.0.0-rc1+3c0520448",
+  "moon": "0.1.20261218 (6ec65ea 2026-12-18)",
+  "moonc": "v1.0.0-rc3+59b6157b9 (2026-12-22)",
+  "core": "1.0.0-rc3+59b6157b9",
   "platform": "windows-x86_64",
   "archives": [
     {
       "name": "moonbit-windows-x86_64.zip",
-      "url": "https://cli.moonbitlang.com/binaries/1.0.0-rc1%2B3c0520448/moonbit-windows-x86_64.zip",
-      "sha256": "6f2d0b32a2327decbcee14b39bd037c831ab055b6faf5bb9d1afe5db28fda0ab",
+      "url": "https://cli.moonbitlang.com/binaries/1.0.0-rc3%2B59b6157b9/moonbit-windows-x86_64.zip",
+      "sha256": "185e2d51d0e8f64fbd08b78927f5f3ef10c88b7207adcb3771ecd3222edae1b2",
       "official_checksum_verified": true
     },
     {
       "name": "core.zip",
-      "url": "https://cli.moonbitlang.com/cores/core-1.0.0-rc1%2B3c0520448.zip",
-      "sha256": "77e1b9c73a9aba7bfa7a5c06687ba7ab2335305c8328e168bdc25d9f6237a08c",
+      "url": "https://cli.moonbitlang.com/cores/core-1.0.0-rc3%2B59b6157b9.zip",
+      "sha256": "c296c4cc51ad9f683c655687c7675af5aee628d781f499fe08b64330d9dc01ff",
       "official_checksum_verified": false
     }
   ],
   "compiler": "MinGW GCC 15.2.0",
-  "note": "RC1 release upgrade; original November snapshot remains 61c79d07a5f55800e64ddc33ddb2ae404aab6ed3. Official compiler checksum verified; core archive pinned by locally measured SHA-256."
+  "note": "RC3 for the current checkout. Compiler digest verified against the official checksum. Core SHA-256 measured from the pinned archive. Historical release manifests are unchanged."
 }

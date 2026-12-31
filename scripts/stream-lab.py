@@ -239,10 +239,10 @@ def test():
                         for f in files), "nonportable content")
         z.extractall(lab/"probe")
     guide = json.loads(run("packaged-guide",sys.executable,"-B","scripts/verify-consumer.py",
-                           "--archive",archive,"--out",out/"guide"))
+                           "--source","--archive",archive,"--out",out/"guide"))
     require(guide["status"] == "PASS" and guide["archiveSHA256"] == digest(archive.read_bytes())
-            and guide["examples"] == 7 and guide["quickstart"] == guide["targets"] and guide["asyncJS"] == "PASS"
-            and set(guide["targets"]) == set(TARGETS) and guide["readme"] == "README.md"
+            and guide["examples"] == 8 and guide["quickstart"] == guide["targets"] and guide["asyncJS"] == "PASS"
+            and set(guide["targets"]) == {*TARGETS, "native"} and guide["readme"] == "README.md"
             and len(guide["documentation"]) == 6 and guide["contract"] == guide["targets"], "packaged snippets")
     save("guide.json",guide)
     shutil.copytree(ROOT/"integration/moonstream", lab/"consumer")

@@ -23,7 +23,7 @@ moon add 3518936226-afk/moonprobe@0.6.0
 | 测试临时预览或被截断的转义 | [MoonStream 的三字节复现](https://github.com/trail-it/moonstream/issues/1) |
 | 隔离模块依赖，保持现有库的发布文件不变 | [独立测试模块](../integration/downstream/#in-your-own-repository) |
 
-在本仓库根目录运行以下命令，可用 Git、Python 3.11+ 和 MoonBit RC2 下载固定提交、核对源码并在独立工作区验证 CSV 与 JSON Lines。预期故障和模拟故障有独立判据。每次请用新的输出目录。
+在本仓库根目录运行以下命令，可用 Git、Python 3.11+ 和 MoonBit RC3 下载固定提交、核对源码并在独立工作区验证 CSV 与 JSON Lines。预期故障和模拟故障有独立判据。每次请用新的输出目录。
 
 ~~~sh
 python -B scripts/verify-downstream.py --out work/first-run --target js
@@ -37,7 +37,7 @@ python -B scripts/verify-downstream.py --out work/first-run --target js
 
 ## 三十秒了解一个失败
 
-使用 [锁定工具链](../toolchain.lock.json) 中的 MoonBit RC1，先运行无需外部依赖的示例。
+使用 [锁定工具链](../toolchain.lock.json) 中的 MoonBit RC3，先运行无需外部依赖的示例。
 
 ~~~sh
 moon run examples/stream --target wasm-gc

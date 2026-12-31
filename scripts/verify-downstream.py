@@ -139,6 +139,12 @@ def workspace(root, mods, examples):
     root.mkdir()
     for name, path in mods.items():
         shutil.copytree(path, root / name)
+    # These pinned, pre-RC3 upstream packages use pub structs with private
+    # fields. Leave their code intact. Only exempt that style in these copies.
+    for package in ("moonvar/src/slice", "mooncsv/src", "scanner", "scanner/schema"):
+        if package.split("/")[0] in mods:
+            with (root / package / "moon.pkg").open("ab") as config:
+                config.write(b'\nwarnings = "-pub_struct_all_private"\n')
     for name in examples:
         # Do not import a developer’s installed packages, cache or build output.
         dest = root / name

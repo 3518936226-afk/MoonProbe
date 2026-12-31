@@ -35,11 +35,11 @@ pub(all) enum PartialOp[E] {
 
 ///|
 /// A script for one run. Create a fresh instance for each replay.
-pub struct PartialRead[E] {
-  priv ops : Array[PartialOp[E]]
-  priv mut index : Int32
-  priv mut calls : Int32
-  priv fault : (ReadFault, E)?
+struct PartialRead[E] {
+  ops : Array[PartialOp[E]]
+  mut index : Int32
+  mut calls : Int32
+  fault : (ReadFault, E)?
 }
 
 ///|

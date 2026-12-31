@@ -4,13 +4,29 @@ Find byte boundaries that break a streaming parser. Save the counterexample and 
 
 [English quickstart](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/QUICKSTART.md) · [中文使用指南](https://github.com/3518936226-afk/MoonProbe/blob/main/docs/GUIDE.md) · [stream API](https://mooncakes.io/docs/3518936226-afk/moonprobe@0.6.0/stream) · [engine API](https://mooncakes.io/docs/3518936226-afk/moonprobe@0.6.0/engine)
 
-**同样的 CSV，只改一次读取的字节数，第一行还能读到吗？** 在 [mooncsv 0.1.0](https://github.com/moonbitstack/mooncsv/tree/6035bc2da7fdb609e077669590309bc6e6918faf) 关闭表头，输入 `61 0a 62 22`。按 1 至 3 字节读取时，第一行 `a` 先返回，随后报告第二行语法错误。一次读完，第一行却消失了。[修复提案与独立测试](https://github.com/moonbitstack/mooncsv/pull/1)
+## 一分钟运行核心示例
+
+在仓库根目录使用 MoonBit 1.0.0 RC3。`moonc -v` 应显示 `v1.0.0-rc3` 或更新版本。下列示例只依赖 MoonBit 工具链，无需下载第三方项目。
+
+~~~sh
+moon run examples/reference --target wasm-gc --frozen --deny-warn
+~~~
+
+31 种分块都给出相同结果，但最后一条记录丢了。独立的参考模型期望 2 条，实际只有 1 条。MoonProbe 将输入缩到 `"o\ne"`，无需切点。最后打印 `Replay FAIL before, PASS after`，命令退出 0，表示同一反例能拦截旧错误且修复后通过。[示例源码](examples/reference/main.mbt) · [检查、构建与测试](.github/workflows/ecosystem.yml)
+
+## 真实下游
+
+**同样的 CSV，只改一次读取的字节数，第一行还能读到吗？** 在 [mooncsv 0.1.0](https://github.com/moonbitstack/mooncsv/tree/6035bc2da7fdb609e077669590309bc6e6918faf) 关闭表头，输入 `61 0a 62 22`。按 1 至 3 字节读取时，第一行 `a` 先返回，随后报告第二行语法错误。一次读完，第一行却消失了。[维护者已将修复和回归测试纳入 0.2.1](https://github.com/moonbitstack/mooncsv/pull/1#issuecomment-7981616123)
 
 MoonProbe 对同一份输入尝试不同的字节切法，比较已交付的事件、最终值和错误。发现差异后会缩减切点。提供有效输入域后，还可以缩减字节。适用于解析器、流式 SDK、文件导入工具和协议库。
 
+- [mooncsv](https://github.com/moonbitstack/mooncsv/commit/aaf2a45779e2c8bcc7710507b696e0be63cd44af) 的维护者把修复和测试应用到新版代码，保留了 [97、98、199、200 字节四个边界用例](https://github.com/moonbitstack/mooncsv/blob/aaf2a45779e2c8bcc7710507b696e0be63cd44af/src/boundary_test.mbt)。下方实验仍固定修复前的版本和候选补丁。
+- [moonvar 合并的原生测试](https://github.com/moonbitstack/moonvar/pull/1) 检查正短读后是否从正确位置继续写入。两个项目都能直接运行回归测试，无需依赖 MoonProbe。
+- 用 MoonProbe 0.6.0 在官方 [moonbitlang/async](https://github.com/moonbitlang/async/pull/748) 发现分次读取文件时的字节覆盖。1,025 字节整读正确，先读 408 字节再调用 `read_all` 时，首个剩余字节从 S 变成 T。修复和原生测试已提交，尚未合并。
+
 ## 三分钟复现一次丢行
 
-在**本轮源码根目录**运行，需 MoonBit 1.0.0 RC2、Node 24、Python 3.11+ 和 Git。首次会下载并执行四个固定提交中的 MoonBit 代码。选择新的输出目录。
+在**本轮源码根目录**运行，需 MoonBit 1.0.0 RC3、Node 24、Python 3.11+ 和 Git。首次会下载并执行四个固定提交中的 MoonBit 代码。选择新的输出目录。
 
 ~~~sh
 python -B scripts/verify-downstream.py --delivery --out work/row-check
@@ -20,7 +36,7 @@ python -B scripts/verify-downstream.py --delivery --out work/row-check
 
 这条命令从两个区间自动定位相邻切点，写出 `work/row-check/boundary.json` 和 `boundary_test.mbt`，再把同一份测试交给两个版本。原版 9 项中应有 5 项指定失败，候选 9 项全过，验证命令退出码为 0。[查看定位过程、替换 CSV 和独立预期](integration/downstream/README.md)
 
-**只想保留测试？** 复制[已生成的单文件](evidence/delivery/boundary_test.mbt)到 mooncsv 的 `src/`，在下游模块根目录执行 `moon test src/boundary_test.mbt --target js --deny-warn`。这 4 项只用下游已有依赖，无需 MoonProbe、Python 或外部 CSV。
+**只想保留测试？** 复查旧版时，复制[已生成的单文件](evidence/delivery/boundary_test.mbt)到 [mooncsv 0.1.0](https://github.com/moonbitstack/mooncsv/tree/6035bc2da7fdb609e077669590309bc6e6918faf) 的 `src/`，在下游模块根目录执行 `moon test src/boundary_test.mbt --target js --deny-warn`。这 4 项只用下游已有依赖，无需 MoonProbe、Python 或外部 CSV。
 
 **读取器契约测试**　能顺序读完整张表，能否从字段中间读对一个字节？[`test_reader`](stream/README.md#test-a-positional-reader) 只需提供读取回调和预期字节。上面的命令还会在隔离副本里注入段内偏移错误。CSV 表头和两条记录仍正确，按偏移 1 读取却把 `d` 读成 `i`。[查看真实接入和模拟对照](integration/downstream/README.md#检查分段字节源的读取契约)
 
@@ -90,7 +106,7 @@ test "LF positions are absolute across feeds" {
 
 ## Reproduce from source
 
-With a MoonBit RC2 toolchain, Git and Python 3.11+, run these commands from a clean checkout. The second command fetches pinned upstream sources and verifies the original and proposed readers. Use a new output directory for each run.
+With a MoonBit RC3 toolchain, Git and Python 3.11+, run these commands from a clean checkout. The second command fetches pinned upstream sources and verifies the original and proposed readers. Use a new output directory for each run.
 
 ```sh
 moon test engine stream --target wasm-gc --deny-warn

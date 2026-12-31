@@ -9,6 +9,10 @@ on:
       - 'scripts/verify-process.py'
       - 'scripts/verify-all.ps1'
       - 'toolchain.lock.json'
+  pull_request:
+    paths:
+      - 'toolchain.lock.json'
+      - '.github/workflows/native.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +25,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Enable MSVC for the native MoonBit consumer tests
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
       - name: Install MinGW compiler
         id: msys2
         uses: msys2/setup-msys2@v2

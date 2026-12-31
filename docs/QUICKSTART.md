@@ -57,7 +57,7 @@ For a trusted local corpus save `report.to_json().stringify()`. Use `@stream.sta
 
 ## Try actual downstream code
 
-Run `python -B scripts/verify-downstream.py --out work/first-run --target js` from the MoonProbe checkout with Git, Python 3.11+ and MoonBit RC2. The [CSV adapter](../integration/downstream/csv/main.mbt) compares short reads before a syntax error. The [JSON Lines test](../integration/downstream/jsonl/partition_test.mbt) checks 4,095 multi- and single-cut schedules.
+Run `python -B scripts/verify-downstream.py --out work/first-run --target js` from the MoonProbe checkout with Git, Python 3.11+ and MoonBit RC3. The [CSV adapter](../integration/downstream/csv/main.mbt) compares short reads before a syntax error. The [JSON Lines test](../integration/downstream/jsonl/partition_test.mbt) checks 4,095 multi- and single-cut schedules.
 
 For a ready-to-run regression, open the [offline CSV lab](../integration/csv-lab/README.md), choose a byte boundary and export the test module. The ZIP includes the bytes. Use public examples when reporting a problem.
 

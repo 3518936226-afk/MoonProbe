@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "3518936226-afk/moonprobe/stream"
 
 import {
@@ -99,9 +99,7 @@ pub(all) enum PartialOp[E] {
   Err(E)
 }
 
-pub struct PartialRead[E] {
-  // private fields
-}
+type PartialRead[E]
 pub fn[E] PartialRead::new(Array[PartialOp[E]], fault? : (ReadFault, E)) -> Self[E] raise StreamError
 pub fn[E : Error, T] PartialRead::read(Self[E], Int32, (Int32) -> T raise E) -> T raise E
 pub fn[E] PartialRead::remaining(Self[E]) -> Int32
