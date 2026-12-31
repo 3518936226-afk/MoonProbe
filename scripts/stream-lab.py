@@ -262,13 +262,13 @@ def test():
     for seed in (1, 20261213, 4294967295):
         label = "compat-" + str(seed)
         history = json.loads(run(label, "node", "--stack-size=256", "scripts/step-compat.mjs",
-                                 "--golden", ROOT, out/label, seed))
+                                 "--golden", ROOT, out/label, seed, "--v050"))
         require(history["status"] == "PASS" and history["mode"] == "golden"
                 and history["seed"] == seed, "compatibility seed "+str(seed))
         compatibility.append(history)
-    counts_expected = {"cases":3710, "observe":280651, "domain":110284, "attempts":86540}
+    counts_expected = {"cases":3710, "observe":280684, "domain":81246, "attempts":86540}
     require(all(sum(c[k] for c in compatibility) == n for k,n in counts_expected.items()),
-            "R3 workload changed")
+            "0.5.0 workload changed")
     save("compatibility.json", compatibility)
     cli = json.loads(run("stream-cli","node","scripts/stream-cli-test.mjs",out))
     require(cli == {"status":"PASS","checked":24},"CLI exit codes")

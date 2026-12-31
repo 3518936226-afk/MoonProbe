@@ -2,7 +2,22 @@
 
 这一组摘要记录第三轮源码的同步接口。改为逐步驱动后，搜索与重放必须保持回调顺序、字节内容、切点、返回值和异常一致。变更既有语义时应先评估兼容性，保留原数据并解释迁移，勿用新结果直接刷新期望。
 
-## 不需要旧版本的复核
+## 当前版本的复核
+
+0.5.0 起，前缀已通过输入域判断、仅修改切点或回放字节相同的两份见证时，会复用输入域判断。以种子 1 第 24 个场景为例，回放 `abc` 时第二次调用从重复判断输入域改为观察整块读取。状态依赖调用次数的回调会看到行为变化。4,096 次尝试的压力样例中，连续拒绝 4,075 次，观察 21 次。尝试数和预算耗尽检查不变。
+
+[0.5.0 轨迹](0.5.0)由独立的 [32678d5](https://github.com/3518936226-afk/MoonProbe/commit/32678d5544746233f210a1b0376f88f1c81e5b92) 在 RC3 上生成。用同一工具链构建两版 JS 桥，将下方的 `--golden` 换成该提交的独立根目录，即可对照每个回调并从旧版生成检查点。三个种子合计 3,710 次调用、280,684 次观察、81,246 次域判断、86,540 次缩减尝试。
+
+~~~sh
+moon build cmd/streambridge --target js --release
+node --stack-size=256 scripts/step-compat.mjs --golden . work/current-1 1 --v050
+node --stack-size=256 scripts/step-compat.mjs --golden . work/current-2 20261213 --v050
+node --stack-size=256 scripts/step-compat.mjs --golden . work/current-3 4294967295 --v050
+~~~
+
+## 复核原始 R3 记录
+
+以下命令在 [60e1b28](https://github.com/3518936226-afk/MoonProbe/tree/60e1b283ab6a90477a65cbbca503918fda8248ed) 的独立目录运行。Windows CI 先用该版桥核对原始 R3 记录，再用当前桥核对 0.5.0 轨迹。
 
 在完整源码根目录，使用锁定的工具链和 Node 24.20.0 执行。每个输出目录都应是新的。
 
